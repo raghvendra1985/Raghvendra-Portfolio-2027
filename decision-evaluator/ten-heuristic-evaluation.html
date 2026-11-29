@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-type="a">
+<head>
+<script>(function(){try{var k='et-type-preview',ok=/^(current|a|b|c)$/,q=new URLSearchParams(location.search).get('type'),s=null;try{s=localStorage.getItem(k)}catch(e){}var t=q&&ok.test(q)?q:(s&&ok.test(s)?s:'a');document.documentElement.setAttribute('data-type',t);if(q&&ok.test(q))try{localStorage.setItem(k,q)}catch(e){}}catch(e){document.documentElement.setAttribute('data-type','a')}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX heuristic evaluation · Decision Evaluator · Elevate Thrive</title>
+<meta name="description" content="A ten-heuristic UX evaluation of the Product Decision Evaluator, with what worked, gaps, priorities and release checks.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>:root{--blue:#0022cb;--ink:#1d1d1f;--muted:#535c70;--border:#dfe3f1;font:16px/1.6 system-ui,sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0}a{color:var(--blue);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}header{border-bottom:1px solid var(--border)}nav{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:68px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:750}.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff}.nav-links{display:flex;gap:15px}main{padding:40px 0 56px}main .wrap{max-width:900px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.05em;margin:0 0 8px}h2{font-size:1.4rem;letter-spacing:-.03em;margin:28px 0 10px}p,li{max-width:72ch}.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:18px 0}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}th{background:#f5f7ff}tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font-size:.9rem}.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}.footer-links{display:flex;gap:16px;min-height:0}</style>
+<link rel="stylesheet" href="visual-language.css">
+<link rel="stylesheet" href="dock.css">
+<link rel="preload" href="fonts/space-grotesk-latin-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-normal-100900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="heuristic-sheet.css">
+</head>
+<body data-dock-default="review" class="sheet">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="./"><picture><source media="(max-width:640px)" srcset="assets/c-cobalt-thrive-mobile.svg"><img class="brand-logo" src="assets/c-cobalt-thrive-light.svg" width="212" height="51" alt="elevatethrive, by Raghvendra Singh"></picture></a><div class="nav-links"><a href="./#metrics">Metrics</a><a href="./#plans">Plans</a></div></nav></header>
+<main id="main-content" tabindex="-1"><div class="wrap">
+<h1 data-lines>Product Decision Evaluator</h1>
+<h2 class="sheet-sub label">UX heuristic evaluation · 19 November 2026</h2>
+<p><strong>Verdict.</strong> The local preview is ready for a guided demo. Before a self-serve pilot, make the result easier to find and make workspace recovery match what users expect from saving a draft.</p>
+<p><strong>Scope and method.</strong> Applied Jakob Nielsen’s ten heuristics to the landing page, evaluator, and fictional cosmetics checkout. Re-ran the eight automated regression tests and directly exercised sample entry, scoring, stale-plan handling, mixed upload, heatmap undo, draft restoration, and narrow-view keyboard focus in the Codex in-app browser. The assessments below are expert judgments, with test observations identified separately from design risks. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Nielsen Norman Group</a></p>
+<ol class="heuristics" aria-label="Ten heuristics: findings, gaps and priority">
+<li class="h-item" data-priority="high">
+<p class="h-num" aria-hidden="true">01</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 1: </span>Visibility of system status</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>The worked example announced 50/100 and named recovery first. Editing recovery changed the score to 75/100. The earlier plan was visibly flagged.</p></div><div><p class="label">Gap and next change</p><p>“Your critique” was ambiguous during the earlier walkthrough. A result shortcut moved focus correctly in the narrow view, but the desktop flow relies on finding the panel. Use <strong>Results &amp; next test</strong>, with a visible action when all ratings are answered.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">High</span></p></div>
+</li>
+<li class="h-item" data-priority="medium">
+<p class="h-num" aria-hidden="true">02</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 2: </span>Match between system and real world</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>The cosmetics demo uses checkout language and identifies what to keep and improve.</p></div><div><p class="label">Gap and next change</p><p><strong>Attention heatmap</strong> can suggest measurement. Call the action <strong>Plot observed attention</strong> and keep the source and session count beside the overlay. The tool currently plots entered points.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">Medium</span></p></div>
+</li>
+<li class="h-item" data-priority="high">
+<p class="h-num" aria-hidden="true">03</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 3: </span>User control and freedom</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>Adding an attention point and undoing it returned the screenshot to its empty state.</p></div><div><p class="label">Gap and next change</p><p>Saved ratings restored at 75/100. The screenshot thumbnail and test plan were absent after reopening. State exactly what saving keeps. Preserve recoverable plan edits or offer export before leaving, and make reference storage explicit.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">High</span></p></div>
+</li>
+<li class="h-item" data-priority="medium">
+<p class="h-num" aria-hidden="true">04</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 4: </span>Consistency and standards</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>The same assessment pattern loads through the landing page and the retail demo.</p></div><div><p class="label">Gap and next change</p><p>“Your critique,” “What drove the score,” and “View critique” describe parts of the same destination. Name the destination consistently and retain <strong>critique</strong> for the evidence and judgment inside it.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">Medium</span></p></div>
+</li>
+<li class="h-item" data-priority="medium">
+<p class="h-num" aria-hidden="true">05</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 5: </span>Error prevention</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>A rating change flagged an earlier plan. Automated checks rejected unsupported or incomplete URLs and verified that unmeasured business results cannot appear as supported performance ratings.</p></div><div><p class="label">Gap and next change</p><p>Unsupported brand token values can fall back to defaults by design. Add an import summary before applying with tokens applied, skipped, and why. This is a source-based finding from the preceding review.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">Medium</span></p></div>
+</li>
+<li class="h-item" data-priority="medium">
+<p class="h-num" aria-hidden="true">06</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 6: </span>Recognition rather than recall</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>One criterion was visible at a time. The retail result marked recovery <strong>Improve first</strong>, and the reference gallery showed the uploaded image.</p></div><div><p class="label">Gap and next change</p><p>The finding has no direct pointer back to a specific screenshot or area. Let a reviewer open the cited screenshot or jump to a numbered evidence pin.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">Medium</span></p></div>
+</li>
+<li class="h-item" data-priority="medium">
+<p class="h-num" aria-hidden="true">07</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 7: </span>Flexibility and efficiency</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>Enter opened the sample from the landing page and activated the narrow-layout result shortcut. The draft could be restored through the regular entry.</p></div><div><p class="label">Gap and next change</p><p>A draft carries the current assessment, but there is no distinct record of what happened after the test. Add a lightweight outcome record with date, result, evidence, and what changed.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">Medium</span></p></div>
+</li>
+<li class="h-item" data-priority="medium">
+<p class="h-num" aria-hidden="true">08</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 8: </span>Aesthetic and minimalist design</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>Four ratings, a priority, and the visual score are scannable. At 355 CSS pixels the retail demo showed no horizontal overflow.</p></div><div><p class="label">Gap and next change</p><p>The reference input starts expanded, while the critique, business outcome, and supporting sections compete for focus. Present the priority, its evidence, and one action first. Make secondary panels available on demand.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">Medium</span></p></div>
+</li>
+<li class="h-item" data-priority="medium">
+<p class="h-num" aria-hidden="true">09</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 9: </span>Help users recognize, diagnose, and recover from errors</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p>A mixed upload accepted the valid PNG and skipped the JSON. The valid screenshot remained available to use.</p></div><div><p class="label">Gap and next change</p><p>The status said one file was skipped, but named no file or specific cause. Provide a message such as <strong>sample-brand-kit.json was skipped because it isn’t an image</strong>. Keep the successful files and distinguish type, size, and corrupt-image errors.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">Medium</span></p></div>
+</li>
+<li class="h-item" data-priority="medium">
+<p class="h-num" aria-hidden="true">10</p>
+<div class="h-body"><h3><span class="sr-only">Heuristic 10: </span>Help and documentation</h3>
+<div class="h-cols"><div><p class="label">What worked in the run</p><p><strong>See rubric and sources</strong> opened the method and exposed the Nielsen reference. The retail demo distinguishes the business outcome and the criteria.</p></div><div><p class="label">Gap and next change</p><p>Make the evidence boundary explicit beside the number. Label <strong>self-rating</strong>, <strong>observed evidence</strong>, and <strong>measured business outcome</strong> separately. Link the relevant benchmark from the finding itself.</p></div></div>
+<p class="h-pri"><span class="label">Priority</span> <span class="chip">Medium</span></p></div>
+</li>
+</ol>
+<h2 class="sheet-h2">Release acceptance checks</h2>
+<ol><li>From a completed review, reach the result in one clear action in both desktop and narrow layouts. Verify that keyboard focus lands on the results heading.</li><li>Save and re-open a review with ratings, a screenshot, heatmap points, and an edited test plan. Confirm every restored item matches the save promise and every session-only item is identified before leaving.</li><li>Upload one valid screenshot and multiple invalid files. Confirm the valid image remains and every rejected file gets an actionable explanation.</li><li>Ask a practitioner to explain the top issue, point to the evidence, and identify whether the business outcome was measured. Record where their interpretation differs from the rubric.</li></ol>
+<p><strong>Automated result:</strong> 8 passed, 0 failed. Coverage includes score edge cases, priority precedence, business evidence, generated Markdown and CSV, URL validation, and success-rule preservation. These tests verify generated content and logic. Native clipboard and on-disk downloads, real-device testing, and screen-reader speech were outside this run. This review does not establish WCAG conformance. <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG 2.2 quick reference</a></p>
+</div></main>
+<footer><div class="wrap footer-row"><div class="footer-brand"><a class="brand" href="./"><picture><source media="(max-width:640px)" srcset="assets/c-cobalt-thrive-mobile.svg"><img class="brand-logo" src="assets/c-cobalt-thrive-light.svg" width="212" height="51" alt="elevatethrive, by Raghvendra Singh"></picture></a><span class="footer-note">Browser demo</span></div><nav class="footer-links" aria-label="Footer"><a href="feedback.html">Feedback</a><a href="privacy.html">Privacy</a><a href="mailto:hello@raghvendrasingh.com">Contact</a></nav></div></footer>
+<script src="motion.js" defer></script>
+<script src="dock.js" defer></script>
+<script src="type-switcher.js" defer></script>
+</body>
+</html>

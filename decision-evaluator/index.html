@@ -1,0 +1,726 @@
+<!doctype html>
+<!--
+  Buy buttons read data-razorpay-link on #razorpay-buy.
+  Payment Page: https://rzp.io/rzp/O9NhPGpb
+  Pilot duration, GST note, and payment terms are the labeled notes beside the buy buttons.
+-->
+<html lang="en" data-type="a">
+<head>
+<script>(function(){try{var k='et-type-preview',ok=/^(current|a|b|c)$/,q=new URLSearchParams(location.search).get('type'),s=null;try{s=localStorage.getItem(k)}catch(e){}var t=q&&ok.test(q)?q:(s&&ok.test(s)?s:'a');document.documentElement.setAttribute('data-type',t);if(q&&ok.test(q))try{localStorage.setItem(k,q)}catch(e){}}catch(e){document.documentElement.setAttribute('data-type','a')}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Decision Evaluator · Turn design critique into one fix to test · Elevate Thrive</title>
+<meta name="description" content="Product Decision Evaluator by Elevate Thrive. Bring a screenshot or link, rate four decision criteria, and leave with one priority fix and a test plan. Free browser demo, or a founder-led team pilot for ₹15,000 one-time.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--blue:#0022cb;--blue-2:#1636e0;--navy:#101633;--navy-2:#18214a;--sun:#eed200;--sun-soft:#fff3a6;--ink:#1d1d1f;--muted:#535c70;--border:#dfe3f1;--paper:#f5f7ff;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+*{box-sizing:border-box}body{margin:0}img{max-width:100%}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+p,h1,h2,h3{margin-top:0}
+h1{font-size:clamp(2.3rem,5.6vw,4.4rem);line-height:1.02;letter-spacing:-.055em;margin-bottom:18px}
+h2{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.08;letter-spacing:-.045em;margin-bottom:12px}
+h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.13em;font-weight:750;color:var(--blue);margin-bottom:12px}
+.lede{color:var(--muted);font-size:1.125rem;max-width:56ch}
+.section{padding:clamp(48px,8vw,96px) 0}
+.section-head{max-width:720px;margin-bottom:clamp(24px,4vw,40px)}
+.section-head.center{margin-inline:auto;text-align:center}
+.section-head.center .lede{margin-inline:auto}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font:inherit;font-weight:720;text-decoration:none;border:1px solid var(--border);color:var(--ink);background:#fff;cursor:pointer}
+.button:hover{box-shadow:0 0 0 3px #0022cb30}
+.button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.button.sun{background:var(--sun);border-color:var(--sun);color:#151a2b}
+.button.ghost-dark{background:transparent;color:#fff;border-color:#8f9ac0}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+/* TODO placeholders: visible on purpose until filled */
+.todo{display:inline-block;padding:1px 6px;border:1.5px dashed #b07d00;border-radius:5px;background:repeating-linear-gradient(-45deg,#fff7c2 0 8px,#ffefa0 8px 16px);color:#4a3600;font:600 .85em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}
+.todo-block{border:2px dashed #b07d00;background:#fffbe0;border-radius:14px;padding:18px;color:#4a3600}
+.sample-preview-banner{background:#ffe100;color:#0a1a33;text-align:center;padding:10px 16px;font:650 .95rem/1.4 Inter,system-ui,sans-serif;z-index:30}
+.sample-preview-banner a{color:#0a1a33;font-weight:750}
+.sample-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:4px;background:#ffe100;color:#0a1a33;font:700 .68rem/1.4 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+.empty-state{padding:8px 0 4px}
+.empty-state .empty-title{font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.03em;line-height:1.15;margin:0 0 8px;color:var(--ink)}
+.empty-state .empty-copy,.empty-state p{color:var(--muted);max-width:46ch}
+.empty-actions{margin:16px 0 0}
+.logo-slots[hidden]{display:none}
+.logo-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--ink);font-size:.85rem;font-weight:650}
+.logo-pill img{display:block;height:24px;width:auto}
+/* header */
+.site-header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border)}
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:780;min-height:44px}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a:not(.button){display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.nav-links a:not(.button):hover{color:var(--blue);text-decoration:underline}
+.nav-links .button{margin-left:8px;padding:8px 14px}
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:clamp(44px,7vw,92px) 0 clamp(40px,6vw,72px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 100%,#293ead 0%,transparent 60%),radial-gradient(ellipse at 0% 0%,#1a2a7a55 0%,transparent 45%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero .eyebrow{color:#ffea68}
+.hero h1 span{color:#fff0a0}
+.hero .lede{color:#e1e6fc;font-size:1.18rem}
+.hero .actions{margin:26px 0 22px}
+.hero a:focus-visible,.hero button:focus-visible{outline-color:#fff0a0}
+.checks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:#e1e6fc;font-size:.95rem}
+.checks li{display:flex;align-items:center;gap:8px}
+.checks li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#eed20026;color:#ffea68;font-size:.75rem;font-weight:800;flex:none}
+.for-who{margin:0 0 6px;color:#c9d0f0;font-size:.95rem}
+.for-who strong{color:#fff}
+.product-stage{position:relative;background:#ffffff14;border:1px solid #ffffff3d;border-radius:24px;padding:12px;min-width:0}
+.stage-tag{position:absolute;top:-14px;right:18px;background:var(--sun);color:#151a2b;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:100px}
+.example{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(14px,2.1vw,24px);box-shadow:0 12px 35px #070d3770}
+.report-title{border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px}
+.report-title h2{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 2px}
+.report-title p{margin:0;font-size:.87rem;color:var(--muted)}
+.summary{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ring{display:grid;place-items:center;border-radius:50%;width:78px;height:78px;flex:0 0 78px;background:conic-gradient(var(--blue) 50%,#e6eafb 0)}
+.ring>span{display:grid;place-content:center;text-align:center;border-radius:50%;background:#fff;width:63px;height:63px;font-weight:800;font-size:1.5rem;line-height:1}
+.ring small{font-size:.72rem;color:var(--muted);font-weight:600}
+.summary h3{margin:0 0 2px}.summary p{margin:0;color:var(--muted);font-size:.86rem}
+.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:0 0 10px}
+.scores li{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:7px 9px;background:#f2f4fd;border-radius:7px;font-size:.84rem;min-width:0;overflow-wrap:anywhere}
+.scores .priority{background:var(--sun-soft)}
+.test-note{margin:0;padding-top:9px;border-top:1px solid var(--border);font-size:.92rem}
+/* proof strip */
+.proof{border-bottom:1px solid var(--border);background:#fff}
+.proof-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:20px 0}
+.proof-row p{margin:0;color:var(--muted);font-size:.92rem}
+.proof-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700;color:#2b3350;font-size:.95rem}
+.logo-slots{display:flex;flex-wrap:wrap;gap:8px}
+/* problem / founder */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:start}
+.pain{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.pain li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.pain li span{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#ffe9e6;color:#9b1c0c;font-weight:800}
+.pain li p{margin:0}
+.founder{background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:clamp(20px,3.5vw,36px)}
+.founder blockquote{margin:0 0 18px;font-size:1.12rem;line-height:1.55}
+.founder blockquote p{margin-bottom:12px}
+.founder-id{display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:16px}
+.avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;flex:none}
+.founder-id p{margin:0;font-size:.92rem;color:var(--muted)}
+.founder-id strong{color:var(--ink)}
+.draft-note{font-size:.82rem;margin:0 0 14px}
+/* steps */
+.steps-bg{background:var(--paper);border-block:1px solid var(--border)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;min-width:0}
+.step-n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;margin-bottom:14px}
+.steps p{color:var(--muted);margin:0}
+.steps .crit{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0;list-style:none}
+.steps .crit li{padding:3px 10px;border-radius:100px;background:#eef1ff;border:0;font-size:.84rem;font-weight:650;color:#1b2b8f}
+/* value */
+.value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.value-card{border:1px solid var(--border);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.value-card .who{display:flex;align-items:center;gap:10px;margin:0}
+.value-card ul{margin:0;padding-left:20px;color:var(--ink)}
+.value-card li{margin-bottom:6px}
+.value-card .before-after{margin-top:auto;padding:12px;border-radius:10px;background:var(--paper);font-size:.9rem;color:var(--muted)}
+.value-card .before-after strong{color:var(--ink)}
+/* metrics band */
+.metrics{background:var(--navy);color:#fff}
+.metrics .eyebrow{color:#ffea68}
+.metrics .lede{color:#c9d0f0}
+.metric-groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.metric-group{border:1px solid #ffffff2e;border-radius:18px;padding:20px;background:#ffffff0a;min-width:0}
+.metric-group h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:#ffea68;margin-bottom:14px}
+.metric-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:#ffffff10;border-radius:12px;padding:14px;min-width:0}
+.tile .num{display:block;font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.tile .lbl{display:block;color:#dfe4fb;font-size:.9rem;margin-top:4px}
+.tile .src{display:block;color:#aab4dc;font-size:.78rem;margin-top:6px}
+.tile .todo{font-size:.8rem}
+.metric-group.pilot{grid-column:1/-1}
+.metric-group.pilot .metric-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metrics-note{color:#aab4dc;font-size:.85rem;margin:16px 0 0}
+.metrics a{color:#fff0a0}
+/* example */
+.impact-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,5vw,64px);align-items:center}
+.metric-pills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 20px}
+.metric-pills li{background:#fff;border:1px solid var(--border);padding:5px 12px;border-radius:100px;font-size:.9rem}
+.impact-preview{padding:clamp(16px,3vw,28px);background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 18px 40px #2337671a}
+.impact-preview .eyebrow{margin-bottom:6px}
+.impact-example{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:12px}
+.impact-example>div{min-width:0;border:1px solid var(--border);padding:12px;border-radius:12px}
+.impact-example strong{display:block;font-size:1.9rem;line-height:1.15}
+.impact-example span,.impact-example small{font-size:.86rem;color:var(--muted)}
+.mini-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-width:116px;margin:8px 0}
+.mini-grid i{aspect-ratio:1;background:#e7eafb;border-radius:2px}
+.mini-grid .filled{background:var(--blue)}
+.impact-example>div:first-child .filled{background:#6579c4}
+.impact-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-top:14px;font-size:.92rem}
+.impact-footer strong{padding:3px 8px;border-radius:5px;background:var(--sun-soft)}
+.impact-footer a{display:inline-flex;align-items:center;min-height:44px}
+.inline-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.inline-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+/* plans */
+.plans-bg{background:var(--paper);border-block:1px solid var(--border)}
+.plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:960px;margin-inline:auto}
+.plan-card{position:relative;background:#fff;border:1px solid var(--border);border-radius:20px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;min-width:0}
+.plan-card.team{border:2px solid var(--blue);box-shadow:0 18px 40px #0022cb1f}
+.badge{position:absolute;top:-13px;left:24px;background:var(--sun);color:#151a2b;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:100px}
+.plan-for{color:var(--muted);margin-bottom:14px}
+.plan-price{font-size:2.3rem;font-weight:800;letter-spacing:-.04em;margin:0 0 4px;line-height:1.1}
+.plan-price small{font-size:.9rem;font-weight:550;color:var(--muted);letter-spacing:0}
+.plan-card ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:9px}
+.plan-card ul li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.plan-card ul li::before{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8ecff;color:var(--blue);font-weight:800;font-size:.78rem}
+.plan-card .actions{margin-top:auto}
+.plan-fine{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+.pilot-terms{margin:0 0 16px;display:grid;gap:14px}
+.pilot-terms h4{margin:0 0 4px;font-size:.95rem;letter-spacing:-.01em}
+.pilot-terms p{margin:0;font-size:.92rem;line-height:1.55}
+.cta .pilot-terms h4,.cta .pilot-terms p{color:#fff}
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.quotes figure{margin:0}
+.quotes blockquote{margin:0 0 10px;font-size:1.05rem}
+/* faq */
+.faq{max-width:820px;margin-inline:auto}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-weight:700;font-size:1.05rem;cursor:pointer;list-style:none;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;font-weight:500;color:var(--blue);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--muted);max-width:68ch}
+/* cta / lead form */
+.cta{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,#3d57ff 0%,transparent 55%);pointer-events:none}
+.cta .split{position:relative;align-items:center}
+.cta .eyebrow{color:#ffea68}
+.cta .lede{color:#e3e8ff}
+.cta a{color:#fff}
+.cta a:focus-visible,.cta button:focus-visible{outline-color:#fff0a0}
+.cta .checks{color:#fff;flex-direction:column;margin-top:18px}
+.cta .checks li::before{background:#ffffff26;color:#fff0a0}
+.lead-form{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,30px);box-shadow:0 24px 50px #0710557a}
+.lead-form h3{font-size:1.3rem;margin-bottom:4px}
+.lead-form .sub{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}
+.field label{font-weight:650;font-size:.92rem}
+.field label .opt{font-weight:450;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;min-height:44px;padding:9px 12px;border:1px solid #b9c0d8;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.field textarea{min-height:88px;resize:vertical}
+.lead-form .button{width:100%}
+.form-fine{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.lead-form a{color:var(--blue)}
+.form-status{font-size:.9rem;margin:10px 0 0;color:#1b5e20;font-weight:600}
+.form-status:empty{display:none}
+.pay-note{font-size:.85rem;color:var(--muted);margin:10px 0 0;display:flex;align-items:center;gap:6px}
+.pay-note[hidden]{display:none}
+.cta .pay-note{color:#e3e8ff}
+.cta .todo{color:#4a3600}
+.proof-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.proof-cta p{margin:0;color:var(--muted)}
+/* footer */
+.site-footer{background:var(--navy);color:#c9d0f0;padding:36px 0 26px;font-size:.92rem}
+.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+.site-footer .brand{color:#fff}
+.site-footer .mark{background:#fff;color:var(--blue)}
+.footer-links{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+.footer-links a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+.site-footer a:focus-visible{outline-color:#fff0a0}
+.footer-meta{border-top:1px solid #ffffff22;margin-top:18px;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.footer-meta p{margin:0}
+/* responsive */
+@media(max-width:960px){.value-grid{grid-template-columns:1fr 1fr}.value-grid .value-card:last-child{grid-column:1/-1}.metric-groups{grid-template-columns:1fr}}
+@media(max-width:860px){.nav-links a:not(.button){display:none}}
+@media(max-width:820px){.hero-grid,.split,.impact-split{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.plans-grid,.quotes{grid-template-columns:1fr}.plans-grid{gap:26px}}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}.value-grid{grid-template-columns:1fr}.metric-group.pilot .metric-tiles{grid-template-columns:1fr 1fr}.field-row{grid-template-columns:1fr}.hero .actions .button{flex:1 1 100%}.proof-row{flex-direction:column;align-items:flex-start}}
+@media(max-width:360px){.metric-tiles,.metric-group.pilot .metric-tiles{grid-template-columns:1fr}}
+@media(max-width:420px){.metric-group{padding:14px}.tile{padding:12px}.scores{grid-template-columns:1fr}.impact-example{grid-template-columns:1fr}.nav-links .button{padding:8px 10px;font-size:.9rem}.brand{font-size:.95rem}}
+
+@media(max-width:360px){.brand,.nav-links .button{white-space:nowrap}.brand{font-size:.9rem;gap:8px}.nav-links .button{font-size:.85rem;padding:8px 10px;margin-left:0}}
+.skip-link{min-height:44px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<link rel="stylesheet" href="visual-language.css">
+<link rel="stylesheet" href="dock.css">
+<link rel="preload" href="fonts/space-grotesk-latin-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-normal-100900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="coach.css">
+</head>
+<body data-dock-page="index" class="editorial">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="wrap site-nav" aria-label="Main" data-coach="nav">
+    <a class="brand" href="./"><picture><source media="(max-width:640px)" srcset="assets/c-cobalt-thrive-mobile.svg"><img class="brand-logo" src="assets/c-cobalt-thrive-light.svg" width="212" height="51" alt="elevatethrive, by Raghvendra Singh"></picture></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#plans">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="button primary" href="#pilot" data-dock-header-cta>Request a pilot</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+<!-- 1. HERO: what it is + who it's for + primary/secondary CTA -->
+<section class="hero" aria-labelledby="hero-title" data-dock="none" data-dock-theme="dark" data-dock-hero>
+  <div class="wrap hero-top">
+    <p class="eyebrow">Product Decision Evaluator · by Elevate Thrive</p>
+    <h1 id="hero-title" data-lines>Stop collecting design opinions. <span>Ship one fix you can test.</span></h1>
+    <div class="hero-sub">
+      <div>
+        <p class="lede">Bring a screenshot or link to any product flow. Rate it on four decision criteria and leave with one priority fix, a test plan, and a baseline to measure against.</p>
+        <p class="for-who">Built for <strong>founders</strong>, <strong>product managers</strong> and <strong>design leads</strong> who need a decision, not another critique.</p>
+      </div>
+      <div>
+        <div class="actions" data-coach="evaluator">
+          <a class="button sun" href="#pilot">Request a pilot</a>
+          <a class="button ghost-dark" href="decision-evaluator.html?demo=review">Try a sample review →</a>
+        </div>
+        <ul class="checks" aria-label="Key facts">
+          <li>Free browser demo</li>
+          <li>No sign-up</li>
+          <li>Review data stays in your browser</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="hero-frame" data-grow>
+    <div class="hero-frame-inner">
+      <div class="product-stage">
+        <span class="stage-tag">Worked example</span>
+        <article class="example" aria-labelledby="sample-title">
+          <div class="report-title"><h2 id="sample-title">Results &amp; next test</h2><p>Worked example · Reschedule a mentoring session</p></div>
+          <div class="report-body">
+            <div class="summary"><div class="ring" role="img" aria-label="Self-assessment score 50 out of 100"><span>50<small>out of 100</small></span></div><div><h3>Fix recovery first</h3><p>4 of 8 points · 1 written observation</p></div></div>
+            <ul class="scores" aria-label="Rating breakdown"><li>Clarity <strong>2/2</strong></li><li class="priority">Recovery · Priority <strong>0/2</strong></li><li>Effort <strong>1/2</strong></li><li>Feedback <strong>1/2</strong></li></ul>
+          </div>
+          <p class="test-note"><strong>Test it.</strong> Make the new slot unavailable. Can the user tell which booking is still active?</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. THE CREW (founder + open seat; was the credibility strip) -->
+<section class="cast" id="crew" aria-labelledby="cast-title" data-dock="review">
+  <div class="wrap">
+    <p class="eyebrow">The crew, so far</p>
+    <div class="cast-lead">
+      <h2 id="cast-title" data-lines>One founder, and a chair with your name on it.</h2>
+      <svg class="cast-arrow" viewBox="0 0 180 90" fill="none" aria-hidden="true" focusable="false">
+        <path d="M8 18 C 48 8, 70 42, 96 40 C 122 38, 138 16, 168 28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M148 14 L 170 30 L 142 38" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="cast-sub">That&#8217;s the whole current roster. We told you it was early.</p>
+    <div class="cast-grid">
+      <article class="cast-card cast-card-founder">
+        <p class="cast-sticker">Chief Button Poker</p>
+        <span class="cast-mono" aria-hidden="true">RS</span>
+        <h3>Raghvendra Singh</h3>
+        <p class="cast-role">Principal Product Designer · Founder, Elevate Thrive</p>
+        <ul>
+          <li>NID · B.Des &amp; M.Des</li>
+          <li>14+ years in product</li>
+          <li>Ex-RapiPay (NYE Money)</li>
+          <li>Ex-Nagarro</li>
+          <li>Design educator · IIAD, NIFT, NID</li>
+        </ul>
+      </article>
+      <div class="cast-extras" id="pilot-logos" data-site="logos" hidden></div>
+      <article class="cast-card cast-card-recruit">
+        <p class="cast-sticker cast-sticker-open">Open seat</p>
+        <span class="cast-mono cast-mono-empty" aria-hidden="true">?</span>
+        <h3>This could be you</h3>
+        <p class="cast-role">Tried the evaluator? Pull up a chair.</p>
+        <p class="cast-recruit-copy">We only add a name with your say-so.</p>
+        <a class="button primary" href="feedback.html">Leave a note <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROBLEM + WHY BUILT -->
+<section class="section" id="why" aria-labelledby="why-title" data-dock="review">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Why it exists</p>
+      <h2 id="why-title" data-lines>Design reviews end with a long list. Teams need one decision.</h2>
+      <p class="lede">Most critiques produce opinions, not priorities. The result is rework, slow decisions, and fixes nobody measures.</p>
+      <ul class="pain">
+        <li><span aria-hidden="true">1</span><p><strong>Every issue looks equally urgent.</strong> Without a rubric, the loudest opinion sets the roadmap.</p></li>
+        <li><span aria-hidden="true">2</span><p><strong>Fixes ship without a baseline.</strong> No one can say whether the change actually helped.</p></li>
+        <li><span aria-hidden="true">3</span><p><strong>Recovery problems hide.</strong> Flows that are hard to undo cost the most, and get noticed last.</p></li>
+      </ul>
+    </div>
+    <aside class="founder" aria-labelledby="founder-title">
+      <p class="eyebrow" id="founder-title">A note from the founder</p>
+      <blockquote>
+        <p>“Stop designing screens. Start designing decisions. I've spent 14+ years in product teams, from fintech at RapiPay to enterprise work through Nagarro, and teaching critique at design schools.</p>
+        <p>I built the Product Decision Evaluator so a team can go from ‘what's wrong with this flow?’ to ‘here's the one fix we'll test, and how we'll know it worked’ in a single review.”</p>
+      </blockquote>
+      <div class="founder-id">
+        <span class="avatar" aria-hidden="true">RS</span>
+        <p><strong>Raghvendra Singh</strong><br>Founder, Elevate Thrive · NID alum</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 4. HOW IT WORKS -->
+<section class="section steps-bg" id="how" aria-labelledby="how-title" data-dock="review">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title" data-lines>From screenshot to test plan in three steps</h2>
+      <p class="lede">Every review follows the same rubric, so results are comparable across flows and over time.</p>
+    </div>
+    <ol class="steps rows">
+      <li class="row">
+        <div class="row-fig" aria-hidden="true"><div class="row-plate" data-drift><span class="row-num">01</span>
+          <div class="mock mock-shot"><div class="mock-bar"><i></i><i></i><i></i><span>Screenshot or link</span></div><div class="mock-lines"><b></b><i></i><i></i><i class="short"></i></div><p class="mock-cap">Reschedule a mentoring session</p></div>
+        </div></div>
+        <div class="row-copy"><p class="eyebrow">Step 01</p><h3>Bring a flow</h3><p>Add a screenshot or a link to the screen you want to decide on. Start blank or from a worked example.</p></div>
+      </li>
+      <li class="row">
+        <div class="row-fig" aria-hidden="true"><div class="row-plate" data-drift><span class="row-num">02</span>
+          <div class="mock mock-rate"><p><span>Clarity</span><em>2/2</em></p><p class="is-low"><span>Recovery</span><em>0/2</em></p><p><span>Effort</span><em>1/2</em></p><p><span>Feedback</span><em>1/2</em></p></div>
+        </div></div>
+        <div class="row-copy"><p class="eyebrow">Step 02</p><h3>Rate four criteria</h3><p>Score each 0–2 with a written observation. A zero in recovery takes priority when the action is hard to undo.</p>
+          <ul class="crit" aria-label="Criteria"><li>Clarity</li><li>Recovery</li><li>Effort</li><li>Feedback</li></ul></div>
+      </li>
+      <li class="row">
+        <div class="row-fig" aria-hidden="true"><div class="row-plate" data-drift><span class="row-num">03</span>
+          <div class="mock mock-plan"><p class="mock-k">Priority</p><p class="mock-t">Fix recovery first</p><p class="mock-k">Test it</p><p>Make the new slot unavailable. Can the user tell which booking is still active?</p></div>
+        </div></div>
+        <div class="row-copy"><p class="eyebrow">Step 03</p><h3>Get one fix and a test</h3><p>Leave with a score, the priority to fix first, and a test plan with a success rule. Export it as Markdown for your team.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. DAY-TO-DAY VALUE -->
+<section class="section" id="value" aria-labelledby="value-title" data-dock="review">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What changes day to day</p>
+      <h2 id="value-title" data-lines>Less debate. Faster, measurable product decisions.</h2>
+    </div>
+    <div class="value-grid">
+      <article class="value-card">
+        <p class="who"><span class="visual-icon" data-tone="sun" aria-hidden="true">✦</span><strong>For founders</strong></p>
+        <ul><li>Know which flow problem to fund first.</li><li>Get an outside, structured read without hiring a design team.</li><li>See a baseline and follow-up you can show investors or your team.</li></ul>
+        <p class="before-after"><strong>Instead of</strong> a 40-item feedback doc, <strong>you get</strong> one priority and a test.</p>
+      </article>
+      <article class="value-card">
+        <p class="who"><span class="visual-icon" aria-hidden="true">▧</span><strong>For product managers</strong></p>
+        <ul><li>Turn critique into a ticket with a success rule.</li><li>Separate UX ratings from measured business results.</li><li>Re-run the same rubric after the change ships.</li></ul>
+        <p class="before-after"><strong>Instead of</strong> “it feels confusing”, <strong>you get</strong> a scored, comparable finding.</p>
+      </article>
+      <article class="value-card">
+        <p class="who"><span class="visual-icon" data-tone="mint" aria-hidden="true">◎</span><strong>For design leads</strong></p>
+        <ul><li>Run critiques on a shared, explainable rubric.</li><li>Brand reviews with your own colours and assets.</li><li>Coach the team on evidence, not taste.</li></ul>
+        <p class="before-after"><strong>Instead of</strong> taste-based debates, <strong>you get</strong> evidence your team can repeat.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5b. MARQUEE BAND (decorative repeat of the Value promise) -->
+<section class="marquee-band" aria-label="Our promise" data-dock="review">
+  <p class="sr-only">Less debate. Faster decisions. One fix to test.</p>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Less debate <i>✦</i> Faster decisions <i>✦</i> One fix to test <i>✦</i>&nbsp;</span><span>Less debate <i>✦</i> Faster decisions <i>✦</i> One fix to test <i>✦</i>&nbsp;</span>
+  </div></div>
+  <button class="marquee-toggle" type="button" aria-pressed="false"><span>Pause</span> motion</button>
+</section>
+
+<!-- 6. METRICS BAND -->
+<section class="section metrics" id="metrics" aria-labelledby="metrics-title" data-dock="report" data-dock-theme="dark">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">By the numbers</p>
+      <h2 id="metrics-title" data-lines>Small, transparent, and tested.</h2>
+      <p class="lede">Only verified numbers appear here. Pilot results will be added as teams complete them.</p>
+    </div>
+    <div class="metric-groups">
+      <div class="metric-group">
+        <h3>The product</h3>
+        <div class="metric-tiles">
+          <p class="tile"><span class="num">4</span><span class="lbl">Decision criteria in every review</span><span class="src">Clarity · Recovery · Effort · Feedback</span></p>
+          <p class="tile" data-coach="heuristics"><span class="num">10</span><span class="lbl">Usability heuristics applied to the tool itself</span><span class="src"><a href="ten-heuristic-evaluation.html">Read the review</a></span></p>
+          <p class="tile"><span class="num">9/9</span><span class="lbl">Automated regression tests passing</span><span class="src">Scoring, priority rules, exports, URL checks</span></p>
+          <p class="tile"><span class="num">0</span><span class="lbl">Review data sent to a server</span><span class="src">Stored in your browser · <a href="privacy.html">Privacy</a></span></p>
+        </div>
+      </div>
+      <div class="metric-group">
+        <h3>The founder</h3>
+        <div class="metric-tiles">
+          <p class="tile"><span class="num">14+</span><span class="lbl">Years in product and service design</span></p>
+          <p class="tile"><span class="num">10M+</span><span class="lbl">Fintech users on products he led UX for</span><span class="src">RapiPay · NYE Money</span></p>
+          <p class="tile"><span class="num">+38%</span><span class="lbl">KYC &amp; onboarding conversion</span><span class="src">RapiPay case study</span></p>
+          <p class="tile"><span class="num">9+</span><span class="lbl">Design institutions taught at</span><span class="src">Incl. NID, NIFT, IIAD</span></p>
+        </div>
+      </div>
+      <div class="metric-group pilot" data-site="pilot-metrics">
+        <h3>Pilot results</h3>
+        <div class="empty-state empty-state-dark" data-empty>
+          <p class="empty-title">Pilot in progress</p>
+          <p class="empty-copy">Results will appear here as teams complete a review and a follow-up. No placeholder numbers are shown in the meantime.</p>
+        </div>
+      </div>
+    </div>
+    <p class="metrics-note">Founder figures are from <a href="https://www.raghvendrasingh.com">raghvendrasingh.com</a>. Test count from the current build's automated test suite.</p>
+  </div>
+</section>
+
+<!-- 7. WORKED EXAMPLE / SCORECARD -->
+<section class="section" id="example" aria-labelledby="example-title" data-dock="report">
+  <div class="wrap impact-split">
+    <div>
+      <p class="eyebrow">After a fix ships</p>
+      <h2 id="example-title" data-lines>Show what changed, not just what's wrong.</h2>
+      <p class="lede">A pilot sets a baseline, runs one fix, and reports the follow-up. The scorecard tracks what a buyer cares about.</p>
+      <ul class="metric-pills" aria-label="Pilot metrics">
+        <li>Decision time</li><li>Staff effort</li><li>Rework</li><li>Reviews that become tests</li><li>Repeat use</li><li>Customer outcomes</li>
+      </ul>
+      <div class="inline-links">
+        <a href="decision-evaluator.html?demo=retail">Open the retail sample →</a>
+        <a href="ten-heuristic-evaluation.html">Read the 10-heuristic review →</a>
+      </div>
+    </div>
+  </div>
+  <div class="example-band">
+    <div class="example-band-inner" data-zoom>
+      <article class="impact-preview" aria-labelledby="impact-title" data-site="scorecard">
+        <div class="empty-state" data-empty>
+          <p class="eyebrow">Measured follow-up</p>
+          <h3 id="impact-title">First results coming soon</h3>
+          <p>A published scorecard will show a baseline, a follow-up, and the change, with the period and source. Until then, you can open a labelled product example.</p>
+          <p class="empty-actions"><a href="decision-evaluator.html?demo=retail#business-result">Open the retail sample →</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PLANS -->
+<section class="section plans-bg" id="plans" aria-labelledby="plans-title" data-dock="buy">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Pricing</p>
+      <h2 id="plans-title" data-lines>Try it solo, or bring your team</h2>
+      <p class="lede">Start free in your browser. When you want a decision your team will act on, run a founder-led pilot.</p>
+    </div>
+    <div class="plans-grid">
+      <article class="plan-card" aria-labelledby="plan-free">
+        <span class="visual-icon" aria-hidden="true">▧</span>
+        <h3 id="plan-free" style="margin-top:12px">Browser demo</h3>
+        <p class="plan-for">For anyone reviewing their own flow.</p>
+        <p class="plan-price">Free</p>
+        <ul>
+          <li>Rate any flow on four criteria</li>
+          <li>Priority fix and test plan</li>
+          <li>Markdown export</li>
+          <li>Saved in your browser, no account</li>
+        </ul>
+        <div class="actions"><a class="button" href="decision-evaluator.html?demo=blank">Start a review</a><a class="button" href="decision-evaluator.html?demo=review">Try a sample</a></div>
+      </article>
+      <article class="plan-card team" aria-labelledby="plan-team">
+        <span class="badge">Founder-led</span>
+        <span class="visual-icon" data-tone="sun" aria-hidden="true">✦</span>
+        <h3 id="plan-team" style="margin-top:12px">Team pilot</h3>
+        <p class="plan-for">For startups and product teams with one flow that matters.</p>
+        <p class="plan-price">₹15,000 <small>one-time</small></p>
+        <ul>
+          <li>One branded review, run with Raghvendra</li>
+          <li>Baseline and test plan</li>
+          <li>Follow-up readout</li>
+        </ul>
+        <div class="pilot-terms" id="pilot-terms">
+          <div>
+            <h4>Pilot duration</h4>
+            <p>The team pilot is a founder-led, one-time engagement, not a subscription. It runs for 14 days from the agreed start date after payment. It includes one branded review of a chosen flow, a baseline and written test plan, and one follow-up readout, delivered directly by me. The Decision Evaluator is still being built, so this is an early pilot of a product in development, not a finished platform.</p>
+          </div>
+          <div>
+            <h4>GST / tax note</h4>
+            <p>The fee is ₹15,000, payable in full. GST is not charged at this time, as I am a solo entrepreneur and GST registration is in process. A receipt will be issued for the payment. Once GST registration is complete, this page and future invoices will be updated to include GST at 18%, as applicable.</p>
+          </div>
+          <div>
+            <h4>Payment terms</h4>
+            <p>Payment is due in full at checkout, before the pilot starts, through the Razorpay payment page. If you cancel before work starts, you will receive a full refund to the original payment method, usually within 7–14 working days. Because this is an early pilot of a platform still being built, you will also receive a full refund if the pilot cannot be delivered as described, or if the product does not work as presented. Once work has started and the pilot is delivered as described, the fee is otherwise not refundable for a change of mind. For refunds or invoice questions, write to hello@raghvendrasingh.com.</p>
+          </div>
+        </div>
+        <div class="actions"><a class="button primary js-razorpay" id="razorpay-buy" data-razorpay-link="https://rzp.io/rzp/O9NhPGpb" href="https://rzp.io/rzp/O9NhPGpb" target="_blank" rel="noopener">Buy the team pilot · ₹15,000</a><a class="button" href="#pilot">Request a pilot first</a></div>
+        <p class="pay-note js-razorpay-ok"><span aria-hidden="true">🔒</span>Secure payment via Razorpay · opens in a new tab</p>
+        <p class="plan-fine"><a href="decision-evaluator.html?demo=team">See the branded demo</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 9. SOCIAL PROOF (renders from data/site-data.js; empty until real, consented quotes exist) -->
+<section class="section is-quote-empty" id="testimonials" aria-labelledby="proof-title" data-dock="buy">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">From pilot teams</p>
+      <h2 id="proof-title" data-lines>What teams say</h2>
+    </div>
+    <div class="quotes pull-quotes" data-site="testimonials">
+      <div class="quote-callout" data-empty>
+        <div class="quote-sticky" data-coach="feedback">
+          <p class="quote-mark" aria-hidden="true">
+            <span class="qm">“</span>
+            <span class="wink">
+              <span class="wink-brow"></span>
+              <span class="wink-eye"></span>
+              <span class="wink-mouth"></span>
+            </span>
+          </p>
+          <p class="quote-headline">This spot is saving a seat for your quote.</p>
+          <p class="quote-copy">If you liked what you tried, leave a short note — we only publish a quote with your say-so.</p>
+          <div class="quote-actions">
+            <a class="button primary" href="feedback.html">Leave a note <span aria-hidden="true">→</span></a>
+            <a class="quote-secondary" href="mailto:hello@raghvendrasingh.com?subject=Decision%20Evaluator%20%E2%80%94%20something%20broke">Tell me what broke</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proof-cta"><a class="button primary" href="feedback.html">Share your feedback</a><p>Used the evaluator or ran a pilot? Tell us what changed. Quotes are published only with your consent.</p></div>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section class="section steps-bg" id="faq" aria-labelledby="faq-title" data-dock="pilot">
+  <div class="wrap">
+    <div class="section-head center"><p class="eyebrow">FAQ</p><h2 id="faq-title" data-lines>Questions buyers ask</h2></div>
+    <div class="faq">
+      <details><summary>What do I need to bring?</summary><p>A screenshot or a link to the flow you want to decide on. You can also start from a worked example to see how a review works.</p></details>
+      <details><summary>What are the four criteria?</summary><p>Clarity (can users tell what they're deciding and what happens next?), Recovery (can they undo or correct a mistake?), Effort (does the flow reuse what they've already provided?) and Feedback (can they tell whether an action is pending, complete or needs attention?). Each is rated 0–2.</p></details>
+      <details><summary>Is my data stored or shared?</summary><p>In the browser demo, ratings, notes, screenshots and drafts stay in your browser's local storage on your device. They are not sent to an Elevate Thrive server. See the <a href="privacy.html">privacy note</a>.</p></details>
+      <details><summary>Is the score a validated benchmark?</summary><p>No. The score is a structured self-assessment that helps a team agree on one priority. Business results are recorded separately, with a baseline, sample and time period, so a UX rating is never presented as measured performance.</p></details>
+      <details><summary>What's included in the ₹15,000 team pilot?</summary><p>One branded review run with Raghvendra, a baseline and test plan, and a follow-up readout of what changed. It's a one-time fee.</p></details>
+      <details><summary>How do I start a pilot?</summary><p>Fill in the short form below or email <a href="mailto:hello@raghvendrasingh.com?subject=Decision%20Evaluator%20team%20pilot">hello@raghvendrasingh.com</a>. You'll get a reply to agree the flow and timing.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FINAL CTA + LEAD CAPTURE -->
+<section class="section cta" id="pilot" aria-labelledby="pilot-title" data-dock="none" data-dock-theme="dark">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Team pilot · ₹15,000 one-time</p>
+      <h2 id="pilot-title" data-lines>Pick the flow that's costing you most. Leave with one fix to test.</h2>
+      <p class="lede">Tell us about the flow. Raghvendra replies personally to agree scope and timing.</p>
+      <ul class="checks">
+        <li>One branded review on your real flow</li>
+        <li>Baseline and test plan your team can run</li>
+        <li>Follow-up readout of what changed</li>
+      </ul>
+      <div class="pilot-terms">
+        <div>
+          <h4>Pilot duration</h4>
+          <p>The team pilot is a founder-led, one-time engagement, not a subscription. It runs for 14 days from the agreed start date after payment. It includes one branded review of a chosen flow, a baseline and written test plan, and one follow-up readout, delivered directly by me. The Decision Evaluator is still being built, so this is an early pilot of a product in development, not a finished platform.</p>
+        </div>
+        <div>
+          <h4>GST / tax note</h4>
+          <p>The fee is ₹15,000, payable in full. GST is not charged at this time, as I am a solo entrepreneur and GST registration is in process. A receipt will be issued for the payment. Once GST registration is complete, this page and future invoices will be updated to include GST at 18%, as applicable.</p>
+        </div>
+        <div>
+          <h4>Payment terms</h4>
+          <p>Payment is due in full at checkout, before the pilot starts, through the Razorpay payment page. If you cancel before work starts, you will receive a full refund to the original payment method, usually within 7–14 working days. Because this is an early pilot of a platform still being built, you will also receive a full refund if the pilot cannot be delivered as described, or if the product does not work as presented. Once work has started and the pilot is delivered as described, the fee is otherwise not refundable for a change of mind. For refunds or invoice questions, write to hello@raghvendrasingh.com.</p>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:22px"><a class="button sun js-razorpay" href="https://rzp.io/rzp/O9NhPGpb" target="_blank" rel="noopener">Buy the team pilot · ₹15,000</a></div>
+      <p class="pay-note js-razorpay-ok"><span aria-hidden="true">🔒</span>Secure payment via Razorpay · opens in a new tab</p>
+      <p style="margin-top:16px">Want to talk first? Use the form. Not ready? <a href="decision-evaluator.html?demo=review">Try a sample review</a>.</p>
+    </div>
+    <form class="lead-form" id="lead-form" data-dock-hide-pill action="mailto:hello@raghvendrasingh.com?subject=Decision%20Evaluator%20team%20pilot" method="post" enctype="text/plain" aria-labelledby="form-title" novalidate>
+      <h3 id="form-title">Request a pilot</h3>
+      <p class="sub">This opens your email app with your details filled in. Nothing is sent until you press send.</p>
+      <div class="field-row">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="f-role">Your role</label>
+          <select id="f-role" name="role"><option>Founder</option><option>Product manager</option><option>Design lead</option><option>Other</option></select></div>
+      </div>
+      <div class="field"><label for="f-flow">Which flow do you want reviewed?</label><textarea id="f-flow" name="flow" placeholder="e.g. Checkout, onboarding, rescheduling a booking"></textarea></div>
+      <button class="button primary" type="submit">Request a pilot</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <p class="form-fine">Prefer plain email? Write to <a href="mailto:hello@raghvendrasingh.com?subject=Decision%20Evaluator%20team%20pilot">hello@raghvendrasingh.com</a>. Your email is used only to reply. <a href="privacy.html">Privacy</a></p>
+    </form>
+  </div>
+</section>
+<!-- 12. NEXT: try the evaluator -->
+<section class="next-band" aria-labelledby="next-title" data-dock="none" data-dock-theme="dark">
+  <a class="next-link" href="decision-evaluator.html?demo=review">
+    <span class="eyebrow">Next</span>
+    <span class="next-title" id="next-title">Try the evaluator <span aria-hidden="true">→</span></span>
+    <span class="next-sub">Open the worked example in your browser. Free, no sign-up.</span>
+  </a>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="./"><picture><source media="(max-width:640px)" srcset="assets/c-cobalt-thrive-mobile-dark.svg"><img class="brand-logo" src="assets/c-cobalt-thrive-dark.svg" width="212" height="51" alt="elevatethrive, by Raghvendra Singh"></picture></a><p style="margin:6px 0 0">Product Decision Evaluator · Turn critique into one fix to test.</p></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="decision-evaluator.html?demo=blank">Start a review</a>
+        <a href="ten-heuristic-evaluation.html">Heuristic review</a>
+        <a href="#plans">Pricing</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:hello@raghvendrasingh.com">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-meta"><p>© 2026 Elevate Thrive Consulting</p><p>Built by <a href="https://www.raghvendrasingh.com" style="color:#fff">Raghvendra Singh</a></p></div>
+  </div>
+</footer>
+
+<script src="data/site-data.js" defer></script>
+<script src="site-data-render.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="dock.js" defer></script>
+<script src="type-switcher.js" defer></script>
+<script src="coach.js" defer></script>
+<script>
+/* Razorpay buy buttons: the link lives ONLY in data-razorpay-link on #razorpay-buy */
+(function(){
+  var src=document.getElementById('razorpay-buy');if(!src)return;
+  var link=(src.getAttribute('data-razorpay-link')||'').trim();
+  var ok=/^https:\/\/(rzp\.io|razorpay\.me|pages\.razorpay\.com)\//.test(link);
+  if(!ok)return;
+  document.querySelectorAll('.js-razorpay').forEach(function(a){a.href=link;a.target='_blank';a.rel='noopener';});
+  document.querySelectorAll('.js-razorpay-ok').forEach(function(n){n.hidden=false;});
+  document.querySelectorAll('.js-razorpay-todo').forEach(function(n){n.hidden=true;});
+})();
+(function(){
+  var form=document.getElementById('lead-form');if(!form)return;
+  var status=document.getElementById('form-status');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=form.elements;var name=f['name'].value.trim(),email=f['email'].value.trim();
+    if(!name||!email||!f['email'].checkValidity()){
+      status.style.color='#9b1c0c';
+      status.textContent='Please add your name and a valid work email.';
+      (!name?f['name']:f['email']).focus();return;
+    }
+    var body='Hi Raghvendra,\n\nI would like to request a Decision Evaluator team pilot.\n\n'+
+      'Name: '+name+'\nEmail: '+email+'\nCompany: '+(f['company'].value.trim()||'-')+
+      '\nRole: '+f['role'].value+'\nFlow to review: '+(f['flow'].value.trim()||'-')+'\n';
+    status.style.color='';
+    status.textContent='Opening your email app… If nothing opens, email hello@raghvendrasingh.com.';
+    window.location.href='mailto:hello@raghvendrasingh.com?subject='+encodeURIComponent('Decision Evaluator team pilot · '+name)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

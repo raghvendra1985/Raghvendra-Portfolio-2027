@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="en" data-type="a">
+<head>
+<script>(function(){try{var k='et-type-preview',ok=/^(current|a|b|c)$/,q=new URLSearchParams(location.search).get('type'),s=null;try{s=localStorage.getItem(k)}catch(e){}var t=q&&ok.test(q)?q:(s&&ok.test(s)?s:'a');document.documentElement.setAttribute('data-type',t);if(q&&ok.test(q))try{localStorage.setItem(k,q)}catch(e){}}catch(e){document.documentElement.setAttribute('data-type','a')}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Decision Evaluator · Elevate Thrive</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{font-family:"Helvetica Neue",Arial,sans-serif;color:#1d1d1f;background:#f5f5f7;--blue:#0022cb;--line:#dfe3ef;--muted:#596270;--ink:#1d1d1f}
+*{box-sizing:border-box}body{margin:0}a{color:var(--blue);text-underline-offset:3px}button,input,textarea,select{font:inherit}button,select{cursor:pointer}button{min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-weight:650}button:hover{border-color:var(--blue)}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #0022cb;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,48px)}.bar{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:750}.mark{background:var(--blue);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:19px}.bar a{font-size:.9rem}main{padding-bottom:44px}.intro{padding:36px 0 28px;display:flex;align-items:end;justify-content:space-between;gap:20px}.eyebrow{font-size:.8rem;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);font-weight:750;margin:0 0 10px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.15rem,5vw,3.45rem);letter-spacing:-.065em;line-height:1;margin-bottom:12px}h2{letter-spacing:-.035em;margin-bottom:7px}h3{font-size:1.05rem;margin-bottom:5px}.muted,.hint{color:var(--muted);line-height:1.5}.intro p:last-child{margin-bottom:0}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,2.5vw,28px)}.field{display:block;font-weight:700;margin-bottom:7px}input,textarea,select{width:100%;background:#fbfcff;border:1px solid #bdc5da;border-radius:8px;padding:10px 11px;color:var(--ink);min-height:44px}textarea{resize:vertical}.criterion{padding:18px 0;border-top:1px solid var(--line)}.criterion:first-child{margin-top:18px}.hint{font-size:.9rem;margin-bottom:9px}.criterion select{margin-bottom:7px}.criterion .hint:last-child{margin-bottom:0}.result{background:#eef0ff;border-color:#dce1fa}.result-head{display:flex;justify-content:space-between;align-items:start;gap:10px}.badge{border:1px solid #c3cbf4;background:#fff;color:#0022cb;border-radius:999px;padding:6px 10px;font-weight:750;white-space:nowrap;font-size:.9rem}.result-card{padding:16px;background:white;border:1px solid #dce1fa;border-radius:11px;margin:14px 0}.result-card p:last-child{margin-bottom:0}.result-card p{line-height:1.45}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.micro{font-size:.875rem;line-height:1.5;color:var(--muted)}.status{min-height:1.5em;margin:7px 0 0}.follow{margin-top:18px;padding-top:15px;border-top:1px solid #cdd4ee}.follow p{margin-bottom:6px}.result ul{padding-left:20px;line-height:1.55}.result li{margin:4px 0}details summary{cursor:pointer;font-weight:650}details{margin-top:12px}.draft{padding-top:16px;border-top:1px solid var(--line)}.draft p{margin:6px 0 0}.example{flex:none}.changed{color:#0022cb;font-weight:650} [hidden]{display:none!important}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.intro{padding-top:28px}}@media(max-width:380px){.bar a{font-size:.78rem}.bar{gap:8px}.brand{font-size:.9rem}}
+.reference{margin-top:16px} .reference input{margin-bottom:8px} .reference img{display:block;max-width:100%;max-height:360px;margin-top:10px;border-radius:8px} .criterion textarea{margin-top:7px} .commitment{display:flex;align-items:center;gap:8px;margin:12px 0} .commitment input{width:19px;min-height:19px} #jump{display:none}@media(max-width:820px){#jump:not([hidden]){display:inline-block}}
+.workspace-side{min-width:0;display:grid;gap:20px}.gallery{display:grid;gap:10px}.gallery img{display:block;max-width:100%;max-height:440px;margin:auto;object-fit:contain}.gallery-stage{background:#f3f5fb;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.gallery-stage img{width:100%;height:auto}.thumbs{display:flex;gap:8px;overflow:auto;padding:4px 3px 8px}.thumbs button{flex:0 0 84px;padding:4px;min-height:61px}.thumbs button[aria-pressed=true]{border:2px solid var(--blue);background:#eef0ff}.thumbs img{width:72px;height:46px;object-fit:contain}.site-thumb{font-size:.8rem;overflow:hidden}.gallery iframe{display:block;width:100%;height:400px;border:0;background:white}.reference-name{overflow-wrap:anywhere;margin:0}.gallery-title{margin-bottom:8px}.gallery-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.gallery-link{display:inline-block;margin-top:8px}.source-card{scroll-margin-top:12px}.gallery-placeholder{padding:20px;margin:0}.reference-jump{display:inline-block;margin-top:12px}
+
+:root{background:#f5f5f7;--blue:#0022cb;--ink:#1d1d1f;--line:#e2e3e8}
+body{background:radial-gradient(ellipse at 95% 0,#eef1ff 0,transparent 47%),#f5f5f7}
+header{background:#ffffffd9}.bar{min-height:58px}.intro{padding-block:30px 26px}.intro h1{max-width:710px}.panel{border-radius:21px;box-shadow:0 6px 20px #1d1d1f08}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.workspace-side{gap:14px}.result{background:#eef1ff}.gallery-stage{background:#f5f5f7}.gallery-placeholder{padding:14px}.gallery-actions:empty{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.steps button{font-size:.85rem;padding:8px 4px;color:var(--muted)}.steps button[aria-current=step]{background:#eef1ff;border-color:#0022cb;color:#0022cb}.steps button[data-rated=true]::after{content:" ✓";color:#176443}
+.criterion:first-child,.criterion{margin:14px 0 0;border:0;padding:0 0 12px}.criterion>.field{font-size:1.23rem;letter-spacing:-.025em}
+.rating-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 7px}.rating-chips button{font-size:.9rem;padding:8px 4px}.rating-chips [aria-pressed=true]{border-color:var(--blue);background:#eef1ff;color:#0022cb}.exclude{min-height:44px;padding:6px 0;border:0;background:transparent;text-decoration:underline;color:var(--muted);font-size:.85rem}
+.step-controls{display:flex;justify-content:space-between;gap:10px;margin:12px 0 16px}.step-controls button:last-child{margin-left:auto}.reference{margin-top:14px;padding:10px 12px;border-radius:10px;background:#f5f5f7}.reference summary,.draft summary{min-height:34px;align-content:center}.draft{padding-top:10px}.draft p{margin-bottom:4px}.criterion details{margin:5px 0 12px}.result-card{margin:9px 0 12px}.result-card p{margin-bottom:10px}.gallery .micro{margin-bottom:0}.follow{margin-top:12px}.result details{margin-bottom:12px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.intro{padding-block:23px 19px}.workspace-side{gap:12px}.steps button{font-size:.8rem}}
+.example{background:#eed200;border-color:#eed200;color:#0a1a33}
+.score-story{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white}.score-story ol{padding:0;list-style:none;margin:0;display:grid;gap:8px}.score-story li{display:grid;grid-template-columns:minmax(100px,1fr) 64px 44px;align-items:center;gap:8px;margin:0;font-size:.875rem}.score-story meter{width:64px;height:12px;accent-color:var(--blue)}.score-story li strong{text-align:right}.score-story .micro{margin:10px 0 0}.score-story li[data-priority=true]>span{font-weight:750;color:var(--blue)}
+
+.score-story{padding:15px;position:relative}.score-story h3{margin-bottom:12px}
+.infographic-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}
+.score-ring{width:84px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--blue) var(--score-fill,0%),#e5e9fa 0);font-variant-numeric:tabular-nums}.score-ring>span{display:grid;place-content:center;text-align:center;width:66px;aspect-ratio:1;border-radius:50%;background:white;font-weight:800;font-size:1.38rem;line-height:1.05}.score-ring small{font-size:.7rem;color:var(--muted);font-weight:600}
+.infographic-head p{margin:0}.infographic-head h3{margin:0 0 4px}
+.score-story ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.score-story li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:9px;border:1px solid var(--line);border-radius:9px;background:#f5f5f7}.score-story li[data-priority=true]{background:#fff9ce;border-color:#eed200}.score-story li[data-priority=true]>span{color:var(--ink)}.score-story li>span{overflow-wrap:anywhere}.segments{grid-column:1/-1;display:flex;gap:4px}.segments i{height:5px;background:#dfe4f4;flex:1;border-radius:3px}.segments i[data-filled=true]{background:var(--blue)}.score-story .micro{margin:0}.score-story #evidence-coverage{margin-top:10px}.score-story li[data-excluded=true]{background:white}.result-head>.badge{display:none}
+.industry-field{margin-top:12px}.industry-mark{display:inline-grid;place-items:center;min-width:26px;min-height:24px;border-radius:6px;background:var(--sector-bg,#eef1ff);color:var(--sector-ink,#0022cb);padding:2px 7px;font-weight:750}.industry-context{display:flex;align-items:center;gap:7px;margin-bottom:5px!important}[data-industry=fintech] .result{--sector-bg:#e1f4e8;--sector-ink:#155638}[data-industry=healthcare] .result{--sector-bg:#dff3f4;--sector-ink:#14525a}[data-industry=travel] .result{--sector-bg:#fff0d5;--sector-ink:#754510}
+.sector-graphic{margin:0 0 12px;padding:10px 13px;border-radius:11px;background:var(--sector-bg);color:var(--sector-ink)}.sector-scene{display:flex;align-items:center;gap:8px;margin-bottom:7px}.sector-symbol{background:white;border:1px solid currentColor;border-radius:8px;min-width:46px;padding:5px 9px;text-align:center;font-weight:800}.sector-route{flex:1;border-top:2px dashed currentColor;opacity:.55}.sector-check{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:27px;height:27px;font-weight:750}.sector-graphic figcaption{font-size:.86rem;font-weight:650}
+.intro h1{font-size:clamp(2.25rem,5vw,4rem)}.intro .muted{max-width:35ch}.result-head .hint{margin-bottom:2px}.result-head #rubric-link{display:inline-block;margin-bottom:4px}.result .result-card p:last-child{margin:0}
+body[data-industry=fintech]{--blue:#18513f;--ink:#192f26;--muted:#47584c;--line:#d2d8c8;background:repeating-linear-gradient(0deg,transparent 0 31px,#18513f0a 31px 32px),#f3efe4;color:var(--ink)}
+[data-industry=fintech] header{background:#f9f5e9}[data-industry=fintech] .intro h1,[data-industry=fintech] h2{font-family:Georgia,serif;letter-spacing:-.045em}
+[data-industry=fintech] .panel{background:#fffdf4;border-radius:12px}[data-industry=fintech] .result{background:#e9eee2}[data-industry=fintech] .gallery-stage,[data-industry=fintech] .reference,[data-industry=fintech] .score-story li{background:#f4f1e5}
+[data-industry=fintech] .sector-graphic{background:#e1ecdb;border:1px dashed #76927e}[data-industry=fintech] .steps [aria-current=step],[data-industry=fintech] .rating-chips [aria-pressed=true]{background:#e3eee0;border-color:#18513f;color:#18513f}[data-industry=fintech] .example{background:#ead7a6;border-color:#cab171;color:#392d19}[data-industry=fintech] .score-story li[data-priority=true]{background:#f8edcc;border-color:#cab171}
+body[data-industry=healthcare]{--blue:#16626d;--line:#d2e4e7;background:#eff8f8} [data-industry=healthcare] .result{background:#e4f3f3}
+body[data-industry=travel]{--blue:#17527a;--line:#d7e1e6;background:#eef5f7} [data-industry=travel] .result{background:#e5eff6}
+body[data-industry] :focus-visible{outline-color:var(--blue)}
+body[data-industry=beauty]{--blue:#8b2c54;--ink:#32232a;--muted:#66505a;--line:#ead9df;background:#fcf3f5;color:var(--ink)}
+[data-industry=beauty] header{background:#fff9fa}[data-industry=beauty] h1,[data-industry=beauty] h2{font-family:Georgia,serif}
+[data-industry=beauty] .result{background:#f8e7ee;--sector-bg:#f0d7e3;--sector-ink:#6f2144}
+[data-industry=beauty] .reference,[data-industry=beauty] .gallery-stage{background:#fbf1f5}
+[data-industry=beauty] .steps [aria-current=step],[data-industry=beauty] .rating-chips [aria-pressed=true]{background:#f8e7ee;color:#6f2144;border-color:#8b2c54}
+.brand-settings{margin:0 0 14px}.brand-settings summary{min-height:44px;align-content:center;color:var(--blue)}.theme-fields{display:flex;align-items:end;gap:12px;flex-wrap:wrap;max-width:500px}.theme-fields>div:first-child{flex:1;min-width:180px}.theme-fields input{min-width:70px;padding:5px}.brand-settings p{margin:5px 0}
+body[data-industry=beauty]{--blue:#a51b52;--line:#ead7e0;background:linear-gradient(155deg,#fff 12%,#fff2f7 56%,#fff 96%)}body[data-industry=beauty] .example{background:#a51b52;border-color:#a51b52;color:#fff}
+body[data-industry=custom]{background:color-mix(in srgb,var(--blue) 5%,white)}body[data-industry=custom] .result{background:color-mix(in srgb,var(--blue) 8%,white)}body[data-industry=custom] .steps [aria-current=step],body[data-industry=custom] .rating-chips [aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,white)}
+.kit-fields{max-width:820px;margin-top:12px;align-items:start}.kit-fields>div{flex:1 1 180px;min-width:0}.kit-fields input{width:100%}.kit-fields button{margin-top:6px}.brand img{width:42px;height:38px;object-fit:contain}.intro{position:relative;isolation:isolate}.intro>*:not(img){position:relative}.intro [id=brand-cover]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;border-radius:inherit}.intro.has-cover{min-height:210px;align-items:end;padding:24px;margin:18px 0;border-radius:var(--kit-radius,18px);overflow:hidden;color:#fff}.intro.has-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101821e8,#101821b8);z-index:-1}.intro.has-cover .eyebrow,.intro.has-cover .muted{color:#fff}.intro.has-cover button{color:#1d1d1f;background:#fff;border-color:#fff}body.has-kit .panel,body.has-kit .score-story,body.has-kit .result-card,body.has-kit .gallery-stage{border-radius:var(--kit-radius,17px)}body.has-kit .intro h1,body.has-kit h2{font-family:var(--kit-heading,inherit)}body.has-kit [class=sector-symbol],body.has-kit .industry-mark{border-radius:var(--kit-radius,6px)}body[data-icon-style=outline] :is(.industry-mark,.sector-symbol,.mark,.sector-check){background:transparent;border:1px solid var(--blue);color:var(--blue)}body[data-icon-style=solid] :is(.industry-mark,.sector-symbol,.mark,.sector-check){background:var(--blue);color:white;border-color:var(--blue)}
+@media(max-width:550px){.kit-fields>div{flex-basis:100%}}
+body.demo-team .intro:not(.has-cover){min-height:175px;padding:24px;margin:18px 0;border-radius:12px;color:#fff;background:repeating-linear-gradient(0deg,transparent 0 27px,#ffffff13 27px 28px),linear-gradient(110deg,#153e31,#26634f)}body.demo-team .intro:not(.has-cover) :is(.eyebrow,.muted){color:#fff}body.demo-team .intro:not(.has-cover) .actions button{background:#fff;color:#153e31;border-color:#fff}
+#business-inputs .field{margin-top:8px}#business-result .micro{margin-bottom:5px}#business-result details p{margin-top:8px}.result .intervention-list{list-style:none;padding:0;margin:0}.intervention-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}.intervention-list button{font-size:.8rem;padding:5px 8px}.intervention-list .priority-label{font-weight:750;color:var(--blue)}
+.attention-stage{position:relative;width:fit-content;max-width:100%;margin:auto;overflow:hidden}.gallery-stage .attention-stage img{width:auto;max-width:100%;height:auto;max-height:440px}.attention-stage #attention-overlay,.attention-stage #attention-target{position:absolute;inset:0;width:100%;height:100%}.attention-stage #attention-overlay{pointer-events:none}.attention-stage #attention-target{background:transparent;border:0;padding:0;cursor:crosshair}.attention-stage #attention-target:focus-visible{outline-offset:-4px}.attention-spot{position:absolute;transform:translate(-50%,-50%);width:clamp(42px,16%,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff2328bd 0%,#ff8c2a99 24%,#ffd72a73 45%,#55d07c55 63%,transparent 73%);display:grid;place-items:center;color:#fff;text-shadow:0 1px 3px #27110a;font-weight:850;font-size:1.2rem}.attention-inputs{display:flex;gap:8px;margin:9px 0}.attention-inputs label{flex:1;min-width:0;font-size:.85rem}.attention-inputs input{margin-top:3px}#attention-controls .gallery-actions{margin-top:5px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#attention-data ol{max-height:170px;overflow:auto}.intervention-list>li>span{overflow-wrap:anywhere;min-width:0}
+@media(max-width:380px){.scores li,.score-story li{overflow-wrap:anywhere}.steps button{min-width:0}.attention-inputs{flex-wrap:wrap}.attention-inputs label{min-width:105px}}
+.measurement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.measurement-grid label{font-size:.9rem;font-weight:650}.measurement-grid input{margin-top:3px}.measurement-result{border-left:3px solid var(--blue);padding:8px 10px;margin:10px 0;background:#f5f7ff}.measurement-result #measure-comparison{font-weight:700}
+#impact-story{margin:0;padding:13px 0 8px}#impact-title{font-size:1.1rem;font-weight:800;line-height:1.2;letter-spacing:-.025em}.impact-logic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.impact-logic p{margin:0;padding:9px;background:white;border:1px solid var(--line);border-radius:8px;font-size:.85rem}.impact-logic strong,.impact-logic span{display:block}.impact-logic strong{margin-bottom:3px}.impact-logic span,#impact-metric{overflow-wrap:anywhere}.impact-banner{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:9px 0;font-size:.86rem;font-weight:700}.impact-banner strong{white-space:nowrap;background:#fff3a6;color:#29231a;border-radius:6px;padding:5px 8px}.impact-row{display:grid;grid-template-columns:68px minmax(0,1fr) 52px;align-items:center;gap:6px;margin:6px 0;font-size:.82rem}.impact-row strong{text-align:right;font-variant-numeric:tabular-nums}.impact-track{height:9px;border-radius:6px;background:#dce2f3;overflow:hidden}.impact-track i{display:block;height:100%;background:#6575a7;border-radius:inherit}.impact-row:last-child .impact-track i{background:var(--blue)}@media(max-width:420px){.impact-logic{grid-template-columns:1fr}}
+.workspace-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px}.workspace-nav a{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:6px 11px;border:1px solid var(--line);background:white;border-radius:9px;text-decoration:none;font-weight:700;color:var(--ink)}.ui-icon{font-weight:800;color:var(--blue);font-size:1.15rem}.reference-empty{text-align:center;min-height:145px;display:grid;justify-items:center;align-content:center;gap:5px}.reference-empty>.ui-icon{font-size:2rem;line-height:1.1}.reference-empty p{margin:3px 0}.source-card .reference{margin-top:9px}.review-options{margin:9px 0}.review-options summary,.criterion details summary{min-height:36px;align-content:center}.criterion details textarea{margin-bottom:5px}#jump:not([hidden]){display:inline-block;min-height:34px;font-weight:700}.impact-mosaics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.impact-mosaics>div{min-width:0;max-width:210px;background:white;border:1px solid var(--line);border-radius:9px;padding:7px}.impact-tile-label{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-size:.8rem;margin-bottom:5px}.impact-tile-label strong{font-size:1.02rem;font-variant-numeric:tabular-nums}.impact-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.impact-grid i{aspect-ratio:1;border-radius:3px;background:linear-gradient(to right,var(--blue) var(--tile-fill),#e4e8f5 var(--tile-fill))}#impact-grid-key{margin-top:7px}.impact-row,.impact-track{display:none}
+@media(max-width:370px){.workspace-nav a{padding-inline:7px;font-size:.86rem}}
+.workspace-nav{width:fit-content;max-width:100%;padding:4px;margin-bottom:18px;background:#fff;border:1px solid var(--line);border-radius:12px;gap:3px}.workspace-nav a{border:0;background:transparent;min-height:42px}.workspace-nav a:hover{background:color-mix(in srgb,var(--blue) 8%,white)}.workspace-nav a:focus-visible{z-index:1}.layout .panel{box-shadow:0 12px 32px #111b3c0a}.layout h2{letter-spacing:-.045em}.result .score-story{border-radius:14px}.result .score-story li[data-priority=true]{border-width:1px}.score-ring{width:90px}.score-ring>span{width:71px}.reference-empty{min-height:133px}.workspace-nav .ui-icon{min-width:1em}.intro .actions{gap:8px}.intro .muted{margin-bottom:0}
+.layout{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:18px}.workspace-side{gap:12px}.assessment-panel,.source-card,.result{border-radius:15px}.assessment-panel h2,.source-card h2,.result h2{margin-bottom:9px}.source-card .gallery{gap:7px}.reference-empty{background:#fff;border:1px dashed var(--line);min-height:114px}.reference-empty .ui-icon{display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 8%,white);border-radius:8px;width:34px;height:34px;font-size:1.4rem}.reference-empty button{border-color:transparent;color:var(--blue);min-height:40px;padding-block:5px}.result{background:color-mix(in srgb,var(--blue) 6%,white)}.score-story{box-shadow:0 5px 13px #172a6a0b}.infographic-head{margin-bottom:10px}.criterion-tile-name{display:flex;gap:5px;align-items:center}.criterion-glyph{flex:none;min-width:21px;text-align:center;border-radius:5px;background:#fff;color:var(--blue);font-size:1rem;line-height:21px;font-weight:750}.result #feedback:has(h3){border-left:3px solid var(--blue)}.result #feedback h3{font-size:1.17rem;line-height:1.2}.result .impact-grid i{border-radius:2px}.result .impact-banner{padding-top:5px}.workspace-nav a[aria-current=location]{color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,white)}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.workspace-nav{width:auto}}
+</style>
+<link rel="stylesheet" href="visual-language.css">
+<link rel="preload" href="fonts/space-grotesk-latin-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-normal-100900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="type.css">
+<style>
+/* results-only editorial touches + motion (motion: evaluator-motion.js; none under reduced motion) */
+body:not([data-industry="fintech"]):not([data-industry="beauty"]) #result-title{font-family:var(--f-serif);font-weight:400;font-size:clamp(2rem,3.2vw,2.6rem);line-height:1;letter-spacing:-.01em}
+.score-ring{background:conic-gradient(var(--blue) var(--score-anim,var(--score-fill,0%)),#e5e9fa 0)}
+.score-story.et-play{animation:et-clip .4s cubic-bezier(.22,1,.36,1) both}
+.score-story.et-play .segments i[data-filled=true]{transform-origin:0 50%;animation:et-bar .6s cubic-bezier(.33,1,.68,1) .15s both}
+.score-story.et-play li:nth-child(2) .segments i[data-filled=true]{animation-delay:.21s}
+.score-story.et-play li:nth-child(3) .segments i[data-filled=true]{animation-delay:.27s}
+.score-story.et-play li:nth-child(4) .segments i[data-filled=true]{animation-delay:.33s}
+@keyframes et-clip{from{clip-path:inset(0 0 100% 0 round 12px)}to{clip-path:inset(0 0 0 0 round 12px)}}
+@keyframes et-bar{from{transform:scaleX(0)}to{transform:none}}
+header .brand{view-transition-name:brand}
+@media(prefers-reduced-motion:reduce){.score-story.et-play,.score-story.et-play .segments i{animation:none!important}}
+.review-feedback-cta{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.review-feedback-cta p{margin:0 0 12px}
+.review-feedback-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:9px;background:var(--blue);border:1px solid var(--blue);color:#fff;text-decoration:none;font-weight:720}
+.review-feedback-button:hover{box-shadow:0 0 0 3px #0022cb30}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><div class="bar"><span class="brand"><img id="brand-logo" alt="" hidden><img id="brand-default-logo" class="brand-logo" src="assets/c-cobalt-thrive-light.svg" width="212" height="51" alt="elevatethrive, by Raghvendra Singh"><span class="mark" id="brand-mark" aria-hidden="true" hidden>E</span><span id="brand-label" hidden>Elevate Thrive</span></span><a href="./">Decision Evaluator overview</a></div></header>
+<main id="main-content" tabindex="-1">
+<div class="intro" id="brand-hero"><img id="brand-cover" alt="" hidden><div><p class="eyebrow">Studio tools · Design critique</p><h1>Product Decision Evaluator</h1><p class="muted">Find one fix worth testing.</p></div><div class="actions"><button id="fintech-example" type="button">Preview fintech review</button><button class="example" id="example" type="button">Try a worked example</button></div></div>
+<details class="brand-settings"><summary>Workspace theme</summary>
+<div class="theme-fields"><div><label class="field" for="workspace-theme">Appearance</label><select id="workspace-theme"><option value="auto">Match the flow</option><option value="elevate">Elevate Thrive</option><option value="beauty">Nykaa-inspired beauty</option><option value="fintech">Vintage fintech</option><option value="custom">Custom brand</option></select></div>
+<div id="theme-custom" hidden><label class="field" for="theme-color">Brand accent</label><input id="theme-color" type="color" value="#0022cb"></div></div><div class="theme-fields kit-fields">
+<div><label class="field" for="kit-name">Workspace name</label><input id="kit-name" maxlength="60" placeholder="Your brand"></div>
+<div><label class="field" for="kit-icons">Icon style</label><select id="kit-icons"><option value="default">Default</option><option value="outline">Outline</option><option value="solid">Solid</option></select></div>
+<div><label class="field" for="kit-logo">Logo image</label><input type="file" id="kit-logo" accept="image/png,image/jpeg,image/webp"><button id="kit-remove-logo" hidden>Remove logo</button></div>
+<div><label class="field" for="kit-cover">Cover image</label><input type="file" id="kit-cover" accept="image/png,image/jpeg,image/webp"><button id="kit-remove-cover" hidden>Remove cover</button></div>
+</div>
+<p class="micro">PNG, JPEG, or WebP up to 750 KB per image. Use images your team owns or has permission to use.</p>
+<details><summary>Design tokens and icons</summary>
+<p class="micro">Import a JSON kit to apply supported colors, typography, corner radius, and symbols. Export the current kit as a starting point.</p>
+<label class="field" for="kit-import">Import brand kit JSON</label><input type="file" id="kit-import" accept=".json,application/json">
+<div class="actions"><button id="kit-export">Export brand kit</button><button id="kit-reset">Reset brand kit</button></div></details>
+<p class="micro" id="theme-status" role="status"></p>
+</details>
+<nav class="workspace-nav" aria-label="Workspace sections">
+<a href="#gallery-title"><span class="visual-icon" aria-hidden="true">▧</span> Reference</a>
+<a href="#assessment"><span class="visual-icon" data-tone="mint" aria-hidden="true">✓</span> Review</a>
+<a href="#result-title"><span class="visual-icon" data-tone="sun" aria-hidden="true">▥</span> Results</a></nav>
+<div class="layout">
+<section class="panel assessment-panel" aria-labelledby="assessment"><h2 id="assessment" tabindex="-1">Assess your flow</h2>
+<label class="field" for="flow">Feature or flow <span class="micro">(optional)</span></label><input id="flow" placeholder="e.g. Reschedule a mentoring session">
+
+<details class="review-options"><summary>Review options</summary><label class="commitment"><input id="hard-to-undo" type="checkbox"> The main action is hard to undo</label></details>
+<details class="reference" id="rubric"><summary tabindex="-1">Evaluation rubric and sources</summary>
+<p class="hint"><strong>Rubric by Elevate Thrive.</strong> Informed by Jakob Nielsen’s usability heuristics on clear language, user control, memory load, and feedback. Elevate Thrive defines the four checks, scoring, and priority rules for this tool. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener noreferrer">Read Nielsen’s heuristics</a>.</p>
+<p class="hint">This rubric compares your flow against four observable behaviors. Use a walkthrough, a prototype test, or production evidence. A screenshot can show what is visible on one screen.</p>
+<ul class="hint"><li><strong>0 · Needs work.</strong> The behavior is missing or breaks in a relevant scenario.</li><li><strong>1 · Partly works.</strong> It works in some cases, with a gap you can describe.</li><li><strong>2 · Works well.</strong> It meets the criterion in the relevant scenarios you checked.</li></ul>
+<p class="hint">The score is an equally weighted self-assessment. Skip a criterion only when it does not apply. Use evidence to explain each rating and validate the recommendation with a test.</p>
+<p class="hint">The lowest rating sets the first priority. Ties use clarity, recovery, feedback, then effort. A zero in recovery takes precedence when the main action is hard to undo.</p>
+<p class="hint">The results display follows public guidance for readable charts and transparent data sources. <a href="https://developer.apple.com/design/human-interface-guidelines/charts" target="_blank" rel="noopener noreferrer">Apple’s chart guidelines</a> and <a href="https://www.visualcapitalist.com/creator-hub/faqs/" target="_blank" rel="noopener noreferrer">Visual Capitalist’s editorial guidance</a> inform the presentation. <a href="https://kirby.datawrapper.de/media/pages/blog/chart-types-guide/2dd7f89cdb-1750069229/visualization-types-poster.pdf" target="_blank" rel="noopener noreferrer">Datawrapper’s chart guide</a> informed the unit grids.</p></details>
+<details class="reference" id="business-inputs"><summary>Add a business measure</summary>
+<p class="hint">Compare one outcome against your own target.</p>
+<label class="field" for="business-goal">Goal or metric</label><input id="business-goal" placeholder="e.g. Checkout completion rate">
+<label class="field" for="business-rating">Performance against your target</label><select id="business-rating"><option value="unmeasured">Not measured</option><option value="below">Below target</option><option value="near">Near target</option><option value="meets">Meets or exceeds target</option></select>
+<label class="field" for="business-evidence">Baseline, target, and observed result</label><textarea id="business-evidence" rows="2" placeholder="Add the data source and time period when available"></textarea>
+<details id="measurement-inputs"><summary>Quantify the outcome</summary>
+<p class="hint">Use counts from the same task and comparable groups or time periods. Count the outcome only once per eligible attempt.</p>
+<div class="measurement-grid">
+<label>Baseline outcomes<input id="beforeWins" type="number" min="0" step="1"></label><label>Baseline attempts<input id="beforeTotal" type="number" min="1" step="1"></label>
+<label>Follow-up outcomes<input id="afterWins" type="number" min="0" step="1"></label><label>Follow-up attempts<input id="afterTotal" type="number" min="1" step="1"></label>
+</div>
+<label class="field" for="measure-source">Measurement source and period</label><input id="measure-source" placeholder="e.g. Checkout analytics, 1–14 November">
+<label class="field" for="measure-reference">Public data source URL <span class="micro">(optional)</span></label><input id="measure-reference" type="url" placeholder="https://">
+<label class="field" for="measure-public">Public finding and who it represents</label><textarea id="measure-public" rows="2" placeholder="e.g. Share of shoppers who reported a reason for abandonment"></textarea>
+</details>
+</details>
+<nav class="steps" id="steps" aria-label="Assessment criteria"></nav><div id="criteria"></div><div class="step-controls"><button id="back-step">Back</button><button class="primary" id="next-step">Next criterion</button></div><a id="jump" href="#result-title" hidden>View results</a>
+<details class="draft"><summary>Local draft</summary><p class="micro">Save your inputs and result on this device, then return after your next critique to compare scores.</p><div class="actions"><button id="save">Save draft on this device</button><button id="delete" hidden>Delete saved draft</button></div><p class="micro status" id="draft-status" role="status"></p></details>
+</section>
+<div class="workspace-side">
+<section class="panel source-card" aria-labelledby="gallery-title">
+<h2 class="gallery-title" id="gallery-title" tabindex="-1">Reference viewer</h2>
+<div class="gallery">
+<div id="thumbs" class="thumbs" role="group" aria-label="Reference thumbnails" hidden></div>
+<p class="micro reference-name" id="reference-name" role="status" hidden></p>
+<div class="gallery-stage">
+<div class="gallery-placeholder reference-empty" id="gallery-empty"><span class="visual-icon" aria-hidden="true">▧</span><p>Bring the screen you want to review.</p><button id="show-reference-inputs">Add screenshot or link</button></div>
+<div class="attention-stage" id="attention-stage" hidden>
+<img id="image-preview" hidden>
+<div id="attention-overlay" aria-hidden="true" hidden></div>
+<button id="attention-target" type="button" aria-label="Plot an observation on the image" hidden></button>
+</div>
+<div id="site-view" hidden>
+<p class="micro gallery-placeholder">Some sites block embedded previews. If the preview stays blank or asks you to sign in, open the link in a new tab.</p>
+<iframe id="site-frame" title="Website reference preview" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+</div></div>
+<div class="gallery-actions">
+<button id="preview-site" hidden>Load site preview</button>
+<a id="open-reference" target="_blank" rel="noopener noreferrer" hidden>Open site in new tab</a>
+<a id="open-image" target="_blank" rel="noopener" hidden>Open full-size screenshot</a>
+<button id="remove-image" hidden>Remove screenshot</button>
+<button id="attention-toggle" type="button" aria-pressed="false" hidden>Attention heatmap</button>
+</div>
+<div id="attention-controls" hidden>
+<h3>Attention heatmap</h3>
+<p class="micro">Plot observed areas of attention from a usability session or eye-tracking study. Select a spot on the image or enter coordinates. Each point counts once. A screenshot alone supplies no gaze data.</p>
+<div class="attention-inputs">
+<label>Left to right (%) <input id="attention-x" type="number" min="0" max="100" step="any" value="50"></label>
+<label>Top to bottom (%) <input id="attention-y" type="number" min="0" max="100" step="any" value="50"></label>
+</div>
+<div class="gallery-actions"><button id="attention-add">Add observation</button><button id="attention-undo">Undo last point</button><button id="attention-download">Download points CSV</button></div>
+<p class="micro status" id="attention-status" role="status"></p><details id="attention-data" hidden><summary>Plotted coordinates</summary><ol id="attention-points"></ol></details>
+</div></div><details class="reference"><summary>Add screenshots or a link</summary>
+<label class="field" for="reference-url">Website or prototype link</label><input id="reference-url" type="url" placeholder="https://example.com">
+
+<p id="reference-status" class="micro" role="status"></p>
+<label class="field" for="reference-image">Screenshots</label><input id="reference-image" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+<p id="image-status" class="micro" role="status">Add up to 6 PNG, JPEG, or WebP screenshots, 8 MB each. Images stay in this tab.</p>
+</details></section>
+<section class="panel result" aria-labelledby="result-title">
+<div class="result-head"><div><h2 id="result-title" tabindex="-1">Results &amp; next test</h2><p class="hint" id="progress" role="status"></p><p id="result-announcement" class="sr-only" role="status"></p><a class="micro" href="#rubric" id="rubric-link">Self-assessment · See rubric and sources</a> <a class="micro" href="feedback.html" style="margin-left:10px">Share feedback on this review</a></div></div>
+<section class="score-story" id="score-story" aria-labelledby="score-story-title" hidden>
+<div class="infographic-head"><div id="score-ring" class="score-ring" role="img"><span><span id="score-figure"></span><small>out of 100</small></span></div>
+<div><p class="micro industry-context" id="industry-context" hidden><span class="industry-mark" id="industry-mark" aria-hidden="true"></span><span id="industry-name"></span></p><h3 id="score-story-title">What drove the score</h3><p class="micro" id="score-basis"></p></div></div>
+<figure id="sector-graphic" class="sector-graphic" hidden>
+<div class="sector-scene" aria-hidden="true"><span id="sector-symbol" class="sector-symbol"></span><span class="sector-route"></span><span class="sector-check">✓</span></div>
+<figcaption id="sector-caption"></figcaption></figure><ol id="score-profile"></ol><p class="micro" id="evidence-coverage"></p></section>
+<div class="result-card" id="feedback"></div>
+<div class="review-feedback-cta" id="review-feedback-cta" hidden>
+<p><strong>You finished this review.</strong> Tell me what broke — and what you’d keep.</p>
+<a class="review-feedback-button" href="feedback.html">Share feedback on this review</a>
+</div>
+<section class="score-story" id="business-result" aria-labelledby="business-title">
+<h3 id="business-title" class="section-title-icon"><span class="visual-icon" data-tone="mint" aria-hidden="true">▥</span>Business outcome</h3><p class="micro" id="business-summary"></p>
+<p class="micro" id="business-observation" hidden></p>
+<div class="measurement-result" id="measurement-result" hidden>
+<figure id="impact-story" hidden aria-labelledby="impact-title">
+<figcaption id="impact-title">From design finding to business outcome</figcaption>
+<div class="impact-logic">
+<p><strong>Observed issue</strong><span id="impact-finding"></span></p>
+<p><strong>Change to test</strong><span id="impact-change"></span></p></div>
+<div class="impact-banner"><span id="impact-metric"></span><strong id="impact-delta"></strong></div>
+<div class="impact-mosaics">
+<div><div class="impact-tile-label"><span>Baseline</span><strong id="impact-base"></strong></div><div id="impact-base-grid" class="impact-grid" aria-hidden="true"></div></div>
+<div><div class="impact-tile-label"><span>Follow-up</span><strong id="impact-after"></strong></div><div id="impact-after-grid" class="impact-grid" aria-hidden="true"></div></div>
+</div><p class="micro" id="impact-grid-key">Each square represents 5 percentage points.</p>
+</figure><p id="measure-comparison" class="micro" role="status"></p><p id="measure-method" class="micro"></p></div>
+<p id="measure-public-output" class="micro" hidden></p><a id="measure-public-link" class="micro" target="_blank" rel="noopener noreferrer" hidden>Open public data source</a>
+<details><summary>Benchmarks and best practices</summary>
+<p class="hint">Define the outcome, the signal you expect to see, and the metric you will track. Compare it with your own baseline or a like-for-like reference. <a href="https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/" target="_blank" rel="noopener noreferrer">Google HEART research</a></p>
+<p class="hint" id="checkout-numbers" hidden><strong>Public context.</strong> Baymard reports 70.22% average cart abandonment across 50 studies. In a separate study, 17% of US online shoppers reported abandoning an order because checkout was too long or complicated. The two figures use different measures and populations. Use your own data for checkout recovery after an interruption. <a href="https://baymard.com/blog/cart-abandonment-rate" target="_blank" rel="noopener noreferrer">Baymard data and methodology</a></p>
+<p class="hint" id="checkout-reference" hidden>For checkout, check whether users understand what they are confirming and can distinguish order review from order confirmation. <a href="https://baymard.com/research-articles/office-depot-order-review-experience" target="_blank" rel="noopener noreferrer">Baymard order review research</a></p>
+</details></section>
+<section class="score-story" id="interventions" hidden aria-labelledby="interventions-title">
+<h3 id="interventions-title">Keep or improve</h3><ul id="intervention-list" class="intervention-list"></ul>
+<p class="micro status" id="bookmark-status" role="status"></p>
+</section>
+<details id="bookmarks-panel" hidden><summary>Bookmarked strengths</summary><ul id="bookmarks-list" class="intervention-list"></ul></details>
+<div id="breakdown" hidden><details><summary>Rating breakdown and scoring</summary><ul id="ratings"></ul><p class="micro">Score = points earned ÷ maximum applicable points. Each rated criterion contributes up to 2 points. Not applicable ratings are excluded.</p></details></div>
+<p class="micro changed" id="comparison" hidden></p>
+<details><summary>Add a general note</summary><label class="field" for="notes">Observation or next action</label><textarea id="notes" rows="2"></textarea></details>
+<div class="actions"><button class="primary" id="copy" disabled>Copy critique summary</button><button id="download" disabled>Download Markdown</button></div><p class="micro status" id="export-status" role="status"></p>
+<div class="follow"><h3>Plan the next test</h3><button id="plan-button" disabled>Plan this test</button>
+<a href="https://www.raghvendrasingh.com/resources/product-decision-canvas/">Open the full Decision &amp; Experiment Canvas</a></div>
+</section>
+</div>
+</div>
+<section class="panel follow" id="plan" hidden aria-labelledby="plan-title">
+<h2 id="plan-title" tabindex="-1">Decision &amp; Experiment Canvas · Quick plan</h2>
+<p class="hint">Edit the starting points from your critique before you run the test.</p>
+<label class="field" for="plan-flow">Flow</label><input id="plan-flow">
+<label class="field" for="plan-priority">Decision to improve</label><input id="plan-priority">
+<label class="field" for="plan-evidence">Observation</label><textarea id="plan-evidence" rows="2"></textarea>
+<label class="field" for="plan-fix">Proposed change</label><textarea id="plan-fix" rows="2"></textarea>
+<label class="field" for="plan-test">Smallest test</label><textarea id="plan-test" rows="2"></textarea>
+<label class="field" for="plan-rule">What would count as success?</label><textarea id="plan-rule" rows="2" placeholder="What must participants be able to do?"></textarea>
+<p id="plan-status" class="micro" role="status" hidden>This plan was created from an earlier assessment.</p><div class="actions"><button id="refresh-plan" hidden>Update from current critique</button><button id="download-plan">Download test plan</button><a href="#result-title">Back to critique</a></div></section>
+</main>
+<script>
+const criteria = [
+  {name:'Choice clarity', question:'Can users tell what they are deciding and what will happen next?', anchors:['The primary action or its consequence is unclear.','The action is visible but the outcome needs interpretation.','The action and outcome are clear before commitment.'], fix:'Name the action and show its consequence before the user commits.', test:'Ask a participant to predict what will happen before taking the primary action.'},
+  {name:'Recovery and reversibility', question:'Can users recover if they make a mistake or something fails?', anchors:['A mistake or failed action leaves no clear recovery path.','Recovery exists but is difficult to find or loses work.','Users can review, correct, or recover without losing their place.'], fix:'Show what will change before commitment and preserve the last confirmed state if the action fails.', test:'Interrupt the action before confirmation. Ask the participant what is still safe and see if they can recover unaided.'},
+  {name:'Effort and context', question:'Does the flow reuse information people have already provided?', anchors:['Users must enter the same information again.','Some information is reused but avoidable re-entry remains.','Available information is reused and users can correct it.'], fix:'Reuse relevant information and let users review or change it.', test:'Ask a returning user to complete the flow. Count repeated entries and check whether corrections are easy.'},
+  {name:'Status and feedback', question:'Can users tell whether the action is pending, complete, or needs their attention?', anchors:['Users cannot tell if the action succeeded or what to do next.','Some feedback appears but pending or failure states are ambiguous.','Pending, success, and failure states explain what happened and what to do.'], fix:'Show pending, success, and failure states with an explicit next step.', test:'Introduce a delay and then a failed response. Check whether the participant understands the status and avoids a duplicate action.'}
+];
+const benchmarks = [
+  ['Show the decision screen before the user acts. Ask what they can do and what will happen.','The participant identifies the intended action and predicts its consequence without prompting.'],
+  ['Try a mistake, a failed attempt, and a change of mind before or after commitment where relevant.','The participant can explain what remains intact and finish or safely undo the action unaided.'],
+  ['Walk through the flow as a returning user with known information already available.','The participant avoids unnecessary re-entry and can correct any prefilled information.'],
+  ['Observe the flow before, during, and after a delay or failure.','The participant can identify the current state, explain the next step, and avoid submitting twice.']
+];
+const industries = {
+  beauty: {name:'Beauty retail', mark:'✦', tests:[
+    'At a sample beauty checkout, ask the shopper to confirm the shade, quantity, and total before paying.',
+    'Interrupt a sample UPI payment. Ask the shopper to verify whether the order was placed and whether their cart and shade are still saved before trying again.',
+    'Ask a returning shopper to check and correct their saved delivery address and product variants.',
+    'Show payment pending and then resolved. Ask the shopper to identify whether payment cleared and whether an order exists.'
+  ]},
+  fintech: {name:'Fintech', mark:'₹ / $', tests:[
+    'Before a simulated transfer, ask the participant to identify the recipient, amount, and any fee.',
+    'Simulate a transfer interruption and ask the participant to verify its status before they try again.',
+    'Ask a returning participant to reuse and verify a saved recipient without re-entering details.',
+    'Show a simulated payment pending, then resolved. Ask the participant to explain its status before acting again.'
+  ]},
+  healthcare: {name:'Healthcare', mark:'+', tests:[
+    'Before booking a sample appointment, ask the participant to identify the clinician, location, and time.',
+    'Simulate a failed appointment change. Ask which booking is still active and how they would retry.',
+    'Ask a returning participant to review and correct prefilled details in a fictional appointment flow.',
+    'Show a fictional appointment request as pending, then confirmed. Ask the participant to explain what comes next.'
+  ]},
+  travel: {name:'Travel & tourism', mark:'✈', tests:[
+    'Before a sample booking, ask the participant to identify the dates, total price, and cancellation conditions.',
+    'Simulate a failed change to a sample booking. Ask which itinerary is still active and how they would recover.',
+    'Ask a returning traveller to reuse and check saved passenger details in a fictional booking.',
+    'Show a sample booking as pending, then confirmed. Ask how the traveller knows the reservation is final.'
+  ]}
+};
+const sourceLabels = {walkthrough:'Design walkthrough', usability:'Participant test', production:'Production evidence'};
+const evidencePrompts = ['What did users miss or misunderstand?', 'What happens when the action fails or someone changes their mind?', 'Which information do users have to enter again?', 'What is unclear while the action is pending or after it finishes?'];
+const labels = ['Needs work','Partly works','Works well'];
+const key = 'elevate-thrive.decision-evaluator.v1';
+const element = id => document.getElementById(id);
+const flow = element('flow');
+const theme = element('workspace-theme');
+const themeColor = element('theme-color');
+const themeKey = 'elevate-thrive.workspace-theme.v1';
+const kitKey = 'elevate-thrive.brand-kit.v1';
+const kitDefaults = {name:'', iconStyle:'default', logo:'', cover:'', tokens:{accent:'',surface:'',radius:null,font:'default'}, icons:{}};
+const fontOptions = {system:'system-ui, sans-serif', serif:'Georgia, serif', mono:'monospace'};
+const imagePattern = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]*={0,2}$/;
+const hexPattern = /^#[a-f0-9]{6}$/i;
+const iconNames = ['fintech','healthcare','travel','beauty'];
+let kit = parseKit(null);
+
+function parseKit(data) {
+  const tokens = data?.tokens;
+  const asset = value => typeof value === 'string' && value.length <= 1024100 && imagePattern.test(value) ? value : '';
+  const icons = Object.fromEntries(iconNames.flatMap(key => {
+    const value = data?.icons?.[key];
+    return typeof value === 'string' && value.trim() && [...value].length <= 6 ? [[key,value.trim()]] : [];
+  }));
+  return {
+    ...kitDefaults,
+    name:typeof data?.name === 'string' ? data.name.trim().slice(0,60) : '',
+    iconStyle:['outline','solid'].includes(data?.iconStyle) ? data.iconStyle : 'default',
+    logo:asset(data?.logo), cover:asset(data?.cover), icons,
+    tokens:{
+      accent:typeof tokens?.accent === 'string' && hexPattern.test(tokens.accent) ? tokens.accent : '',
+      surface:typeof tokens?.surface === 'string' && hexPattern.test(tokens.surface) ? tokens.surface : '',
+      radius:Number.isInteger(tokens?.radius) && tokens.radius >= 0 && tokens.radius <= 32 ? tokens.radius : null,
+      font:Object.hasOwn(fontOptions, tokens?.font) ? tokens.font : 'default'
+    }
+  };
+}
+
+function applyKit() {
+  const {name, iconStyle, logo, cover, tokens} = kit;
+  const hasLogo = Boolean(logo);
+  const hasName = Boolean(name);
+  element('brand-label').textContent = name || 'Elevate Thrive';
+  const defLogo = element('brand-default-logo');
+  if (defLogo) defLogo.hidden = hasLogo || hasName;
+  element('brand-mark').hidden = hasLogo || !hasName;
+  element('brand-label').hidden = !hasName;
+  element('brand-mark').textContent = [...(name || 'Elevate Thrive')][0].toUpperCase();
+  element('brand-hero').classList.toggle('has-cover', Boolean(cover));
+  for (const [id,asset] of [['logo',logo],['cover',cover]]) {
+    const image = element('brand-' + id);
+    image.hidden = !asset;
+    if (asset && image.getAttribute('src') !== asset) image.src = asset;
+    if (!asset && image.hasAttribute('src')) image.removeAttribute('src');
+    element('kit-remove-' + id).hidden = !asset;
+  }
+  document.body.dataset.iconStyle = iconStyle;
+  document.body.classList.toggle('has-kit', tokens.radius !== null || tokens.font !== 'default');
+  for (const [key,value] of [['--kit-radius',tokens.radius === null ? '' : tokens.radius + 'px'],['--kit-heading',fontOptions[tokens.font]]]) {
+    if (value) document.body.style.setProperty(key,value);
+    else document.body.style.removeProperty(key);
+  }
+  document.body.style.background = tokens.surface && !cover
+    ? 'color-mix(in srgb, ' + tokens.surface + ' 12%, white)' : '';
+}
+
+function persistKit(message) {
+  render();
+  try {
+    localStorage.setItem(kitKey, JSON.stringify(kit));
+    element('theme-status').textContent = message;
+  } catch {
+    element('theme-status').textContent = 'Brand kit applied for this session. Export it to keep a copy.';
+  }
+}
+
+function readableAccent(hex) {
+  const rgb = hex.match(/[0-9a-f]{2}/gi).map(value => parseInt(value,16));
+  const luminance = values => values.reduce((sum,value,index) => {
+    const channel = value / 255;
+    return sum + (channel <= .04045 ? channel / 12.92 : ((channel+.055)/1.055) ** 2.4) * [.2126,.7152,.0722][index];
+  },0);
+  while (luminance(rgb) > .155) rgb.forEach((value,index) => { rgb[index] = Math.floor(value * .9); });
+  return 'rgb(' + rgb.join(',') + ')';
+}
+
+function updateTheme(sector) {
+  document.body.dataset.industry = theme.value === 'auto' ? sector : theme.value;
+  element('theme-custom').hidden = theme.value !== 'custom';
+  if (kit.tokens.accent || theme.value === 'custom') document.body.style.setProperty('--blue', readableAccent(kit.tokens.accent || themeColor.value));
+  else document.body.style.removeProperty('--blue');
+}
+
+function saveTheme() {
+  updateTheme(industryFor(flow.value));
+  try {
+    localStorage.setItem(themeKey, JSON.stringify({preset:theme.value, color:themeColor.value}));
+    element('theme-status').textContent = 'Theme saved on this device.';
+  } catch {
+    element('theme-status').textContent = 'Theme applied for this session.';
+  }
+}
+
+try {
+  const preferences = JSON.parse(localStorage.getItem(themeKey));
+  if (preferences && Array.from(theme.options).some(option => option.value === preferences.preset)) theme.value = preferences.preset;
+  if (preferences && /^#[a-f0-9]{6}$/i.test(preferences.color)) themeColor.value = preferences.color;
+} catch {}
+theme.addEventListener('change', saveTheme);
+themeColor.addEventListener('input', saveTheme);
+function industryFor(target) {
+  if (/\b(nykaa|cosmetics?|makeup|beauty|skincare)\b/i.test(target)) return 'beauty';
+  if (/\b(payment|transfer|fintech|banking|wallet|checkout|refund|upi)\b/i.test(target)) return 'fintech';
+  if (/\b(healthcare|clinic|patient|doctor|hospital|prescription|medical)\b/i.test(target)) return 'healthcare';
+  if (/\b(travel|flight|hotel|itinerary|tourism|boarding|train)\b/i.test(target)) return 'travel';
+  return '';
+}
+
+const sectorCaptions = {
+  beauty:['Confirm shade, quantity, and total before paying','Keep the cart and verify the order before retrying','Make saved delivery and shade details easy to check','Show payment and order status separately'],
+  fintech:['Check recipient and amount before sending','Confirm transfer status before retrying','Review a saved recipient before sending','Show when a payment is pending or complete'],
+  healthcare:['Confirm the clinician, location, and time','Keep the existing appointment if a change fails','Let patients review and correct saved details','Show when an appointment is pending or confirmed'],
+  travel:['Review dates, price, and cancellation terms','Keep the current itinerary if a change fails','Let travellers verify saved passenger details','Show when a booking is pending or confirmed']
+};
+const notes = element('notes');
+const businessGoal = element('business-goal');
+const businessRating = element('business-rating');
+const businessEvidence = element('business-evidence');
+const countFields = ['beforeWins','beforeTotal','afterWins','afterTotal'];
+const measurementFields = [...countFields, 'measure-source','measure-reference','measure-public'];
+
+function calculateOutcome(input) {
+  if (countFields.every(key => !input[key])) return null;
+  const [before, beforeTotal, after, afterTotal] = countFields.map(key =>
+    input[key] === '' || input[key] === undefined ? NaN : Number(input[key]));
+  if (![before,beforeTotal,after,afterTotal].every(Number.isSafeInteger) ||
+      before < 0 || after < 0 || beforeTotal < 1 || afterTotal < 1 || before > beforeTotal || after > afterTotal) {
+    return {error:'Enter whole counts, with at least one attempt and outcomes no greater than attempts in each period.'};
+  }
+  const baseline = 100 * before / beforeTotal;
+  const followUp = 100 * after / afterTotal;
+  return {baseline,followUp,delta:followUp-baseline,before,beforeTotal,after,afterTotal};
+}
+
+function describeOutcome(outcome) {
+  const delta = Math.abs(outcome.delta) < .05 ? 0 : outcome.delta;
+  return `${outcome.baseline.toFixed(1)}% (${outcome.before}/${outcome.beforeTotal}) → ${outcome.followUp.toFixed(1)}% (${outcome.after}/${outcome.afterTotal}), ${delta > 0 ? '+' : ''}${delta.toFixed(1)} percentage points.`;
+}
+const businessLabels = {unmeasured:'Not measured', below:'Below target', near:'Near target', meets:'Meets or exceeds target'};
+const bookmarkKey = 'elevate-thrive.strengths.v1';
+let bookmarks = [];
+try {
+  const stored = JSON.parse(localStorage.getItem(bookmarkKey));
+  if (Array.isArray(stored)) bookmarks = stored.filter(item => item && typeof item.flow === 'string' && Number.isInteger(item.index) && item.index >= 0 && item.index < criteria.length && typeof item.note === 'string');
+} catch {}
+
+function readBusiness() {
+  return {goal:businessGoal.value.trim(), rating:businessRating.value, evidence:businessEvidence.value.trim(), measurement:Object.fromEntries(measurementFields.map(id => [id,element(id).value.trim()]))};
+}
+
+function businessStatus(business) {
+  if (!business.goal || business.rating === 'unmeasured') return 'Not measured';
+  return business.evidence ? businessLabels[business.rating] : 'Evidence needed';
+}
+
+function updateBookmarks(message) {
+  try {
+    localStorage.setItem(bookmarkKey, JSON.stringify(bookmarks));
+    element('bookmark-status').textContent = message;
+  } catch {
+    element('bookmark-status').textContent = 'Bookmark available for this session.';
+  }
+  render();
+}
+
+function paintMosaic(id, percentage) {
+  element(id).innerHTML = Array.from({length:20}, (_, index) => {
+    const filled = Math.max(0, Math.min(100, (percentage - index * 5) * 20));
+    return `<i style="--tile-fill:${filled}%"></i>`;
+  }).join('');
+}
+
+function renderBusiness(values, evidence) {
+  const business = readBusiness();
+  const target = flow.value.trim() || 'Untitled flow';
+  element('business-summary').textContent = (business.goal ? business.goal + ' · ' : '') + businessStatus(business);
+  element('business-observation').hidden = !business.evidence;
+  element('business-observation').textContent = business.evidence;
+  element('checkout-numbers').hidden = element('checkout-reference').hidden = !/\b(checkout|order|ecommerce|retail|nykaa)\b/i.test(target);
+  const data = business.measurement;
+  const outcome = calculateOutcome(data);
+  element('measurement-result').hidden = !outcome;
+  const story = element('impact-story');
+  story.hidden = !outcome || Boolean(outcome.error);
+  if (!story.hidden) {
+    const priority = result && result.weakest < 2 ? result.priorities[0] : null;
+    element('impact-finding').textContent = priority === null ? 'Add a completed critique to connect this metric to a finding.' :
+      evidence[priority].trim() || 'Self-assessed priority: ' + criteria[priority].name.toLowerCase();
+    element('impact-change').textContent = priority === null ? 'Define the change in your next test plan.' : guidance().fix;
+    element('impact-metric').textContent = business.goal || 'Outcome rate';
+    const delta = Math.abs(outcome.delta) < .05 ? 0 : outcome.delta;
+    element('impact-delta').textContent = (delta > 0 ? '+' : '') + delta.toFixed(1) + ' pp';
+    element('impact-base').textContent = outcome.baseline.toFixed(1) + '%';
+    element('impact-after').textContent = outcome.followUp.toFixed(1) + '%';
+    paintMosaic('impact-base-grid', outcome.baseline);
+    paintMosaic('impact-after-grid', outcome.followUp);
+  }
+  element('measure-comparison').textContent = outcome ? outcome.error || describeOutcome(outcome) : '';
+  element('measure-method').textContent = outcome && !outcome.error
+    ? (data['measure-source'] ? 'Source entered: ' + data['measure-source'] + '. ' : 'Source and period needed. ') + 'Before-and-after comparison. Other factors may explain the change.' : '';
+  const publicUrl = parseReference(data['measure-reference']);
+  element('measure-public-output').hidden = !data['measure-public'];
+  element('measure-public-output').textContent = (publicUrl ? 'Public context: ' : 'Public context · source needed: ') + data['measure-public'];
+  element('measure-public-link').hidden = !publicUrl;
+  if (publicUrl) element('measure-public-link').href = publicUrl.href;
+  else element('measure-public-link').removeAttribute('href');
+  element('interventions').hidden = !result;
+  const list = element('intervention-list');
+  list.replaceChildren();
+  if (result) values.forEach((value,index) => {
+    if (value === 'na') return;
+    const row = document.createElement('li');
+    const label = document.createElement('span');
+    const priority = result.weakest < 2 && result.priorities[0] === index;
+    label.textContent = criteria[index].name + ' · ' + (priority ? 'Improve first' : value === '2' ? 'Keep' : 'Improve');
+    if (priority) label.className = 'priority-label';
+    row.append(label);
+    if (value === '2') {
+      const exists = bookmarks.some(item => item.flow === target && item.index === index);
+      const button = document.createElement('button');
+      button.textContent = exists ? 'Bookmarked' : 'Bookmark';
+      button.disabled = exists;
+      button.setAttribute('aria-label', button.textContent + ' ' + criteria[index].name);
+      button.addEventListener('click', () => {
+        bookmarks.push({flow:target,index,note:evidence[index].trim()});
+        updateBookmarks('Strength bookmarked.');
+      });
+      row.append(button);
+    }
+    list.append(row);
+  });
+  element('bookmarks-panel').hidden = !bookmarks.length;
+  const savedList = element('bookmarks-list');
+  savedList.replaceChildren();
+  bookmarks.forEach((item,index) => {
+    const row = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = item.flow + ' · ' + criteria[item.index].name + (item.note ? ' · ' + item.note : '');
+    const remove = document.createElement('button');
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label','Remove bookmark for ' + criteria[item.index].name);
+    remove.addEventListener('click', () => {
+      bookmarks.splice(index,1);
+      updateBookmarks('Bookmark removed.');
+    });
+    row.append(label,remove);
+    savedList.append(row);
+  });
+}
+const draftStatus = element('draft-status');
+const exportStatus = element('export-status');
+let workedExample = false;
+let saved = null;
+let baseline = null;
+let result = null;
+let draftChanged = false;
+const images = [];
+let siteUrl = null;
+let selection = null;
+let framedUrl = '';
+const imageInput = element('reference-image');
+element('show-reference-inputs').addEventListener('click', () => {
+  const details = imageInput.closest('details');
+  details.open = true;
+  imageInput.focus();
+});
+let attentionOn = false;
+function activeScreenshot() {
+  return images.includes(selection) ? selection : null;
+}
+
+function renderAttention() {
+  const image = activeScreenshot();
+  const points = image?.points || [];
+  const show = Boolean(image && attentionOn);
+  element('attention-stage').hidden = !image;
+  element('attention-toggle').hidden = !image;
+  element('attention-toggle').setAttribute('aria-pressed', String(show));
+  element('attention-controls').hidden = element('attention-overlay').hidden = element('attention-target').hidden = !show;
+  element('attention-undo').disabled = element('attention-download').disabled = !points.length;
+  element('attention-data').hidden = !points.length;
+  element('attention-points').replaceChildren(...points.map(({x,y}) => {
+    const row = document.createElement('li');
+    row.textContent = `${x}% from left, ${y}% from top`;
+    return row;
+  }));
+  const overlay = element('attention-overlay');
+  overlay.replaceChildren();
+  for (const point of points) {
+    const spot = document.createElement('span');
+    spot.className = 'attention-spot';
+    spot.style.left = point.x + '%';
+    spot.style.top = point.y + '%';
+    spot.textContent = '·';
+    overlay.append(spot);
+  }
+  element('attention-status').textContent = points.length
+    ? `${points.length} plotted observation${points.length === 1 ? '' : 's'} · Overlapping points appear warmer.`
+    : 'No observations plotted for this screenshot.';
+}
+
+function addAttention(x,y) {
+  const image = activeScreenshot();
+  if (!image || !attentionOn) return;
+  if (![x,y].every(value => Number.isFinite(value) && value >= 0 && value <= 100)) {
+    element('attention-status').textContent = 'Enter both coordinates between 0 and 100.';
+    return;
+  }
+  if (image.points.length >= 200) {
+    element('attention-status').textContent = 'This screenshot has reached 200 observations.';
+    return;
+  }
+  image.points.push({x:Math.round(x * 10) / 10,y:Math.round(y * 10) / 10});
+  renderAttention();
+}
+
+element('attention-toggle').addEventListener('click', () => {
+  attentionOn = !attentionOn;
+  renderAttention();
+});
+element('attention-target').addEventListener('click', event => {
+  if (event.detail === 0) {
+    element('attention-x').focus();
+    return;
+  }
+  const rect = event.currentTarget.getBoundingClientRect();
+  addAttention((event.clientX - rect.left) / rect.width * 100,(event.clientY - rect.top) / rect.height * 100);
+});
+element('attention-add').addEventListener('click', () => {
+  addAttention(element('attention-x').valueAsNumber, element('attention-y').valueAsNumber);
+});
+element('attention-undo').addEventListener('click', () => {
+  activeScreenshot()?.points.pop();
+  renderAttention();
+  if (element('attention-undo').disabled) element('attention-add').focus();
+});
+function attentionCsv(points) {
+  return ['x_percent,y_percent', ...points.map(({x,y}) => `${x},${y}`)].join('\n') + '\n';
+}
+element('attention-download').addEventListener('click', () => {
+  const image = activeScreenshot();
+  if (!image?.points.length) return;
+  downloadText(attentionCsv(image.points),'attention-observations.csv','text/csv;charset=utf-8');
+});
+const reference = element('reference-url');
+const hardToUndo = element('hard-to-undo');
+
+let currentStep = 0;
+let planSource = '';
+let generatedSuccessRule = '';
+const stepNames = ['Clarity','Recovery','Effort','Feedback'];
+const stepButtons = stepNames.map((name, index) => {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.addEventListener('click', () => showStep(index));
+  element('steps').append(button);
+  return button;
+});
+
+const selects = criteria.map((criterion, index) => {
+  const row = document.createElement('div');
+  row.className = 'criterion';
+  const id = 'rating-' + index;
+  row.innerHTML = `<h3 class="field">${criterion.name}</h3>
+    <p class="hint" id="${id}-question">${criterion.question}</p>
+    <select id="${id}" hidden>
+      <option value="">Choose a rating</option>
+      ${labels.map((label, rating) => `<option value="${rating}">${label}</option>`).join('')}
+      <option value="na">Not applicable</option>
+    </select>
+    <div class="rating-chips" role="group" aria-labelledby="${id}-question">${labels.map((label, rating) => `<button data-rating="${rating}" aria-pressed="false">${label}</button>`).join('')}</div>
+    <button class="exclude" data-rating="na" aria-pressed="false">Not applicable</button>
+    <p class="hint" id="${id}-guide" hidden></p>
+    <details><summary>Benchmark and rating examples</summary><p class="hint"><strong>How to check.</strong> ${benchmarks[index][0]}</p><p class="hint"><strong>What success looks like.</strong> ${benchmarks[index][1]}</p>${criterion.anchors.map((anchor, rating) => `<p class="hint"><strong>${labels[rating]}.</strong> ${anchor}</p>`).join('')}</details>
+    <details id="evidence-wrap-${index}" hidden><summary>Add an observation</summary><label class="field" for="evidence-${index}">${evidencePrompts[index]} <span class="micro">(optional)</span></label><textarea id="evidence-${index}" rows="2"></textarea>
+    <label class="field" for="source-${index}">Evidence source <span class="micro">(optional)</span></label>
+    <select id="source-${index}"><option value="">Choose a source</option>${Object.entries(sourceLabels).map(([value,label]) => `<option value="${value}">${label}</option>`).join('')}</select></details>`;
+  element('criteria').append(row);
+  const select = row.querySelector('select');
+  row.querySelectorAll('[data-rating]').forEach(button => button.addEventListener('click', () => {
+    select.value = button.dataset.rating;
+    changed();
+  }));
+  return select;
+});
+
+function showStep(index) {
+  currentStep = index;
+  selects.forEach((select, step) => {
+    select.closest('.criterion').hidden = step !== index;
+    if (step === index) stepButtons[step].setAttribute('aria-current', 'step');
+    else stepButtons[step].removeAttribute('aria-current');
+  });
+  element('back-step').disabled = index === 0;
+  element('next-step').textContent = index === 3 ? 'View results' : 'Next criterion';
+}
+
+function calculate(values, hard = false) {
+  const applicable = values.map((value, index) => ({value,index})).filter(({value}) => value !== '' && value !== 'na');
+  if (values.includes('') || !applicable.length) return null;
+  const score = Math.round(100 * applicable.reduce((sum, item) => sum + Number(item.value), 0) / (2 * applicable.length));
+  const weakest = Math.min(...applicable.map(item => Number(item.value)));
+  const priorities = [0,1,3,2].filter(index => values[index] === String(weakest));
+  const recoveryOverride = hard && values[1] === '0';
+  return {score, weakest, priorities: recoveryOverride ? [1, ...priorities.filter(index => index !== 1)] : priorities, recoveryOverride};
+}
+
+function readInputs() {
+  return {flow:flow.value, industry:industryFor(flow.value), values:selects.map(select => select.value), notes:notes.value, business:readBusiness(), workedExample, reference:reference.value, hard:hardToUndo.checked, evidence:criteria.map((_, index) => element('evidence-' + index).value), sources:criteria.map((_, index) => element('source-' + index).value)};
+}
+
+function guidance() {
+  if (result.weakest === 2) return {title:'Validate your strongest assumptions', fix:'Keep the current design and verify it with a participant.', test:'Observe someone complete the flow without coaching, including a realistic failure or delay where applicable.'};
+  const index = result.priorities[0];
+  if (workedExample && index === 1) return {title:'Fix recovery first', fix:'Keep the original appointment until the new slot is confirmed. If the slot becomes unavailable, show that the original booking is safe and let the user choose another time.', test:'Make the selected slot unavailable before confirmation. Check whether the participant can identify their existing appointment and recover without help.'};
+  const criterion = criteria[index];
+  return {title:'Prioritize ' + criterion.name.toLowerCase(), fix:criterion.fix, test:industries[industryFor(flow.value)]?.tests[index] || criterion.test};
+}
+
+function render() {
+  const {values, evidence, sources, industry:sectorKey} = readInputs();
+  updateTheme(sectorKey);
+  applyKit();
+  const completed = values.filter(Boolean).length;
+  result = calculate(values, hardToUndo.checked);
+  const announcement = element('result-announcement');
+  const resultText = result ? `Score ${result.score} out of 100. ${guidance().title}.` : '';
+  if (announcement.textContent !== resultText) announcement.textContent = resultText;
+  renderBusiness(values, evidence);
+  element('jump').hidden = element('plan-button').disabled = !result;
+  element('progress').textContent = completed < 4 ? `${completed} of 4 criteria assessed` : result ? `${values.filter(value => value !== 'na').length} applicable criteria assessed` : 'All criteria marked not applicable';
+  element('breakdown').hidden = element('score-story').hidden = !result;
+  if (result) {
+    const sector = industries[sectorKey];
+    element('industry-context').hidden = !sector;
+    element('industry-mark').textContent = kit.icons[sectorKey] || sector?.mark || '';
+    element('industry-name').textContent = sector?.name || '';
+
+    const graphic = element('sector-graphic');
+    graphic.hidden = !sector || result.weakest === 2;
+    if (!graphic.hidden) {
+      element('sector-symbol').textContent = kit.icons[sectorKey] || sector.mark;
+      element('sector-caption').textContent = sectorCaptions[sectorKey][result.priorities[0]];
+    }
+    const applicable = values.filter(value => value !== 'na').length;
+    const points = values.reduce((sum, value) => sum + (value === 'na' ? 0 : Number(value)), 0);
+    const observations = evidence.filter((note, index) => values[index] !== 'na' && note.trim()).length;
+    element('score-figure').textContent = result.score;
+    const ring = element('score-ring');
+    ring.style.setProperty('--score-fill', result.score + '%');
+    ring.setAttribute('aria-label', 'Self-assessment score ' + result.score + ' out of 100');
+    element('score-profile').innerHTML = values.map((value, index) => {
+      const priority = result.weakest < 2 && result.priorities[0] === index;
+      const excluded = value === 'na';
+      const scale = excluded ? '' : `<div class="segments" aria-hidden="true">${[1,2].map(point => `<i data-filled="${Number(value) >= point}"></i>`).join('')}</div>`;
+      return `<li data-priority="${priority}" data-excluded="${excluded}"><span class="criterion-tile-name"><span class="visual-icon" data-tone="${priority ? 'sun' : 'default'}" aria-hidden="true">${['◎','↶','≡','◉'][index]}</span><span>${stepNames[index]}${priority ? ' · Priority' : ''}</span></span><strong>${excluded ? 'N/A' : value + '/2'}</strong>${scale}</li>`;
+    }).join('');
+    element('score-basis').textContent = `${points} of ${applicable * 2} points across ${applicable} applicable criteria.`;
+    element('evidence-coverage').textContent = observations
+      ? `Observations added for ${observations} of ${applicable} rated criteria.`
+      : 'Ratings only · Add observations for context.';
+  }
+  element('copy').disabled = element('download').disabled = !result;
+  element('review-feedback-cta').hidden = !result;
+  selects.forEach((select, index) => {
+    const guide = element(select.id + '-guide');
+    const value = values[index];
+    stepButtons[index].dataset.rated = String(Boolean(value));
+    if (!element('evidence-' + index).value.trim() && value === '') element('evidence-wrap-' + index).open = false;
+    select.closest('.criterion').querySelectorAll('[data-rating]').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.rating === value)));
+    guide.hidden = value === '';
+    element('evidence-wrap-' + index).hidden = value === '' || value === 'na';
+    guide.textContent = value === 'na' ? 'Excluded from the score.' : criteria[index].anchors[Number(value)] || '';
+  });
+  element('ratings').innerHTML = values.map((value, index) => `<li>${criteria[index].name} · ${value === 'na' ? 'Not applicable' : (labels[value] || 'Unrated')}</li>`).join('');
+  const feedback = element('feedback');
+  if (!result) {
+    feedback.textContent = completed < 4 ? 'Rate each criterion to get one suggested fix and a test.' : 'Choose a rating for at least one criterion to generate a critique.';
+  } else {
+    const {title, fix, test} = guidance();
+    const tied = !result.recoveryOverride && result.weakest < 2 ? result.priorities.slice(1).map(index => criteria[index].name.toLowerCase()) : [];
+    feedback.innerHTML = `<h3>${title}</h3><p>${fix}</p><p><strong>Test it.</strong> ${test}</p>${tied.length ? `<p class="micro">Also rated at this level: ${tied.join(', ')}.</p>` : ''}`;
+    const observation = result.weakest < 2 ? evidence[result.priorities[0]].trim() : '';
+    if (result.weakest < 2) {
+      const reason = document.createElement('p');
+      reason.className = 'micro';
+      const priority = result.priorities[0];
+      reason.textContent = (result.recoveryOverride ? 'Priority reason: the main action is hard to undo and recovery is rated Needs work. ' : '') +
+        (observation ? (sourceLabels[sources[priority]] || 'Self-reported observation') + '.' : 'Based on your rating. Add an observation to support it.');
+      feedback.insertBefore(reason, feedback.children[1]);
+    }
+    if (observation) {
+      const item = document.createElement('p');
+      item.textContent = 'Your observation: ' + observation;
+      feedback.insertBefore(item, feedback.children[1]);
+    }
+  }
+  const comparison = element('comparison');
+  const previous = baseline || saved;
+  comparison.hidden = !(
+    result && previous && previous.flow === flow.value && previous.score != null &&
+    previous.values.map(v => v === 'na').join() === values.map(v => v === 'na').join() &&
+    previous.values.join() !== values.join()
+  );
+  comparison.textContent = comparison.hidden ? '' : `Saved score ${previous.score}/100 · Current score ${result.score}/100`;
+  if (!comparison.hidden) {
+    const changes = values.flatMap((value,index) => previous.values[index] === value ? [] :
+      [criteria[index].name + ' moved from ' + labels[previous.values[index]] + ' to ' + labels[value]]);
+    comparison.textContent += '. ' + changes.join('. ') + '.';
+  }
+  const stalePlan = Boolean(planSource && planSource !== planSignature());
+  element('plan-status').hidden = !stalePlan;
+  element('refresh-plan').hidden = !stalePlan || !result;
+  element('delete').hidden = !saved;
+  element('save').disabled = !flow.value.trim() && !notes.value.trim() && !businessGoal.value.trim() && !businessEvidence.value.trim() && !measurementFields.some(id => element(id).value) && completed === 0;
+}
+
+function apply(state) {
+  flow.value = state.flow;
+  notes.value = state.notes;
+  businessGoal.value = typeof state.business?.goal === 'string' ? state.business.goal : '';
+  businessRating.value = Object.hasOwn(businessLabels,state.business?.rating) ? state.business.rating : 'unmeasured';
+  businessEvidence.value = typeof state.business?.evidence === 'string' ? state.business.evidence : '';
+  measurementFields.forEach(id => {
+    const value = state.business?.measurement?.[id];
+    element(id).value = typeof value === 'string' ? value : '';
+  });
+  reference.value = typeof state.reference === 'string' ? state.reference : '';
+  hardToUndo.checked = state.hard === true;
+  criteria.forEach((_, index) => {
+    const observation = state.evidence?.[index];
+    element('evidence-' + index).value = typeof observation === 'string' ? observation : '';
+    const source = state.sources?.[index];
+    element('source-' + index).value = Object.hasOwn(sourceLabels, source) ? source : '';
+  });
+  updateReference();
+  selects.forEach((select, index) => { select.value = state.values[index]; });
+  workedExample = Boolean(state.workedExample);
+  render();
+}
+
+function changed() {
+  draftChanged = true;
+  exportStatus.textContent = '';
+  draftStatus.textContent = saved ? 'You have changes since the last save.' : '';
+  render();
+}
+
+function markdown() {
+  const {flow: target, values, notes: observation, evidence, sources, business} = readInputs();
+  const priorityEvidence = result.weakest < 2 ? evidence[result.priorities[0]].trim() : '';
+  const {title, fix, test} = guidance();
+  const data = business.measurement || {};
+  const outcome = calculateOutcome(data);
+  const publicUrl = parseReference(data['measure-reference'] || '');
+  const measurement = outcome && !outcome.error ? ['', '## Quantitative outcome', describeOutcome(outcome),
+    data['measure-source'] ? 'Source entered: ' + data['measure-source'] : 'Source and period needed.',
+    'Before-and-after comparison. Other factors may explain the change.'] : [];
+  if (data['measure-public'] || publicUrl) measurement.push('', '## External benchmark context', data['measure-public'] || '', publicUrl ? publicUrl.href : 'Source needed.');
+  const ratings = values.map((value, index) => `- ${criteria[index].name}: ${value === 'na' ? 'Not applicable' : labels[value] + ' (' + value + '/2)'}`);
+  return ['# Product Decision Critique', '', '**Flow:** ' + (target.trim() || 'Untitled flow'), '**Self-assessment:** ' + result.score + '/100', '', '## ' + title, ...(priorityEvidence ? ['**Observation (' + (sourceLabels[sources[result.priorities[0]]] || 'self-reported') + '):** ' + priorityEvidence, ''] : []), fix, '', '**Test:** ' + test, '', '## Ratings', ...ratings, '', '## Business outcome', ...(business.goal ? [business.goal] : []), businessStatus(business), ...(business.evidence ? [business.evidence] : []), ...measurement, ...(observation.trim() ? ['', '## My observation or next action', observation.trim()] : []), ''].join('\n');
+}
+
+function restore() {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    if (!data || typeof data.flow !== 'string' || typeof data.notes !== 'string' || !Array.isArray(data.values) || data.values.length !== 4 || data.values.some(value => !['','0','1','2','na'].includes(value))) return;
+    saved = {...data, score:calculate(data.values)?.score ?? null};
+    apply(saved);
+    draftStatus.textContent = 'Draft restored from this device.';
+  } catch {
+    draftStatus.textContent = 'Local drafts are unavailable in this browser.';
+  }
+}
+
+measurementFields.forEach(id => element(id).addEventListener('input',changed));
+businessGoal.addEventListener('input',changed);
+businessRating.addEventListener('change',changed);
+businessEvidence.addEventListener('input',changed);
+flow.addEventListener('input', () => { workedExample = false; changed(); });
+notes.addEventListener('input', changed);
+selects.forEach(select => select.addEventListener('change', changed));
+element('example').addEventListener('click', () => {
+  if (draftChanged && !window.confirm('Replace your current inputs with the worked example?')) return;
+  apply({flow:'Reschedule a mentoring session', values:['2','0','1','1'], notes:'', workedExample:true, hard:true, sources:['','walkthrough','',''], evidence:['','The current booking disappears before the new slot is confirmed.','','']});
+  changed();
+});
+element('fintech-example').addEventListener('click', () => {
+  if (draftChanged && !window.confirm('Replace your current inputs with the fintech example?')) return;
+  apply({flow:'UPI payment', business:{goal:'Successful transfers after a payment interruption',rating:'unmeasured'}, values:['2','0','1','1'], notes:'', hard:true, sources:['','walkthrough','',''], evidence:['','The transfer screen offers Retry before showing whether money was sent.','','']});
+  showStep(1);
+  changed();
+});
+element('save').addEventListener('click', () => {
+  const next = {...readInputs(), score:result?.score ?? null};
+  try {
+    localStorage.setItem(key, JSON.stringify(next));
+    baseline = saved?.flow === next.flow ? saved : null;
+    saved = next;
+    draftChanged = false;
+    render();
+    draftStatus.textContent = 'Draft saved on this device.';
+  } catch {
+    draftStatus.textContent = 'Could not save on this device. Download your critique to keep a copy.';
+  }
+});
+element('delete').addEventListener('click', () => {
+  try {
+    localStorage.removeItem(key);
+    saved = baseline = null;
+    render();
+    element('save').focus();
+    draftStatus.textContent = 'Saved draft deleted. The current assessment is still open.';
+  } catch {
+    draftStatus.textContent = 'Could not delete the saved draft in this browser.';
+  }
+});
+element('copy').addEventListener('click', async () => {
+  if (!result) return;
+  try {
+    await navigator.clipboard.writeText(markdown());
+    exportStatus.textContent = 'Critique copied.';
+  } catch {
+    exportStatus.textContent = 'Clipboard unavailable. Download the Markdown instead.';
+  }
+});
+function downloadText(text, filename, type = 'text/markdown;charset=utf-8') {
+  const url = URL.createObjectURL(new Blob([text], {type}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+element('download').addEventListener('click', () => {
+  if (!result) return;
+  downloadText(markdown(), 'decision-critique.md');
+  exportStatus.textContent = 'Markdown download started.';
+});
+
+function parseReference(value) {
+  if (!/^https?:\/\//i.test(value)) return null;
+  try {
+    const parsed = new URL(value);
+    return ['https:', 'http:'].includes(parsed.protocol) && !parsed.username && !parsed.password ? parsed : null;
+  } catch { return null; }
+}
+
+function updateReference() {
+  const value = reference.value.trim();
+  const url = parseReference(value);
+  if (framedUrl && framedUrl !== url?.href) clearFrame();
+  if (!url && selection === 'site') selection = images[0] ?? null;
+  if (url && !selection) selection = 'site';
+  siteUrl = url;
+  element('reference-status').textContent = value && !url ? 'Enter a complete http or https link without embedded credentials.' : '';
+  renderGallery();
+}
+
+function clearFrame() {
+  framedUrl = '';
+  element('site-frame').removeAttribute('src');
+}
+
+function renderGallery() {
+  const thumbs = element('thumbs');
+  const image = element('image-preview');
+  const isSite = selection === 'site';
+  const activeImage = selection && !isSite ? selection : null;
+  thumbs.hidden = !siteUrl && !images.length;
+  thumbs.replaceChildren();
+  for (const item of [...images, ...(siteUrl ? ['site'] : [])]) {
+    const button = document.createElement('button');
+    button.setAttribute('aria-pressed', String(item === selection));
+    button.setAttribute('aria-label', item === 'site' ? 'Website reference' : 'Preview ' + item.name);
+    if (item === 'site') {
+      button.className = 'site-thumb';
+      button.textContent = 'Website';
+    } else {
+      const thumbnail = document.createElement('img');
+      thumbnail.alt = '';
+      thumbnail.src = item.url;
+      button.append(thumbnail);
+    }
+    button.addEventListener('click', () => {
+      selection = item;
+      if (item !== 'site' && framedUrl) clearFrame();
+      renderGallery();
+      thumbs.querySelector('[aria-pressed="true"]').focus();
+    });
+    thumbs.append(button);
+  }
+
+  element('gallery-empty').hidden = Boolean(selection);
+  const name = element('reference-name');
+  name.hidden = !selection;
+  name.textContent = activeImage?.name ?? (isSite ? siteUrl.hostname : '');
+  image.hidden = !activeImage;
+  if (activeImage) {
+    image.src = activeImage.url;
+    image.alt = 'Uploaded screenshot: ' + activeImage.name;
+  } else image.removeAttribute('src');
+  element('site-view').hidden = !isSite;
+  element('site-frame').hidden = !isSite || !framedUrl;
+  element('preview-site').hidden = !isSite || Boolean(framedUrl);
+  element('open-reference').hidden = !isSite;
+  if (isSite) element('open-reference').href = siteUrl.href;
+  else element('open-reference').removeAttribute('href');
+  element('open-image').hidden = !activeImage;
+  if (activeImage) element('open-image').href = activeImage.url;
+  else element('open-image').removeAttribute('href');
+  element('remove-image').hidden = !activeImage;
+  renderAttention();
+}
+
+element('preview-site').addEventListener('click', () => {
+  if (!siteUrl || selection !== 'site') return;
+  framedUrl = siteUrl.href;
+  element('site-frame').src = framedUrl;
+  renderGallery();
+  element('open-reference').focus();
+});
+
+let uploadPending = false;
+imageInput.addEventListener('change', async () => {
+  const files = Array.from(imageInput.files);
+  imageInput.value = '';
+  if (!files.length || uploadPending) return;
+  uploadPending = imageInput.disabled = true;
+  const status = element('image-status');
+  let rejected = 0;
+  const added = [];
+  try {
+    for (const file of files) {
+      if (images.length + added.length >= 6 || !['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
+        rejected++;
+        continue;
+      }
+      const url = URL.createObjectURL(file);
+      const check = new Image();
+      check.src = url;
+      try {
+        await check.decode();
+        added.push({name:file.name, url, points:[]});
+      } catch {
+        URL.revokeObjectURL(url);
+        rejected++;
+      }
+    }
+    images.push(...added);
+    if (added.length) {
+      if (framedUrl) clearFrame();
+      selection = added[0];
+    }
+    status.textContent = (added.length ? `${added.length} screenshot${added.length === 1 ? '' : 's'} added. ` : '') +
+      (rejected ? `${rejected} skipped. Use readable PNG, JPEG, or WebP files, 8 MB each, up to 6 total.` : 'Images stay in this tab.');
+    renderGallery();
+  } finally {
+    uploadPending = imageInput.disabled = false;
+  }
+});
+
+element('remove-image').addEventListener('click', () => {
+  const index = images.indexOf(selection);
+  if (index < 0) return;
+  URL.revokeObjectURL(selection.url);
+  images.splice(index,1);
+  selection = images[index] ?? images[index - 1] ?? (siteUrl ? 'site' : null);
+  element('image-status').textContent = 'Screenshot removed.';
+  renderGallery();
+  (element('thumbs').querySelector('[aria-pressed="true"]') || imageInput).focus();
+});
+reference.addEventListener('input', () => { updateReference(); changed(); });
+hardToUndo.addEventListener('change', changed);
+criteria.forEach((_, index) => {
+  element('evidence-' + index).addEventListener('input', changed);
+  element('source-' + index).addEventListener('change', changed);
+});
+function planSignature() {
+  const {flow:target, values, notes:observation, workedExample:example, hard, evidence} = readInputs();
+  return JSON.stringify([target, values, observation, example, hard, evidence]);
+}
+
+function populatePlan() {
+  const {title, fix, test} = guidance();
+  const {evidence} = readInputs();
+  const priorityEvidence = result.weakest < 2 ? evidence[result.priorities[0]].trim() : '';
+  element('plan-flow').value = flow.value;
+  element('plan-priority').value = title;
+  element('plan-evidence').value = priorityEvidence || notes.value;
+  element('plan-fix').value = fix;
+  element('plan-test').value = test;
+  const successRule = element('plan-rule');
+  if (!successRule.value.trim() || successRule.value === generatedSuccessRule) {
+    generatedSuccessRule = result.weakest < 2 ? benchmarks[result.priorities[0]][1] :
+      'The participant completes the flow unaided and explains the outcome.';
+    successRule.value = generatedSuccessRule;
+  }
+  planSource = planSignature();
+  element('plan').hidden = false;
+  render();
+  element('plan-title').focus();
+}
+
+element('plan-button').addEventListener('click', () => {
+  if (!result) return;
+  if (element('plan').hidden) populatePlan();
+  else element('plan-title').focus();
+});
+element('refresh-plan').addEventListener('click', () => {
+  if (!result || !window.confirm('Replace the plan fields with the current critique? Your edits to the success rule will be kept.')) return;
+  populatePlan();
+});
+element('download-plan').addEventListener('click', () => {
+  const fields = [['flow','Flow'],['priority','Decision to improve'],['evidence','Observation'],['fix','Proposed change'],['test','Smallest test'],['rule','Success rule']];
+  const content = fields.map(([id,label]) => '## ' + label + '\n' + element('plan-' + id).value.trim()).join('\n\n');
+  downloadText('# Decision & Experiment Plan\n\n' + (planSource !== planSignature() ? '> Created from an earlier assessment.\n\n' : '') + content + '\n', 'decision-experiment-plan.md');
+});
+
+element('back-step').addEventListener('click', () => {
+  if (!currentStep) return;
+  showStep(currentStep - 1);
+  stepButtons[currentStep].focus();
+});
+element('next-step').addEventListener('click', () => {
+  if (currentStep < 3) showStep(currentStep + 1);
+  else {
+    const unanswered = readInputs().values.indexOf('');
+    if (unanswered === -1) {
+      element('result-title').focus();
+      return;
+    }
+    showStep(unanswered);
+  }
+  stepButtons[currentStep].focus();
+});
+element('rubric-link').addEventListener('click', () => {
+  element('rubric').open = true;
+  element('rubric').querySelector('summary').focus();
+});
+function syncKitFields() {
+  element('kit-name').value = kit.name;
+  element('kit-icons').value = kit.iconStyle;
+}
+function fileToData(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+async function imageIsReadable(source) {
+  const image = new Image();
+  image.src = source;
+  try { await image.decode(); return true; } catch { return false; }
+}
+
+try { kit = parseKit(JSON.parse(localStorage.getItem(kitKey))); } catch {}
+syncKitFields();
+element('kit-name').addEventListener('change', event => {
+  kit.name = event.target.value.trim().slice(0,60);
+  persistKit('Workspace name saved on this device.');
+});
+element('kit-icons').addEventListener('change', event => {
+  kit.iconStyle = event.target.value;
+  persistKit('Icon style saved on this device.');
+});
+for (const kind of ['logo','cover']) {
+  element('kit-' + kind).addEventListener('change', async event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    const status = element('theme-status');
+    if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 750 * 1024) {
+      status.textContent = 'Choose a PNG, JPEG, or WebP image up to 750 KB.';
+      return;
+    }
+    try {
+      const source = await fileToData(file);
+      if (!await imageIsReadable(source)) throw Error();
+      kit[kind] = source;
+      persistKit('Brand image saved on this device.');
+    } catch { status.textContent = 'This image could not be opened.'; }
+  });
+  element('kit-remove-' + kind).addEventListener('click', () => {
+    kit[kind] = '';
+    persistKit('Brand image removed.');
+    element('kit-' + kind).focus();
+  });
+}
+element('kit-import').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  const status = element('theme-status');
+  try {
+    if (file.size > 2200000) throw Error();
+    const data = JSON.parse(await file.text());
+    if (data?.version !== 1) throw Error();
+    const next = parseKit(data);
+    for (const asset of ['logo','cover']) if (data[asset] && (!next[asset] || !await imageIsReadable(next[asset]))) throw Error();
+    kit = next;
+    syncKitFields();
+    persistKit('Brand kit imported and saved on this device.');
+  } catch { status.textContent = 'Could not import this kit. Use an exported version 1 kit with valid images.'; }
+});
+element('kit-export').addEventListener('click', () => {
+  downloadText(JSON.stringify({version:1,...kit},null,2), 'decision-evaluator-brand.json', 'application/json');
+});
+element('kit-reset').addEventListener('click', () => {
+  if (!window.confirm('Reset the custom brand kit on this device?')) return;
+  kit = parseKit(null);
+  syncKitFields();
+  persistKit('Brand kit reset.');
+});
+function markWorkspaceSection() {
+  const active = ['#gallery-title','#result-title'].includes(location.hash) ? location.hash : '#assessment';
+  document.querySelectorAll('.workspace-nav a').forEach(link => {
+    if (link.getAttribute('href') === active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange',markWorkspaceSection);
+markWorkspaceSection();
+const entry = new URLSearchParams(location.search).get('demo');
+showStep(0);
+render();
+if (entry === 'team' || entry === 'review' || entry === 'blank' || entry === 'retail') {
+  const isTeam = entry === 'team';
+  document.body.classList.toggle('demo-team', isTeam);
+  theme.value = isTeam ? 'fintech' : entry === 'retail' ? 'beauty' : 'elevate';
+  kit = isTeam ? parseKit({name:'Studio Meridian',iconStyle:'outline',tokens:{radius:12,font:'serif'}}) : parseKit(null);
+  syncKitFields();
+  if (entry === 'retail') {
+    apply({flow:'Sample cosmetics checkout', values:['2','0','1','1'], notes:'', hard:true,
+      sources:['walkthrough','walkthrough','',''], evidence:['The review step shows the selected shade, quantity, and total.','Payment retry is offered before the order status is clear.','',''],
+      business:{goal:'Checkout completion after a payment interruption', rating:'unmeasured', evidence:'', measurement:{beforeWins:'120',beforeTotal:'200',afterWins:'150',afterTotal:'200',
+        'measure-source':'Fictional example counts for this demo', 'measure-reference':'https://baymard.com/blog/cart-abandonment-rate',
+        'measure-public':'Baymard reports 70.22% average cart abandonment across 50 studies. This is a broader metric than completion after a payment interruption.'}}});
+    showStep(1);
+  } else if (entry !== 'blank') (isTeam ? element('fintech-example') : element('example')).click();
+  else render();
+} else restore();
+</script>
+<script src="evaluator-motion.js" defer></script>
+<script src="type-switcher.js" defer></script>
+</body>
+</html>
