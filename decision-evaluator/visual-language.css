@@ -1,0 +1,132 @@
+:root {
+  --art-paper: #f2f4fe;
+  --art-mint: #d6eee4;
+  --art-lilac: #e2e3ff;
+  --art-sun: #f8e282;
+}
+.visual-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--art-lilac);
+  color: #182970;
+  font: 700 16px/1 system-ui, sans-serif;
+}
+.visual-icon[data-tone="mint"] { background: var(--art-mint); color: #174a3c; }
+.visual-icon[data-tone="sun"] { background: var(--art-sun); color: #4c390b; }
+.demo-art {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 124px;
+  margin-bottom: 15px;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.demo-art-review { background: var(--art-lilac); }
+.demo-art-team { background: var(--art-mint); }
+.art-sheet {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: min(74%, 220px);
+  min-height: 73px;
+  padding: 12px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 20px #14205720;
+  transform: rotate(-5deg);
+}
+.demo-art-team .art-sheet { transform: rotate(4deg); }
+.art-lines { display: grid; gap: 7px; }
+.art-lines i {
+  display: block;
+  height: 6px;
+  background: #cbd3f5;
+  border-radius: 5px;
+}
+.art-lines i:last-child { width: 63%; background: #e2e6f9; }
+.demo-art-team .art-lines i:first-child { background: #8dbdaa; }
+.demo-art-team .art-lines i:last-child { background: #c7dfd5; }
+.art-callout {
+  position: absolute;
+  bottom: 10px;
+  right: 13%;
+  box-shadow: 0 4px 10px #14205722;
+}
+.workspace-nav .visual-icon { width: 25px; height: 25px; margin-right: 1px; }
+.reference-empty .visual-icon { width: 42px; height: 42px; font-size: 20px; }
+.criterion-tile-name .visual-icon { width: 25px; height: 25px; font-size: 14px; }
+.section-title-icon { display: flex; align-items: center; gap: 8px; }
+body[data-industry]:not([data-industry=""]):not([data-industry="elevate"]) .visual-icon {
+  background: color-mix(in srgb, var(--blue) 13%, white);
+  color: var(--blue);
+}
+
+:root {
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --touch-target: 44px;
+  --panel-inset: clamp(var(--space-4), 2.6vw, var(--space-6));
+}
+body { line-height: 1.55; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+.hint, .micro, .lede { line-height: 1.55; }
+.field { margin-bottom: var(--space-2); }
+.layout, .demo-grid { gap: var(--space-5); }
+.workspace-side { gap: var(--space-4); }
+.panel, .demo-card { padding: var(--panel-inset); }
+.intro { gap: var(--space-4); }
+.actions, .gallery-actions, .rating-chips { gap: var(--space-2); }
+.result-card, .score-story { padding: var(--space-4); }
+:where(button, .button, .workspace-nav a, summary, #jump):not(#attention-target) {
+  min-height: var(--touch-target);
+}
+summary { align-content: center; padding-block: var(--space-1); }
+input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+  font-size: 1rem;
+  min-height: var(--touch-target);
+}
+.workspace-nav a, #jump { align-content: center; }
+.reference-empty button, .workspace-nav a, #jump:not([hidden]) { min-height: var(--touch-target); }
+.result .micro, .hint, .rating-chips button { font-size: .9rem; }
+:where(button, a, select, input, textarea, summary):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+[id][tabindex="-1"] { scroll-margin-top: var(--space-4); }
+.skip-link {
+  position: fixed;
+  inset: var(--space-2) auto auto var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  color: #fff;
+  background: #15245d;
+  border-radius: 6px;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; outline-color: #fff; }
+@media (max-width: 820px) {
+  .layout, .demo-grid { gap: var(--space-4); }
+  .workspace-nav { width: fit-content; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .visual-icon, .score-ring, .impact-grid i { border: 1px solid CanvasText; }
+  :focus-visible { outline-color: Highlight; }
+}
+.review-options summary, .criterion details summary, .reference summary, .draft summary {
+  min-height: var(--touch-target);
+}

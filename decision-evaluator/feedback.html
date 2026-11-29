@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-type="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share feedback · Decision Evaluator · Elevate Thrive</title>
+<meta name="description" content="Tell us how the Product Decision Evaluator or a team pilot helped: rate it, describe what changed after your test, and optionally share a quote we may publish with your consent.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>:root{--blue:#0022cb;--ink:#1d1d1f;--muted:#535c70;--border:#dfe3f1;font:16px/1.6 system-ui,sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0}a{color:var(--blue);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}header{border-bottom:1px solid var(--border)}nav{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:68px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:750}.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff}.nav-links{display:flex;gap:15px}main{padding:40px 0 56px}main .wrap{max-width:900px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.05em;margin:0 0 8px}h2{font-size:1.4rem;letter-spacing:-.03em;margin:28px 0 10px}p,li{max-width:72ch}.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:18px 0}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}th{background:#f5f7ff}tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font-size:.9rem}.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}.footer-links{display:flex;gap:16px;min-height:0}
+.lede{color:var(--muted);font-size:1.1rem;max-width:62ch}
+.fb-form{border:1px solid var(--border);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:24px;background:#fff}
+fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+legend,.label{display:block;font-weight:650;margin-bottom:6px}
+.opt{font-weight:450;color:var(--muted)}
+.hint{display:block;font-size:.88rem;color:var(--muted);font-weight:400;margin-top:2px}
+.field{display:flex;flex-direction:column;margin-bottom:16px;min-width:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input[type=text],input[type=email],select,textarea{font:inherit;font-size:1rem;min-height:44px;padding:9px 12px;border:1px solid #b9c0d8;border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.stars{display:flex;flex-wrap:wrap;gap:8px}
+.stars label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:6px 12px;border:1px solid #b9c0d8;border-radius:10px;cursor:pointer;font-weight:650}
+.stars input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.stars input:checked+span{color:#fff}
+.stars label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.stars label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.scale{display:flex;justify-content:space-between;max-width:330px;font-size:.82rem;color:var(--muted);margin-top:6px}
+.consent{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:14px;border-radius:12px;background:#f5f7ff;border:1px solid var(--border);margin-bottom:18px}
+.consent input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:10px;font:inherit;font-weight:720;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;text-decoration:none}
+.button:hover{box-shadow:0 0 0 3px #0022cb30}
+.errors{border:2px solid #b3261e;background:#fdecea;color:#7a1610;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.errors[hidden]{display:none}
+.errors ul{margin:6px 0 0;padding-left:20px}
+[aria-invalid=true]{border-color:#b3261e!important}
+.status{font-weight:600;color:#1b5e20;margin:12px 0 0}
+.status:empty{display:none}
+.fine{font-size:.88rem;color:var(--muted);margin-top:14px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+input[type=file]{font:inherit;min-height:44px;padding:8px 0}
+.recommend{display:grid;grid-template-columns:repeat(11,minmax(36px,1fr));max-width:720px}
+.recommend label{min-width:0;padding:6px 0}
+.consent-note{margin:0 0 10px;max-width:72ch}
+.fb-thanks{border:1px solid var(--border);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:24px;background:#fff}
+.fb-thanks[hidden],.fb-form[hidden]{display:none}
+.share-kit{white-space:pre-wrap;font:.92rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f5f7ff;border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto}
+.fb-thanks .button{margin:8px 0 12px}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:0}.wrap{width:calc(100% - 32px)}.recommend{grid-template-columns:repeat(6,minmax(0,1fr))}}</style>
+<link rel="stylesheet" href="visual-language.css">
+<link rel="stylesheet" href="dock.css">
+<link rel="stylesheet" href="type.css">
+</head>
+<body data-dock-default="feedback">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="./"><picture><source media="(max-width:640px)" srcset="assets/c-cobalt-thrive-mobile.svg"><img class="brand-logo" src="assets/c-cobalt-thrive-light.svg" width="212" height="51" alt="elevatethrive, by Raghvendra Singh"></picture></a><div class="nav-links"><a href="./#metrics">Metrics</a><a href="./#plans">Plans</a></div></nav></header>
+<main id="main-content" tabindex="-1"><div class="wrap">
+<h1>Share your feedback</h1>
+<p class="lede">You tried it. Tell me what broke — and what you’d keep. This takes a few minutes, and it comes only to me.</p>
+<form class="fb-form" id="fb-form" data-dock-hide-pill action="mailto:hello@raghvendrasingh.com?subject=Decision%20Evaluator%20feedback" method="post" enctype="text/plain" novalidate>
+  <div class="errors" id="fb-errors" role="alert" tabindex="-1" hidden></div>
+  <div class="row">
+    <div class="field"><label class="label" for="fb-name">Name</label><input type="text" id="fb-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label class="label" for="fb-role">Role</label><input type="text" id="fb-role" name="role" autocomplete="organization-title" placeholder="e.g. Founder, Product manager" required></div>
+  </div>
+  <div class="field"><label class="label" for="fb-email">Email <span class="opt">(optional)</span><span class="hint">Only if you want a reply or the tester offer. I won’t add you to a list.</span></label><input type="email" id="fb-email" name="email" autocomplete="email"></div>
+  <div class="field"><label class="label" for="fb-company">Company <span class="opt">(optional)</span></label><input type="text" id="fb-company" name="company" autocomplete="organization"></div>
+  <fieldset id="fb-rating" aria-describedby="fb-scale">
+    <legend>Overall rating <span class="hint">1 = not useful, 5 = very useful</span></legend>
+    <div class="stars">
+      <label><input type="radio" name="rating" value="1" required><span>1</span></label>
+      <label><input type="radio" name="rating" value="2"><span>2</span></label>
+      <label><input type="radio" name="rating" value="3"><span>3</span></label>
+      <label><input type="radio" name="rating" value="4"><span>4</span></label>
+      <label><input type="radio" name="rating" value="5"><span>5</span></label>
+    </div>
+    <p class="scale" id="fb-scale" aria-hidden="true"><span>Not useful</span><span>Very useful</span></p>
+  </fieldset>
+  <div class="field"><label class="label" for="fb-problem">What problem did it help with?<span class="hint">The flow you reviewed and the decision you needed to make.</span></label><textarea id="fb-problem" name="problem" required></textarea></div>
+  <div class="field"><label class="label" for="fb-changed">What changed after the test? <span class="opt">(optional)</span><span class="hint">Include numbers only if you measured them, with the period.</span></label><textarea id="fb-changed" name="changed"></textarea></div>
+  <div class="field"><label class="label" for="fb-comments">Comments<span class="hint">What worked, what broke, what confused you. Be blunt.</span></label><textarea id="fb-comments" name="comments" required placeholder="The result screen was clear, but I wasn’t sure what to do next…"></textarea></div>
+  <div class="field"><label class="label" for="fb-upload">Screenshot or short walkthrough <span class="opt">(optional)</span><span class="hint">A still or a short clip of what you liked — or of what broke. After your email app opens, attach the file before you send. This page cannot attach it for you.</span></label><input type="file" id="fb-upload" name="upload" accept="image/*,video/*"></div>
+  <div class="field"><label class="label" for="fb-quote">Testimonial quote <span class="opt">(optional)</span><span class="hint">One or two sentences in your own words. A quote cannot be submitted unless you tick consent to quote below.</span></label><textarea id="fb-quote" name="quote"></textarea></div>
+  <fieldset id="fb-recommend" aria-describedby="fb-recommend-scale">
+    <legend>Would you recommend this to others in your community? <span class="hint">0 = not at all, 10 = absolutely.</span></legend>
+    <div class="stars recommend">
+      <label><input type="radio" name="recommend" value="0" required><span>0</span></label>
+      <label><input type="radio" name="recommend" value="1"><span>1</span></label>
+      <label><input type="radio" name="recommend" value="2"><span>2</span></label>
+      <label><input type="radio" name="recommend" value="3"><span>3</span></label>
+      <label><input type="radio" name="recommend" value="4"><span>4</span></label>
+      <label><input type="radio" name="recommend" value="5"><span>5</span></label>
+      <label><input type="radio" name="recommend" value="6"><span>6</span></label>
+      <label><input type="radio" name="recommend" value="7"><span>7</span></label>
+      <label><input type="radio" name="recommend" value="8"><span>8</span></label>
+      <label><input type="radio" name="recommend" value="9"><span>9</span></label>
+      <label><input type="radio" name="recommend" value="10"><span>10</span></label>
+    </div>
+    <p class="scale" id="fb-recommend-scale" aria-hidden="true"><span>Not at all</span><span>Absolutely</span></p>
+  </fieldset>
+  <div class="field"><label class="label" for="fb-community">Which community? <span class="opt">(optional)</span><span class="hint">Your product team, a founders’ group, a design cohort — however you’d name it.</span></label><input type="text" id="fb-community" name="community"></div>
+  <fieldset id="fb-repost">
+    <legend>Would you be willing to share this with that community?</legend>
+    <p class="hint">No pressure. If yes, I’ll send you a short share kit. You stay in control of whether and when you post.</p>
+    <div class="stars">
+      <label><input type="radio" name="repost" value="yes" required><span>Yes</span></label>
+      <label><input type="radio" name="repost" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <p class="consent-note" id="fb-consent-note">You may quote the words I wrote, with my name and role as I entered them, on raghvendrasingh.com or in a post about the Decision Evaluator. I understand I can ask for a quote to be taken down at any time (see the <a href="privacy.html">privacy page</a>).</p>
+  <div class="consent"><input type="checkbox" id="fb-consent-quote" name="consent_quote" value="yes"><label for="fb-consent-quote">You may quote my feedback as described above.</label></div>
+  <div class="consent"><input type="checkbox" id="fb-consent-tag" name="consent_tag" value="yes"><label for="fb-consent-tag">You may tag my profile if you share the quote.</label></div>
+  <button class="button" type="submit">Send feedback by email</button>
+  <p class="status" id="fb-status" role="status" aria-live="polite"></p>
+  <p class="fine">This opens your email app with your answers filled in. Nothing is sent until you press send, and nothing is stored on this site. See <a href="privacy.html">Privacy</a>.</p>
+  <noscript><p class="fine">JavaScript is off. <a href="mailto:hello@raghvendrasingh.com?subject=Decision%20Evaluator%20feedback&amp;body=Name%3A%0ARole%3A%0AEmail%3A%0ACompany%3A%0ARating%20(1-5)%3A%0AProblem%20it%20helped%20with%3A%0AWhat%20changed%20after%20the%20test%3A%0AComments%3A%0AQuote%3A%0ARecommend%20(0-10)%3A%0ACommunity%3A%0AWilling%20to%20share%20with%20that%20community%20(yes%2Fno)%3A%0AConsent%20to%20quote%20(yes%2Fno)%3A%0AConsent%20to%20tag%20(yes%2Fno)%3A">Email your feedback instead</a>. A quote still needs a separate yes to quote. Attach any screenshot in your email app.</p></noscript>
+</form>
+<div class="fb-thanks" id="fb-thanks" tabindex="-1" hidden>
+  <h2 id="fb-thanks-title">Thank you</h2>
+  <div id="fb-thanks-body"></div>
+</div>
+</div></main>
+<footer><div class="wrap footer-row"><div class="footer-brand"><a class="brand" href="./"><picture><source media="(max-width:640px)" srcset="assets/c-cobalt-thrive-mobile.svg"><img class="brand-logo" src="assets/c-cobalt-thrive-light.svg" width="212" height="51" alt="elevatethrive, by Raghvendra Singh"></picture></a><span class="footer-note">Browser demo</span></div><nav class="footer-links" aria-label="Footer"><a href="feedback.html">Feedback</a><a href="privacy.html">Privacy</a><a href="mailto:hello@raghvendrasingh.com">Contact</a></nav></div></footer>
+<script src="dock.js" defer></script>
+<script>
+function feedbackThanks(score, repostYes){
+  var paymentUrl='https://rzp.io/rzp/O9NhPGpb';
+  var demoUrl='https://www.raghvendrasingh.com/decision-evaluator/decision-evaluator.html?demo=review';
+  var shareKit='Suggested post (edit freely):\n\nI tried the Product Decision Evaluator, a free browser tool that turns a design critique into one fix to test. You rate a flow on clarity, recovery, effort and feedback, and leave with a priority and a test plan.\n\n[One sentence in your words about what was useful.]\n\nFree demo: '+demoUrl;
+  var message,offer=null;
+  if(score>=7){
+    message='Thank you. That helps. If you’d like to go further, there’s a tester-only offer on the founder-led pilot — I’ll confirm the price with you. Price on request. Here’s the link when you’re ready. No rush.';
+    offer=paymentUrl;
+  }else{
+    message='Thank you for being direct. I’ll read this carefully. If you left an email, I may write back once I’ve looked at what you flagged.';
+  }
+  return {message:message,paymentUrl:offer,shareNote:repostYes?'I’ve also put a short share kit below, if you still want to post. Edit it however you like — or ignore it.':'',shareKit:repostYes?shareKit:''};
+}
+function quoteBlocked(quote, quoteConsent){
+  return String(quote||'').trim().length>0 && !quoteConsent;
+}
+(function(){
+  var form=document.getElementById('fb-form'),box=document.getElementById('fb-errors'),status=document.getElementById('fb-status');
+  var f=form.elements;
+  function val(n){return (f[n].value||'').trim();}
+  function renderThanks(thanks, fileName){
+    var body=document.getElementById('fb-thanks-body');
+    body.replaceChildren();
+    var p=document.createElement('p');
+    p.textContent=thanks.message;
+    body.appendChild(p);
+    if(thanks.paymentUrl){
+      var pay=document.createElement('a');
+      pay.className='button';
+      pay.href=thanks.paymentUrl;
+      pay.target='_blank';
+      pay.rel='noopener noreferrer';
+      pay.textContent='Open the founder-led pilot payment page';
+      body.appendChild(pay);
+    }
+    if(thanks.shareNote){
+      var note=document.createElement('p');
+      note.textContent=thanks.shareNote;
+      body.appendChild(note);
+      var kit=document.createElement('pre');
+      kit.className='share-kit';
+      kit.textContent=thanks.shareKit;
+      body.appendChild(kit);
+    }
+    var fine=document.createElement('p');
+    fine.className='fine';
+    fine.textContent='Your email app should open with these answers. Nothing is sent until you press send there, and nothing is stored on this site.'+(fileName?' Attach “‘+fileName+’” in that email before you send. This page cannot attach it for you.':'');
+    body.appendChild(fine);
+    form.hidden=true;
+    var panel=document.getElementById('fb-thanks');
+    panel.hidden=false;
+    panel.focus();
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var errs=[],first=null;
+    ['fb-name','fb-role','fb-email','fb-problem','fb-comments','fb-quote','fb-consent-quote','fb-consent-tag'].forEach(function(id){document.getElementById(id).removeAttribute('aria-invalid');});
+    function bad(id,msg){var el=document.getElementById(id);el.setAttribute('aria-invalid','true');errs.push({id:id,msg:msg});if(!first)first=el;}
+    if(!val('name'))bad('fb-name','Add your name.');
+    if(!val('role'))bad('fb-role','Add your role.');
+    if(val('email')&&!f['email'].checkValidity())bad('fb-email','Add a valid email, or leave it blank.');
+    var r=form.querySelector('input[name=rating]:checked');
+    if(!r){errs.push({id:'fb-rating',msg:'Choose a rating from 1 to 5.'});if(!first)first=form.querySelector('input[name=rating]');}
+    if(!val('problem'))bad('fb-problem','Describe the problem it helped with.');
+    if(!val('comments'))bad('fb-comments','Say what worked, what broke, and what confused you.');
+    var recommend=form.querySelector('input[name=recommend]:checked');
+    if(!recommend){errs.push({id:'fb-recommend',msg:'Choose a recommend score from 0 to 10.'});if(!first)first=form.querySelector('input[name=recommend]');}
+    var repost=form.querySelector('input[name=repost]:checked');
+    if(!repost){errs.push({id:'fb-repost',msg:'Say whether you would share this with that community.'});if(!first)first=form.querySelector('input[name=repost]');}
+    if(quoteBlocked(val('quote'), f['consent_quote'].checked))bad('fb-consent-quote','A quote cannot be submitted unless you tick “You may quote my feedback as described above.” Clear the quote, or tick that box. Willingness to share with a community, and consent to tag, do not allow a quote.');
+    if(errs.length){
+      box.replaceChildren();
+      var strong=document.createElement('strong');
+      strong.textContent='Please fix '+errs.length+(errs.length>1?' things':' thing')+':';
+      var ul=document.createElement('ul');
+      errs.forEach(function(item){
+        var li=document.createElement('li');
+        var link=document.createElement('a');
+        link.href='#'+item.id;
+        link.textContent=item.msg;
+        li.appendChild(link);
+        ul.appendChild(li);
+      });
+      box.append(strong,ul);
+      box.hidden=false;status.textContent='';box.focus();return;
+    }
+    box.hidden=true;
+    var file=document.getElementById('fb-upload').files[0];
+    var fileName=file?file.name:'';
+    var quoteYes=f['consent_quote'].checked;
+    var tagYes=f['consent_tag'].checked;
+    var body='Decision Evaluator feedback\n\n'+
+      'Name: '+val('name')+'\nRole: '+val('role')+'\nEmail: '+(val('email')||'-')+'\nCompany: '+(val('company')||'-')+
+      '\nRating (1-5): '+r.value+
+      '\nRecommend score (0-10): '+recommend.value+
+      '\nCommunity: '+(val('community')||'-')+
+      '\nWilling to share with that community: '+(repost.value==='yes'?'YES':'NO')+
+      '\n\nProblem it helped with:\n'+val('problem')+
+      '\n\nWhat changed after the test:\n'+(val('changed')||'-')+
+      '\n\nComments:\n'+val('comments')+
+      '\n\nScreenshot or walkthrough file: '+(fileName||'-')+(fileName?' (attach this file in the email before sending)':'')+
+      '\n\nTestimonial quote:\n'+(val('quote')||'-')+
+      '\n\nConsent to quote name, role, and these words: '+(quoteYes?'YES':'NO')+
+      '\nConsent to tag profile if the quote is shared: '+(tagYes?'YES':'NO')+
+      '\n\nA yes to sharing with a community is not consent to quote. Consent to quote is not consent to tag.\n';
+    status.textContent='Opening your email app… If nothing opens, email hello@raghvendrasingh.com.';
+    window.location.href='mailto:hello@raghvendrasingh.com?subject='+encodeURIComponent('Decision Evaluator feedback')+'&body='+encodeURIComponent(body);
+    renderThanks(feedbackThanks(Number(recommend.value), repost.value==='yes'), fileName);
+  });
+})();
+</script>
+</body>
+</html>
