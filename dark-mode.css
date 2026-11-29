@@ -53,6 +53,51 @@ html[data-theme="dark"] .hn-cta {
 
 html[data-theme="dark"] .hn-cta:hover { background: #1B1D22; }
 
+html[data-theme="dark"] .hn-cta.hn-cta-primary {
+    background: #EED200;
+    color: #101633;
+    border-color: #EED200;
+  }
+
+html[data-theme="dark"] .hn-cta.hn-cta-primary:hover { background: #FFE100; color: #101633; }
+
+html[data-theme="dark"] .hn-cta.hn-cta-quiet {
+    background: transparent;
+    color: #AAB4DC;
+    border-color: transparent;
+  }
+
+html[data-theme="dark"] .hn-cta.hn-cta-quiet:hover { background: #1B1D22; color: #ffe100; }
+
+html[data-theme="dark"] .hx-persona-card-primary .hx-persona-h3 { color: #F5F7FF; }
+html[data-theme="dark"] .hx-persona-card-primary .hx-persona-p { color: #d5dcf8; }
+html[data-theme="dark"] .hx-persona-card-primary .hx-persona-link { color: #FFE100; }
+html[data-theme="dark"] .hx-offer-inner,
+html[data-theme="dark"] .hx-offer-inner h2 { color: #F5F7FF; }
+html[data-theme="dark"] .hx-offer-inner p { color: #d5dcf8; }
+html[data-theme="dark"] .hx-offer-inner .eyebrow { color: #FFE100; }
+
+html[data-theme="dark"] .testimonials-section {
+    background: #ffffff;
+    color: #101633;
+  }
+html[data-theme="dark"] .about-page .testimonials-section h2,
+html[data-theme="dark"] .about-page .testimonials-section .testimonials-header p {
+    color: #101633;
+  }
+html[data-theme="dark"] .about-page .testimonials-section .eyebrow {
+    color: #0022cb;
+  }
+html[data-theme="dark"] .testimonial-card {
+    background: #1B1D22;
+    color: #F5F7FF;
+    border-color: #2A2D34;
+  }
+html[data-theme="dark"] .testimonial-quote,
+html[data-theme="dark"] .testimonial-author-name { color: #F5F7FF; }
+html[data-theme="dark"] .testimonial-author-title { color: #AAB4DC; }
+html[data-theme="dark"] .testimonial-role-badge { color: #101633; background: #FFE100; }
+
 html[data-theme="dark"] .hn-pulse { background: #ffe100; }
 
 html[data-theme="dark"] .hx-drawer { background: #1B1D22; color: #F5F5F7; border-color: #2A2D34; }

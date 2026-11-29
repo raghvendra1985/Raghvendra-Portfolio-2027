@@ -1,9 +1,9 @@
 /* Direction nav: one grow-panel implementation for the compact menu,
-   the section rail, and the Work / Knowledge dropdowns. */
+   the section rail, and the Work / Resources / Tools dropdowns. */
 (function (root) {
   var MIN_SECTIONS = 3;
   var SPY_ROOT_MARGIN = '-45% 0px -45% 0px';
-  var HOME_LABELS = { work: 'Work', evaluator: 'Systems', teaching: 'Knowledge', about: 'About', contact: 'Contact' };
+  var HOME_LABELS = { work: 'Work', offer: 'Pilot', teaching: 'Teaching', about: 'About', contact: 'Contact' };
 
   var WORK = [
     { href: '/work/', title: 'All selected work', thumb: '/assets/covers/nav/all-work.png' },
@@ -13,7 +13,7 @@
     { href: '/work/2886/', title: 'Craft technique, modern cut', thumb: '/assets/work/2886/gallery-01.svg' },
     { href: '/work/bolo-buddy/', title: 'Culturally rooted bedtime stories for Indian children', thumb: '/assets/work/bolo-buddy/cover.png' },
     { href: '/work/eqty/', title: 'A modular fintech operating system, from strategy to architecture', thumb: '/assets/work/eqty/gallery-01.svg' },
-    { href: '/work/growing-with-kid/', title: 'A parenting community built around one clear job', thumb: '/assets/work/growing-with-kid/cover.png' },
+    { href: '/work/growing-with-kid/', title: 'Small moments. Big yaadein.', thumb: '/assets/work/growing-with-kid/cover.png' },
     { href: '/work/hempel/', title: 'Workshop insights into digitized coatings procurement', thumb: '/assets/work/hempel/gallery-01.svg' },
     { href: '/work/nye/', title: 'A shared design language for payments, banking and investments', thumb: '/assets/work/nye/landing-entry.jpg' },
     { href: '/work/obzrv/', title: 'A real-time F&B analytics MVP for the Gulf', thumb: '/assets/work/obzrv/gallery-01.svg' },
@@ -42,7 +42,7 @@
   ];
 
   var SYSTEMS = [
-    { href: '/tools/', title: 'All studio tools', thumb: '/assets/covers/nav/all-tools.png' },
+    { href: '/tools/', title: 'All tools', thumb: '/assets/covers/nav/all-tools.png' },
     { href: '/tools/ai-readiness-scorecard/', title: 'AI Readiness Diagnostic', thumb: '/assets/covers/tools/ai-readiness-scorecard-thumb.png' },
     { href: '/tools/decision-evaluator/', title: 'Decision Evaluator', thumb: '/assets/covers/tools/decision-evaluator-thumb.png' },
     { href: '/tools/jury-me/', title: 'Jury Me', thumb: '/assets/covers/tools/jury-me-thumb.png' },
@@ -522,20 +522,11 @@
     var identity = bar.querySelector('.hn-identity');
     var compact = doc.createElement('div');
     compact.className = 'dn-compact';
-    var recruiter = doc.createElement('button');
-    recruiter.type = 'button';
-    recruiter.className = 'dn-glass dn-30s';
-    recruiter.id = 'dn-recruiter-compact';
-    recruiter.setAttribute('aria-controls', 'hx-drawer');
-    recruiter.setAttribute('aria-expanded', 'false');
-    recruiter.setAttribute('aria-label', 'Recruiter View (30s)');
-    recruiter.textContent = '30s';
-    recruiter.addEventListener('click', function () {
-      var sheet = doc.getElementById('dn-panel-sheet');
-      if (sheet && sheet.classList.contains('is-open')) closeGrow(sheet);
-      var opener = doc.getElementById('open-drawer-btn');
-      if (opener) opener.click();
-    });
+    var pilot = doc.createElement('a');
+    pilot.className = 'dn-glass dn-30s';
+    pilot.href = '/decision-evaluator/';
+    pilot.textContent = 'Pilot';
+    pilot.setAttribute('aria-label', 'Start the Decision Evaluator pilot');
     var mark = doc.createElement('a');
     mark.className = 'dn-mark';
     mark.href = (identity && identity.getAttribute('href')) || '/';
@@ -553,7 +544,7 @@
     menu.setAttribute('data-coach-anchor', 'menu');
     menu.setAttribute('aria-controls', 'dn-panel-sheet');
     menu.setAttribute('aria-label', 'Menu');
-    compact.appendChild(recruiter);
+    compact.appendChild(pilot);
     compact.appendChild(mark);
     compact.appendChild(menu);
     bar.appendChild(compact);
@@ -562,9 +553,10 @@
     panel.id = 'dn-panel-sheet';
     var list = doc.createElement('div');
     list.className = 'dn-sheet-list';
+    list.appendChild(destLink(doc, 'Decision Evaluator', '/decision-evaluator/'));
     list.appendChild(accordion(doc, 'Work', 'dn-acc-work', WORK));
-    list.appendChild(accordion(doc, 'Knowledge', 'dn-acc-knowledge', KNOWLEDGE));
-    list.appendChild(accordion(doc, 'Systems', 'dn-acc-systems', SYSTEMS));
+    list.appendChild(accordion(doc, 'Resources', 'dn-acc-knowledge', KNOWLEDGE));
+    list.appendChild(accordion(doc, 'Tools', 'dn-acc-systems', SYSTEMS));
     list.appendChild(destLink(doc, 'About', '/about/'));
     list.appendChild(destLink(doc, 'Contact', '/#contact'));
     var cta = doc.createElement('button');
@@ -590,12 +582,6 @@
     panel.addEventListener('transitionrun', function () {});
     watchCloseLabel(doc, menu, panel);
 
-    var overlay = doc.getElementById('hx-overlay');
-    if (overlay && root.MutationObserver) {
-      new root.MutationObserver(function () {
-        recruiter.setAttribute('aria-expanded', overlay.classList.contains('open') ? 'true' : 'false');
-      }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
-    }
     void originalClose;
   }
 
@@ -673,7 +659,7 @@
       btn.appendChild(caret);
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-haspopup', 'dialog');
-      var labels = { work: 'Work', knowledge: 'Knowledge', systems: 'Systems' };
+      var labels = { work: 'Work', knowledge: 'Resources', systems: 'Tools' };
       var panel = makePanel(doc, 'drop', labels[kind]);
       panel.id = 'dn-panel-' + kind;
       btn.setAttribute('aria-controls', panel.id);

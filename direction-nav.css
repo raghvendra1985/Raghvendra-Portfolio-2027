@@ -97,6 +97,7 @@ body.is-menu-open .hn-bar.dn-bar {
   box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
 }
 .dn-glass:hover { color: #fff; }
+a.dn-30s { color: var(--dn-offwhite); text-decoration: none; }
 
 .dn-swap { display: grid; }
 .dn-swap > span { grid-area: 1 / 1; }
@@ -164,7 +165,7 @@ body.is-menu-open .hn-bar.dn-bar {
   .dn-30s,
   .dn-menu-btn,
   .dn-mark { pointer-events: auto; position: absolute; top: 12px; z-index: 8; }
-  .dn-30s { left: 12px; }
+  .dn-30s { display: none; }
   .dn-menu-btn { right: 12px; }
   .dn-mark { left: 50%; transform: translateX(-50%); }
 }
@@ -587,6 +588,7 @@ body.is-menu-open .hn-bar.dn-bar {
 }
 
 button.dn-glass:focus-visible,
+a.dn-glass:focus-visible,
 a.dn-mark:focus-visible,
 button.dn-drop-btn:focus-visible,
 button.dn-close:focus-visible,

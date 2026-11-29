@@ -36,8 +36,10 @@ test('the product site is public and the studio tool is unchanged', () => {
   assert.equal(studio.includes(pay), false);
   assert.equal(studio.includes('XMBzdzwk'), false);
   assert.match(studio, /href="\/decision-evaluator\/">The founder-led pilot offer<\/a>/);
-  assert.match(home, /href="\/decision-evaluator\/" class="hx-persona-link">Launch Decision Evaluator/);
-  assert.match(home, /href="\/decision-evaluator\/" class="hx-eval-launch">Launch Full 4-Pillar Evaluator/);
+  assert.match(home, /href="\/decision-evaluator\/" class="btn-cobalt">Start the pilot/);
+  assert.match(home, /href="\/decision-evaluator\/" class="hx-persona-link">Start the pilot/);
+  assert.match(home, /href="\/decision-evaluator\/" class="btn-cobalt">Open the offer/);
+  assert.equal(home.includes('hx-eval-widget'), false);
   assert.match(home, /View all 17 projects/);
   assert.equal(read(path.join(root, 'navigation.js')).includes('/decision-evaluator'), false);
   assert.equal(read(path.join(root, 'privacy/index.html')).includes('Decision Evaluator'), false);
@@ -58,7 +60,8 @@ test('buy buttons use only the reusable payment page', () => {
     'The fee is ₹15,000, payable in full. GST is not charged at this time, as I am a solo entrepreneur and GST registration is in process. A receipt will be issued for the payment. Once GST registration is complete, this page and future invoices will be updated to include GST at 18%, as applicable.',
     'Payment is due in full at checkout, before the pilot starts, through the Razorpay payment page. If you cancel before work starts, you will receive a full refund to the original payment method, usually within 7–14 working days. Because this is an early pilot of a platform still being built, you will also receive a full refund if the pilot cannot be delivered as described, or if the product does not work as presented. Once work has started and the pilot is delivered as described, the fee is otherwise not refundable for a change of mind. For refunds or invoice questions, write to hello@raghvendrasingh.com.'
   ];
-  for (const sentence of pilotTerms) assert.equal(landing.split(sentence).length - 1, 2, sentence.slice(0, 48));
+  for (const sentence of pilotTerms) assert.equal(landing.split(sentence).length - 1, 1, sentence.slice(0, 48));
+  assert.equal(landing.split('International checkout is not available yet.').length - 1, 1);
   for (const retired of [
     'The team pilot is a one-time engagement, not a subscription.',
     'as GST registration is in process.',

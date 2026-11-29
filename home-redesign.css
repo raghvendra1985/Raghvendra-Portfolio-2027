@@ -124,6 +124,12 @@
   white-space: nowrap;
 }
 .hn-cta:hover { background: var(--cobalt-pale); }
+.hn-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+a.hn-cta { text-decoration: none; }
+.hn-cta-primary { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+.hn-cta-primary:hover { background: var(--cobalt-hover); color: #fff; }
+.hn-cta-quiet { background: transparent; border-color: transparent; color: var(--muted-2); font-weight: 500; }
+.hn-cta-quiet:hover { background: var(--cobalt-tint); color: var(--cobalt); }
 .hn-pulse {
   width: 8px;
   height: 8px;
@@ -298,6 +304,20 @@
   transition: border-color 0.2s;
 }
 .hx-persona-card:hover { border-color: rgba(0,34,203,0.35); }
+.hx-persona-card-primary {
+  background: #101633;
+  border: 2px solid #EED200;
+  color: #F5F7FF;
+}
+.hx-persona-card-primary .hx-persona-tag {
+  background: #EED200;
+  color: #101633;
+  border-color: #EED200;
+}
+.hx-persona-card-primary .hx-persona-h3 { color: #F5F7FF; }
+.hx-persona-card-primary .hx-persona-p { color: #d5dcf8; }
+.hx-persona-card-primary .hx-persona-link { color: #FFE100; }
+.hx-persona-card-primary .hx-persona-foot { border-top-color: rgba(255,255,255,0.16); }
 .hx-persona-tag {
   display: inline-block;
   padding: 4px 12px;
@@ -324,6 +344,10 @@
   margin: 0;
 }
 .hx-persona-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
   margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
@@ -339,6 +363,30 @@
   padding: 0;
 }
 .hx-persona-link:hover { text-decoration: underline; }
+
+.hx-offer { padding: 8px 0 36px; }
+.hx-offer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 28px 32px;
+  border: 2px solid #EED200;
+  border-radius: 22px;
+  background: #101633;
+  color: #F5F7FF;
+}
+.hx-offer-inner h2 {
+  margin: 0 0 8px;
+  color: #F5F7FF;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: -0.03em;
+}
+.hx-offer-inner p { margin: 0; max-width: 62ch; color: #d5dcf8; }
+.hx-offer-inner .eyebrow { color: #FFE100; }
+.hx-offer-inner .btn-outline { background: transparent; color: #F5F7FF; border-color: rgba(245,247,255,0.4); }
+.hx-offer-inner .btn-outline:hover { color: #101633; background: #FFE100; border-color: #FFE100; }
 
 /* ---- Work section ------------------------------------- */
 .hx-work {

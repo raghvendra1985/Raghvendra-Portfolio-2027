@@ -3,7 +3,7 @@
 (function (root) {
   var KEY = 'rs_coach_seen_v1', DELAY = 1500, ORDER = ['menu', 'tour', 'recruiter', 'work'];
   var COPY = {
-    menu: ['Menu', 'Open the compact menu to move between Work, Knowledge, Systems, and About.', 'below', 'pill', ['[data-coach-anchor="menu"]', '[data-menu-pill]', '#menu-pill', '.hn-menu', '.menu-pill', '.section-rail .menu', 'button.menu', '[aria-controls="navigation"]']],
+    menu: ['Menu', 'Open the compact menu to move between Work, Resources, Tools, and About.', 'below', 'pill', ['[data-coach-anchor="menu"]', '[data-menu-pill]', '#menu-pill', '.hn-menu', '.menu-pill', '.section-rail .menu', 'button.menu', '[aria-controls="navigation"]']],
     tour: ['60-second tour', 'This pill starts the tour already on the site. It walks the path you picked.', 'above', 'pill', ['#et-tour-pill']],
     recruiter: ['Recruiter View', 'A 30-second briefing: the short track record, the CV, and how to get in touch.', 'below', 'pill', ['[data-coach-anchor="recruiter"]', '#open-drawer-btn', '[data-open-drawer]', '#hero-recruiter-btn']],
     work: ['Work', 'Selected work lives in this section: the decision, the scope, and the outcome.', 'below', 'card', ['[data-coach-anchor="work"]', '#work .hx-work-header', '#work-title', '#work']]
