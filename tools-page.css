@@ -24,6 +24,9 @@
 .tools-page .resource-card:has(.tp-card-link:focus-visible){outline:3px solid var(--t-blue);outline-offset:3px}
 .tools-page .resource-card p:not(.eyebrow){color:var(--t-muted);line-height:1.55}
 .tools-page .resource-card .eyebrow{font-size:.72rem;letter-spacing:.08em}
+.tools-page .tool-preview{background:#101633;border-color:#18214A}
+.tools-page .tool-preview img{object-fit:cover;object-position:center}
+html[data-theme="dark"] .tools-page .tool-preview{border-color:#2A2D34}
 .tools-page .tp-open{margin-top:auto;color:var(--t-blue)!important;font-weight:700}
 .tools-page .tp-note{margin-top:32px;padding:16px 20px;background:var(--t-tint);border-radius:16px;color:var(--t-muted);font-size:.95rem}
 @media (max-width:1024px){.tools-page .tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
