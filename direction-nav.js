@@ -28,17 +28,17 @@
 
   var KNOWLEDGE = [
     { href: '/resources/', title: 'All resources', thumb: '/assets/covers/nav/all-knowledge.png' },
-    { href: '/resources/ai-opportunity-audit/', title: 'AI Opportunity & Workflow Audit', thumb: '/assets/previews/worksheet-ai-opportunity-audit.png' },
-    { href: '/resources/product-decision-canvas/', title: 'Product Decision & Experiment Canvas', thumb: '/assets/previews/worksheet-product-decision-canvas.png' },
-    { href: '/resources/ai-workflow-starter-kit/', title: 'Practical AI Workflow Starter Kit', thumb: '/assets/previews/worksheet-ai-workflow-starter-kit.png' },
-    { href: '/resources/design-thinking-workshop/', title: 'Design Thinking Workshop', thumb: '/assets/previews/worksheet-design-thinking-workshop.png' },
-    { href: '/resources/design-process-workshop/', title: 'Design Process Workshop', thumb: '/assets/previews/worksheet-design-process-workshop.png' },
-    { href: '/resources/concept-design-workshop/', title: 'Concept Design Workshop', thumb: '/assets/previews/worksheet-concept-design-workshop.png' },
-    { href: '/resources/design-elective-workshop/', title: 'Design Elective Workshop', thumb: '/assets/previews/worksheet-design-elective-workshop.png' },
-    { href: '/resources/portfolio-development-workshop/', title: 'Portfolio Development Workshop', thumb: '/assets/previews/worksheet-portfolio-development-workshop.png' },
-    { href: '/resources/ux-ui-design-workshop/', title: 'UX / UI Design Workshop', thumb: '/assets/previews/worksheet-ux-ui-design-workshop.png' },
-    { href: '/resources/game-design-workshop/', title: 'Game Design Workshop', thumb: '/assets/previews/worksheet-game-design-workshop.png' },
-    { href: '/resources/data-visualisation-workshop/', title: 'Data Visualisation Workshop', thumb: '/assets/previews/worksheet-data-visualisation-workshop.png' }
+    { href: '/resources/ai-opportunity-audit/', title: 'AI Opportunity & Workflow Audit', thumb: '/assets/covers/knowledge/ai-opportunity-audit-thumb.png' },
+    { href: '/resources/product-decision-canvas/', title: 'Product Decision & Experiment Canvas', thumb: '/assets/covers/knowledge/product-decision-canvas-thumb.png' },
+    { href: '/resources/ai-workflow-starter-kit/', title: 'Practical AI Workflow Starter Kit', thumb: '/assets/covers/knowledge/ai-workflow-starter-kit-thumb.png' },
+    { href: '/resources/design-thinking-workshop/', title: 'Design Thinking Workshop', thumb: '/assets/covers/knowledge/design-thinking-workshop-thumb.png' },
+    { href: '/resources/design-process-workshop/', title: 'Design Process Workshop', thumb: '/assets/covers/knowledge/design-process-workshop-thumb.png' },
+    { href: '/resources/concept-design-workshop/', title: 'Concept Design Workshop', thumb: '/assets/covers/knowledge/concept-design-workshop-thumb.png' },
+    { href: '/resources/design-elective-workshop/', title: 'Design Elective Workshop', thumb: '/assets/covers/knowledge/design-elective-workshop-thumb.png' },
+    { href: '/resources/portfolio-development-workshop/', title: 'Portfolio Development Workshop', thumb: '/assets/covers/knowledge/portfolio-development-workshop-thumb.png' },
+    { href: '/resources/ux-ui-design-workshop/', title: 'UX / UI Design Workshop', thumb: '/assets/covers/knowledge/ux-ui-design-workshop-thumb.png' },
+    { href: '/resources/game-design-workshop/', title: 'Game Design Workshop', thumb: '/assets/covers/knowledge/game-design-workshop-thumb.png' },
+    { href: '/resources/data-visualisation-workshop/', title: 'Data Visualisation Workshop', thumb: '/assets/covers/knowledge/data-visualisation-workshop-thumb.png' }
   ];
 
   var SYSTEMS = [

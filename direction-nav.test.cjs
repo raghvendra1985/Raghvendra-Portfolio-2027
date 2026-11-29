@@ -188,8 +188,11 @@ test('work and knowledge menus list real pages and no invented metrics', functio
     assert.equal(/\d+%|\d+M\+/.test(item.title), false, item.title);
   });
   assert.equal(dn.KNOWLEDGE[0].href, '/resources/');
-  dn.KNOWLEDGE.slice(1).forEach(function (item) {
-    assert.equal(fs.existsSync(path.join(__dirname, item.href, 'index.html')), true, item.href);
+  dn.KNOWLEDGE.forEach(function (item) {
+    if (item.href !== '/resources/') assert.equal(fs.existsSync(path.join(__dirname, item.href, 'index.html')), true, item.href);
+    assert.match(item.thumb, /^\/assets\/covers\//, item.title);
+    assert.equal(fs.existsSync(path.join(__dirname, item.thumb.replace(/^\//, ''))), true, item.thumb);
+    assert.equal(/worksheet-/.test(item.thumb), false, item.thumb);
   });
   assert.equal(dn.WORK.some(function (item) { return item.href === '/work/growing-with-kid/'; }), true);
   assert.equal(dn.KNOWLEDGE.some(function (item) { return item.href === '/resources/design-thinking-workshop/'; }), true);
