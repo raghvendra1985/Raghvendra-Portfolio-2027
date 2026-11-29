@@ -84,7 +84,7 @@ body.is-menu-open .hn-bar.dn-bar {
     linear-gradient(var(--dn-glass), var(--dn-glass)) padding-box,
     linear-gradient(150deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .16) 42%, rgba(255, 255, 255, .05)) border-box;
   color: var(--dn-offwhite);
-  font-family: "Space Grotesk", var(--font-display, sans-serif);
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .12em;

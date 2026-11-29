@@ -1,7 +1,7 @@
 /* ============================================================
    HOME REDESIGN — custom styles for the new homepage layout
    Design system: white #ffffff canvas, cobalt #0022cb accent,
-   #f4f6fc surfaces, SF Pro Display headings, Space Grotesk body,
+   #f4f6fc surfaces, Space Grotesk headings, Inter body,
    22-28px border radius, 99px pills, chromatic cobalt shadows.
    ============================================================ */
 
@@ -181,7 +181,7 @@ a.hn-cta { text-decoration: none; }
   color: var(--muted-2);
 }
 .hx-h1 {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.03em;
   font-size: clamp(2.4rem, 6vw, 4.8rem);
@@ -330,7 +330,7 @@ a.hn-cta { text-decoration: none; }
   margin-bottom: 14px;
 }
 .hx-persona-h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.02em;
   font-size: 1.2rem;
@@ -406,7 +406,7 @@ a.hn-cta { text-decoration: none; }
   margin-bottom: 16px;
 }
 .hx-work-h2 {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.025em;
   font-size: clamp(1.8rem, 4vw, 3rem);
@@ -438,7 +438,7 @@ a.hn-cta { text-decoration: none; }
 }
 .hx-case-meta-co { color: var(--cobalt); }
 .hx-case-h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.025em;
   font-size: clamp(1.4rem, 3vw, 2.2rem);
@@ -473,7 +473,7 @@ a.hn-cta { text-decoration: none; }
   margin-bottom: 6px;
 }
 .hx-metric-value {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.02em;
   font-size: 1.75rem;
@@ -515,7 +515,7 @@ a.hn-cta { text-decoration: none; }
   margin: 0 auto 40px;
 }
 .hx-eval-h2 {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.025em;
   font-size: clamp(1.6rem, 3.5vw, 2.4rem);
@@ -551,7 +551,7 @@ a.hn-cta { text-decoration: none; }
   margin-bottom: 4px;
 }
 .hx-eval-title-txt {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.1rem;
   color: var(--ink);
@@ -562,7 +562,7 @@ a.hn-cta { text-decoration: none; }
   gap: 3px;
 }
 .hx-eval-score-num {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 2.4rem;
   color: var(--cobalt);
@@ -675,7 +675,7 @@ a.hn-cta { text-decoration: none; }
 
 .hx-drawer-name-block { margin-bottom: 24px; }
 .hx-drawer-name {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.025em;
   font-size: 1.5rem;
@@ -717,7 +717,7 @@ a.hn-cta { text-decoration: none; }
   text-align: center;
 }
 .hx-drawer-stat-val {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.5rem;
   color: var(--cobalt);
