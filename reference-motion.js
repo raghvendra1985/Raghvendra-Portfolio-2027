@@ -6,7 +6,13 @@
   const timelines = [...document.querySelectorAll('.timeline')];
   const reveals = [...document.querySelectorAll('.service,.workshop-card,.editorial-grid article,.offering,.faqs details,#project-brief,.inner-intro')];
   reveals.forEach(el => el.classList.add('scroll-reveal'));
-  const progress = document.createElement('div'); progress.id = 'reading-progress'; progress.setAttribute('aria-hidden','true'); document.body.append(progress);
+  let progress = typeof document.getElementById === 'function' ? document.getElementById('reading-progress') : null;
+  if (!progress) {
+    progress = document.createElement('div');
+    progress.id = 'reading-progress';
+    if (progress.setAttribute) progress.setAttribute('aria-hidden', 'true');
+    document.body.append(progress);
+  }
   let queued = false;
   let disabled = false;
   function render() {
@@ -31,7 +37,8 @@
   function sync() {
     disabled = media.matches || toggle?.getAttribute('aria-pressed') === 'true';
     root.classList.toggle('reference-motion', !disabled);
-    progress.hidden = disabled;
+    const articleRoute = !!(document.body && document.body.classList && document.body.classList.contains('pp-article'));
+    progress.hidden = disabled && !articleRoute;
     if (toggle && !document.querySelector('.hero')) { toggle.disabled = media.matches; toggle.textContent = media.matches ? 'Reduced motion on' : disabled ? 'Enable motion' : 'Reduce motion'; }
     render();
   }

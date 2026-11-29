@@ -456,7 +456,27 @@
     const next = button('Next', 'et-next');
     actions.append(pause, back, skip, next);
     card.append(head, progress, titleEl, bodyEl, live, actions);
-    document.body.append(pill, card);
+    document.body.append(card);
+    const readingRoom = document.body.classList.contains('pp-article');
+    const tourRequested = new URLSearchParams(location.search).get('tour') === '1';
+    function showPill() {
+      if (!pill.isConnected) document.body.append(pill);
+    }
+    if (!readingRoom || tourRequested) {
+      document.body.classList.add('pp-tour-ready');
+      showPill();
+    }
+    else {
+      const start = window.scrollY || 0;
+      const reveal = function () {
+        if ((window.scrollY || 0) > start + 420) {
+          document.body.classList.add('pp-tour-ready');
+          showPill();
+          window.removeEventListener('scroll', reveal);
+        }
+      };
+      window.addEventListener('scroll', reveal, { passive: true });
+    }
     return {
       pill: pill, card: card, stepEl: stepEl, statusEl: statusEl, titleEl: titleEl, bodyEl: bodyEl,
       live: live, progress: progress, fill: fill, pause: pause, close: close, back: back, skip: skip, next: next,

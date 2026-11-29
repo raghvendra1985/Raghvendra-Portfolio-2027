@@ -153,7 +153,22 @@
     return form;
   }
 
-  function mountFooter(doc) {
+  function newsJump(doc) {
+    const wrap = doc.createElement('div');
+    wrap.className = 'footer-news-jump';
+    const title = doc.createElement('p');
+    title.className = 'footer-news-title';
+    title.textContent = 'Subscribe to Practical Progress';
+    const link = doc.createElement('a');
+    link.className = 'button';
+    link.href = '#nl-join';
+    link.textContent = 'Subscribe on this page';
+    wrap.appendChild(title);
+    wrap.appendChild(link);
+    return wrap;
+  }
+
+  function mountFooter(doc, indexSignup) {
     const footer = doc.querySelector('footer.centered-footer');
     if (!footer || footer.dataset.studioCloser === 'on') return;
     const pages = footer.querySelector('.footer-pages');
@@ -168,7 +183,8 @@
     grouped.site.forEach(function (link) { siteCol.appendChild(link); });
     grouped.learn.forEach(function (link) { learnCol.appendChild(link); });
     grouped.newsletter.forEach(function (link) { newsCol.appendChild(link); });
-    newsCol.appendChild(newsForm(doc));
+    if (indexSignup && doc.getElementById('newsletter-form')) newsCol.appendChild(newsJump(doc));
+    else newsCol.appendChild(newsForm(doc));
     const social = footer.querySelector('.footer-social');
     if (social) newsCol.appendChild(social);
     band.appendChild(siteCol);
@@ -184,12 +200,19 @@
       const items = [].slice.call(list.children).filter(function (el) {
         return el.querySelector && el.querySelector('dt');
       });
-      items
-        .map(function (el, index) {
-          return { el: el, index: index, rank: factRank(el.querySelector('dt').textContent) };
-        })
-        .sort(function (a, b) { return a.rank - b.rank || a.index - b.index; })
-        .forEach(function (item) { list.appendChild(item.el); });
+      const labels = items.map(function (el) { return el.querySelector('dt').textContent; });
+      const caseStudy = labels.some(function (label) {
+        const key = String(label || '').trim().toLowerCase();
+        return key === 'role' || key === 'scope';
+      });
+      if (caseStudy) {
+        items
+          .map(function (el, index) {
+            return { el: el, index: index, rank: factRank(el.querySelector('dt').textContent) };
+          })
+          .sort(function (a, b) { return a.rank - b.rank || a.index - b.index; })
+          .forEach(function (item) { list.appendChild(item.el); });
+      }
       list.classList.add('facts-strip');
     });
   }
@@ -224,7 +247,7 @@
 
   function mountReveals(doc, win) {
     if (doc.documentElement.dataset.studioReveals === 'on') return;
-    const blocks = [].slice.call(doc.querySelectorAll('main > section'));
+    const blocks = [].slice.call(doc.querySelectorAll('main > section, .method, .framework, .framework-strip, .takeaway, .nl-collection, .split-aud'));
     let stagger = 0;
     blocks.forEach(function (el) {
       if (el.classList.contains('hx-hero') || el.classList.contains('hero')) return;
@@ -278,7 +301,7 @@
   function mount(doc, win) {
     const path = pathOf((win.location && win.location.pathname) || '');
     if (path.indexOf('decision-evaluator') !== -1) return;
-    mountFooter(doc);
+    mountFooter(doc, path === '/newsletter');
     mountFacts(doc);
     applyMotion(doc, win);
     const toggle = doc.getElementById('motion-toggle');
