@@ -1,0 +1,330 @@
+/* Footer band, case facts order, and staged reveals.
+   Does not run on Decision Evaluator pages. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  const doc = typeof document !== 'undefined' ? document : null;
+  const win = typeof window !== 'undefined' ? window : null;
+  if (doc && win && doc.querySelector) {
+    const start = function () { api.mount(doc, win); };
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start);
+    else start();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  const SITE = { '/': true, '/work': true, '/about': true, '/services': true };
+  const LEARN = { '/learning': true, '/resources': true, '/tools': true };
+
+  function pathOf(href) {
+    const raw = String(href || '').trim();
+    if (!raw || raw.charAt(0) === '#') return raw;
+    let path = raw;
+    try { path = new URL(raw, 'https://www.raghvendrasingh.com').pathname; } catch (error) { path = raw; }
+    if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+    return path || '/';
+  }
+
+  function hrefOf(link) {
+    if (link && typeof link.getAttribute === 'function') return link.getAttribute('href');
+    return link && link.href;
+  }
+
+  function groupFooterLinks(links) {
+    const site = [];
+    const learn = [];
+    const newsletter = [];
+    (links || []).forEach(function (link) {
+      const path = pathOf(hrefOf(link));
+      if (path === '/newsletter') newsletter.push(link);
+      else if (LEARN[path]) learn.push(link);
+      else if (SITE[path]) site.push(link);
+      else site.push(link);
+    });
+    return { site: site, learn: learn, newsletter: newsletter };
+  }
+
+  function factRank(label) {
+    const key = String(label || '').trim().toLowerCase();
+    if (key === 'role') return 0;
+    if (key === 'scope') return 1;
+    if (key === 'outcome') return 2;
+    return 10;
+  }
+
+  function orderFacts(labels) {
+    return (labels || [])
+      .map(function (label, index) { return { label: label, index: index, rank: factRank(label) }; })
+      .sort(function (a, b) { return a.rank - b.rank || a.index - b.index; })
+      .map(function (item) { return item.label; });
+  }
+
+  function motionDisabled(mediaMatches, pressed) {
+    return !!mediaMatches || pressed === true || pressed === 'true';
+  }
+
+  function subscribePayload(fields) {
+    const data = fields || {};
+    return {
+      name: data.name || '',
+      email: data.email || '',
+      interest: data.interest || 'Both',
+      source: data.source || 'direct'
+    };
+  }
+
+  function column(doc, label) {
+    const nav = doc.createElement(label === 'Newsletter' ? 'div' : 'nav');
+    nav.className = 'footer-col' + (label === 'Newsletter' ? ' footer-news' : '');
+    if (label !== 'Newsletter') nav.setAttribute('aria-label', label);
+    const heading = doc.createElement('p');
+    heading.className = 'footer-col-label';
+    heading.textContent = label;
+    nav.appendChild(heading);
+    return nav;
+  }
+
+  function newsForm(doc) {
+    const form = doc.createElement('form');
+    form.className = 'footer-news-form';
+    form.id = 'footer-newsletter-form';
+    form.setAttribute('action', '/api/subscribe');
+    form.method = 'post';
+    form.noValidate = false;
+    form.innerHTML = ''
+      + '<p class="footer-news-title">Subscribe to Practical Progress</p>'
+      + '<label>Email address <span class="nl-req">(required)</span>'
+      + '<input type="email" id="footer-nl-email" name="email" autocomplete="email" placeholder="alex@company.com" required></label>'
+      + '<label>Name (optional)'
+      + '<input id="footer-nl-name" name="name" autocomplete="given-name" placeholder="Alex Sharma"></label>'
+      + '<label>Interest <select id="footer-nl-interest" name="interest">'
+      + '<option>Business</option><option>Practice</option><option selected>Both</option>'
+      + '</select></label>'
+      + '<label class="check"><input type="checkbox" id="footer-nl-consent" name="consent" checked>'
+      + '<span>I would like Practical Progress delivered every two weeks via Beehiiv. You can unsubscribe anytime in 1 click.</span></label>'
+      + '<button class="button" type="submit" id="footer-nl-submit">Subscribe Free via Beehiiv →</button>'
+      + '<p class="footer-news-status" id="footer-nl-status" role="status" aria-live="polite"></p>';
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const email = (doc.getElementById('footer-nl-email') || {}).value || '';
+      const name = (doc.getElementById('footer-nl-name') || {}).value || '';
+      const interest = (doc.getElementById('footer-nl-interest') || {}).value || 'Both';
+      const status = doc.getElementById('footer-nl-status');
+      const button = doc.getElementById('footer-nl-submit');
+      let source = 'direct';
+      try {
+        const stored = JSON.parse(doc.defaultView.sessionStorage.getItem('ht_attribution') || '{}');
+        if (stored.source) source = stored.source;
+      } catch (error) { source = 'direct'; }
+      const payload = subscribePayload({ email: email, name: name, interest: interest, source: source });
+      if (button) button.disabled = true;
+      if (status) status.textContent = 'Subscribing you to Practical Progress via Beehiiv...';
+      const send = doc.defaultView.fetch;
+      if (typeof send === 'function') {
+        send('/api/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+        send('/api/enquiry', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            name: name || email.split('@')[0],
+            email: email,
+            interest: 'Workflow Automation',
+            challenge: 'Newsletter Subscription (Beehiiv): ' + interest + ' track. Referrer: ' + source,
+            consent: { reply: true, updates: true, whatsapp: false }
+          })
+        }).catch(function () {});
+      }
+      const view = doc.defaultView;
+      if (view.va) view.va('event', { name: 'newsletter_subscribe', data: payload });
+      if (view.posthog) view.posthog.capture('newsletter_subscribed', payload);
+      view.setTimeout(function () {
+        if (status) status.innerHTML = '🎉 <strong>You’re subscribed!</strong> Welcome to Practical Progress. Check your inbox to confirm your welcome edition.';
+        if (button) button.disabled = false;
+        form.reset();
+        const consent = doc.getElementById('footer-nl-consent');
+        if (consent) consent.checked = true;
+        const select = doc.getElementById('footer-nl-interest');
+        if (select) select.value = 'Both';
+      }, 600);
+    });
+    return form;
+  }
+
+  function mountFooter(doc) {
+    const footer = doc.querySelector('footer.centered-footer');
+    if (!footer || footer.dataset.studioCloser === 'on') return;
+    const pages = footer.querySelector('.footer-pages');
+    if (!pages) return;
+    const links = [].slice.call(pages.querySelectorAll('a'));
+    const grouped = groupFooterLinks(links);
+    const band = doc.createElement('div');
+    band.className = 'footer-band';
+    const siteCol = column(doc, 'Site');
+    const learnCol = column(doc, 'Learn');
+    const newsCol = column(doc, 'Newsletter');
+    grouped.site.forEach(function (link) { siteCol.appendChild(link); });
+    grouped.learn.forEach(function (link) { learnCol.appendChild(link); });
+    grouped.newsletter.forEach(function (link) { newsCol.appendChild(link); });
+    newsCol.appendChild(newsForm(doc));
+    const social = footer.querySelector('.footer-social');
+    if (social) newsCol.appendChild(social);
+    band.appendChild(siteCol);
+    band.appendChild(learnCol);
+    band.appendChild(newsCol);
+    pages.replaceWith(band);
+    footer.classList.add('studio-closer');
+    footer.dataset.studioCloser = 'on';
+  }
+
+  function mountFacts(doc) {
+    [].slice.call(doc.querySelectorAll('dl.case-meta')).forEach(function (list) {
+      const items = [].slice.call(list.children).filter(function (el) {
+        return el.querySelector && el.querySelector('dt');
+      });
+      items
+        .map(function (el, index) {
+          return { el: el, index: index, rank: factRank(el.querySelector('dt').textContent) };
+        })
+        .sort(function (a, b) { return a.rank - b.rank || a.index - b.index; })
+        .forEach(function (item) { list.appendChild(item.el); });
+      list.classList.add('facts-strip');
+    });
+  }
+
+  function splitWords(doc, heading) {
+    if (!heading || heading.dataset.words === 'on' || typeof doc.createTreeWalker !== 'function') return;
+    const texts = [];
+    const walker = doc.createTreeWalker(heading, 4);
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    let index = 0;
+    texts.forEach(function (node) {
+      const parts = node.textContent.split(/(\s+)/);
+      if (!parts.some(function (part) { return part && part.trim(); })) return;
+      const frag = doc.createDocumentFragment();
+      parts.forEach(function (part) {
+        if (!part) return;
+        if (!part.trim() || /^[.,?!;:]+$/.test(part)) {
+          frag.appendChild(doc.createTextNode(part));
+          return;
+        }
+        const word = doc.createElement('span');
+        word.className = 'rise-word';
+        word.style.setProperty('--i', String(index));
+        word.textContent = part;
+        index += 1;
+        frag.appendChild(word);
+      });
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    });
+    heading.dataset.words = 'on';
+  }
+
+  function mountReveals(doc, win) {
+    if (doc.documentElement.dataset.studioReveals === 'on') return;
+    const blocks = [].slice.call(doc.querySelectorAll('main > section'));
+    let stagger = 0;
+    blocks.forEach(function (el) {
+      if (el.classList.contains('hx-hero') || el.classList.contains('hero')) return;
+      if (el.getAttribute('aria-hidden') === 'true') return;
+      if (el.closest && el.closest('.hx-hero, .hero, footer')) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < win.innerHeight * 0.9) return;
+      el.classList.add('rise-in');
+      el.style.setProperty('--rise-delay', (stagger % 4) * 70 + 'ms');
+      stagger += 1;
+    });
+    const hero = doc.getElementById('hero-title');
+    if (hero) splitWords(doc, hero);
+    doc.documentElement.classList.add('staged-motion');
+    doc.documentElement.dataset.studioReveals = 'on';
+    if (typeof win.IntersectionObserver !== 'function') {
+      [].slice.call(doc.querySelectorAll('.rise-in')).forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    const observer = new win.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -6% 0px' });
+    [].slice.call(doc.querySelectorAll('.rise-in')).forEach(function (el) { observer.observe(el); });
+  }
+
+  function clearMotion(doc) {
+    doc.documentElement.classList.remove('staged-motion');
+  }
+
+  function reducedNow(win, doc) {
+    let media = false;
+    try { media = win.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (error) { media = false; }
+    const toggle = doc.getElementById('motion-toggle');
+    const pressed = toggle ? toggle.getAttribute('aria-pressed') === 'true' : false;
+    return motionDisabled(media, pressed);
+  }
+
+  function applyMotion(doc, win) {
+    if (reducedNow(win, doc)) {
+      clearMotion(doc);
+      return;
+    }
+    mountReveals(doc, win);
+    doc.documentElement.classList.add('staged-motion');
+  }
+
+  function mount(doc, win) {
+    const path = pathOf((win.location && win.location.pathname) || '');
+    if (path.indexOf('decision-evaluator') !== -1) return;
+    mountFooter(doc);
+    mountFacts(doc);
+    applyMotion(doc, win);
+    const toggle = doc.getElementById('motion-toggle');
+    if (toggle && !toggle.dataset.studioMotion) {
+      toggle.dataset.studioMotion = 'on';
+      let mediaOn = false;
+      try { mediaOn = win.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (error) { mediaOn = false; }
+      if (mediaOn) {
+        toggle.disabled = true;
+        toggle.setAttribute('aria-pressed', 'true');
+        toggle.textContent = 'Reduced motion on';
+      }
+      toggle.addEventListener('click', function () {
+        const before = toggle.getAttribute('aria-pressed');
+        win.setTimeout(function () {
+          if (toggle.disabled) {
+            applyMotion(doc, win);
+            return;
+          }
+          if (toggle.getAttribute('aria-pressed') === before) {
+            const next = before !== 'true';
+            toggle.setAttribute('aria-pressed', next ? 'true' : 'false');
+            toggle.textContent = next ? 'Enable motion' : 'Reduce motion';
+          }
+          applyMotion(doc, win);
+        }, 0);
+      });
+      if (typeof win.MutationObserver === 'function') {
+        new win.MutationObserver(function () { applyMotion(doc, win); }).observe(toggle, {
+          attributes: true,
+          attributeFilter: ['aria-pressed']
+        });
+      }
+    }
+    try {
+      const media = win.matchMedia('(prefers-reduced-motion: reduce)');
+      if (media && media.addEventListener) media.addEventListener('change', function () { applyMotion(doc, win); });
+    } catch (error) { /* no media list */ }
+  }
+
+  return {
+    mount: mount,
+    groupFooterLinks: groupFooterLinks,
+    orderFacts: orderFacts,
+    motionDisabled: motionDisabled,
+    subscribePayload: subscribePayload,
+    pathOf: pathOf
+  };
+});
