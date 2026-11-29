@@ -105,7 +105,7 @@
   display:inline-flex;align-items:center;justify-content:center;
   min-width:40px;min-height:40px;padding:0 10px;border-radius:999px;
   background:#eef1ff;color:var(--h-blue,#0022cb);
-  font:700 0.95rem/1 'Space Grotesk',sans-serif;letter-spacing:0;
+  font:700 0.95rem/1 var(--font-display);letter-spacing:0;
 }
 .home-page .home-process h3{font-size:1.25rem;margin:14px 0 6px}
 .home-page .home-process p{margin:0;color:var(--h-muted,#536173);font-size:0.95rem;max-width:none}

@@ -7,7 +7,7 @@
 .direction { padding-block:32px; scroll-margin-top:90px; }
 .credentials,.studio-credentials { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 .credential { display:grid; gap:8px; padding:18px; background:#f1f4ff; border-radius:18px; }
-.credential strong { font-size:28px; }
+.credential strong { font-family:var(--font-display); font-size:28px; }
 .credential svg,.studio svg { width:54px; fill:none; stroke:#0022cb; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .rail { list-style:none; padding-left:25px; border-left:2px solid #0022cb; }
 .rail li { position:relative; padding:8px 0 24px; }

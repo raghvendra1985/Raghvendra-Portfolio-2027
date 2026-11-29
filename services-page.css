@@ -37,7 +37,7 @@
 .services-page .services-process{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:48px 0 0;padding:0!important;list-style:none;max-width:none;position:static}
 .services-page .services-process::before,.services-page .services-process::after,.services-page .services-process>li::before{display:none!important;content:none!important}
 .services-page .services-process>li{position:relative;margin:0;padding:22px 20px 24px;border:1px solid var(--s-line);border-top:4px solid var(--s-blue);border-radius:20px;background:#fff;box-shadow:0 12px 32px -24px rgba(10,26,51,.35);opacity:1!important;translate:none!important;transform:none!important;--timeline-shift:0px!important}
-.services-page .services-process>li>span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 10px;border-radius:999px;background:#eef1ff;color:var(--s-blue);font:700 .95rem/1 'Space Grotesk',sans-serif;position:static!important}
+.services-page .services-process>li>span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 10px;border-radius:999px;background:#eef1ff;color:var(--s-blue);font:700 .95rem/1 var(--font-display);position:static!important}
 .services-page .services-process h3{font-size:1.25rem;margin:14px 0 6px}
 .services-page .services-process p{margin:0;color:var(--s-muted);font-size:.95rem;max-width:none}
 /* FAQ */

@@ -1,7 +1,7 @@
 /* ============================================================
    UNIVERSAL 4-PILLAR NAV BAR & EXECUTIVE DRAWER
    Design system: white #ffffff, cobalt #0022cb, #f4f6fc surfaces,
-   SF Pro Display headings, Space Grotesk body, 99px pills.
+   Space Grotesk headings, Inter body, 99px pills.
    ============================================================ */
 
 :root {
@@ -79,7 +79,7 @@
 }
 .hn-name {
   display: block;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
@@ -223,7 +223,7 @@
 .hx-drawer-close:hover { color: var(--ink); }
 .hx-drawer-name-block { margin-bottom: 24px; }
 .hx-drawer-name {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.025em;
   font-size: 1.5rem;
@@ -263,7 +263,7 @@
   text-align: center;
 }
 .hx-drawer-stat-val {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.5rem;
   color: var(--cobalt);
@@ -337,7 +337,7 @@
   margin-bottom: 8px;
 }
 .case-impact-val {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--ink);
@@ -392,7 +392,7 @@
   margin-bottom: 12px;
 }
 .learning-track-title {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--ink);
@@ -687,7 +687,7 @@
   display: block;
 }
 .doodle-wordmark-text {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-family: var(--font-display);
   font-size: 84px;
   font-weight: 900;
   letter-spacing: 0.1em;
@@ -936,7 +936,7 @@
   margin: 0 0 6px;
 }
 .lanyard-badge-price {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
   color: #0f172a;
@@ -1247,7 +1247,7 @@
   flex-grow: 1;
 }
 .work-artifact-stat {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 600;
   color: var(--cobalt);
@@ -1662,7 +1662,7 @@
   display: block;
 }
 .hn-name {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
