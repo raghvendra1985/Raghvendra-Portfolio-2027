@@ -12,7 +12,28 @@ document.querySelectorAll('[data-library]').forEach(library=>{
     library.querySelector('[data-count]').textContent=count+' result'+(count===1?'':'s');
   }
   search?.addEventListener('input',update);
-  filter?.addEventListener('change',update);
+  function syncInterest(value){
+    const select=document.getElementById('nl-interest');
+    if(select) select.value=value;
+    document.querySelectorAll('#newsletter-form input[type="radio"]').forEach(radio=>{
+      radio.checked=radio.value===value;
+    });
+  }
+  filter?.addEventListener('change',()=>{
+    document.querySelectorAll('[data-path]').forEach(button=>{
+      button.setAttribute('aria-pressed', button.dataset.path===filter.value ? 'true' : 'false');
+    });
+    syncInterest(filter.value==='business'?'Business':filter.value==='practice'?'Practice':'Both');
+    update();
+  });
+  document.querySelectorAll('[data-path]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      if(!filter) return;
+      const next=button.getAttribute('aria-pressed')==='true'?'all':button.dataset.path;
+      filter.value=next;
+      filter.dispatchEvent(new Event('change'));
+    });
+  });
   subject?.addEventListener('change',update);
   access?.addEventListener('change',update);
   update();
