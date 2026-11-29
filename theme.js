@@ -6,7 +6,7 @@
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   const THEME_KEY = 'rs_theme_v1';
   const ZEN_KEY = 'rs_zen_v1';
-  const PILOT_HREF = 'https://rzp.io/rzp/O9NhPGpb';
+  const PILOT_HREF = '/decision-evaluator/';
   function themeFromStorage(value) { return value === 'dark' ? 'dark' : 'light'; }
   function themeToggle(current) { return current === 'dark' ? 'light' : 'dark'; }
   function zenToggle(on) { return !on; }
@@ -19,7 +19,7 @@
     try { zen = win.sessionStorage.getItem(ZEN_KEY) === '1'; } catch (e) { zen = false; }
     const tools = doc.createElement('div');
     tools.className = 'rs-head-tools';
-    tools.innerHTML = '<a class="rs-pilot" href="' + PILOT_HREF + '" target="_blank" rel="noopener"><span class="long">Start Pilot</span><span class="short">Pilot</span></a><button type="button" class="rs-zen" aria-pressed="false" aria-label="Turn on zen mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 19C5 11 11 4 20 4 20 13 13 19 5 19z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 15c2-2 4-5 6-8"/></svg></button><button type="button" class="rs-theme" aria-pressed="false" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3a8 8 0 1 0 7 12 7 7 0 1 1-7-12z"/></svg></button>';
+    tools.innerHTML = '<a class="rs-pilot" href="' + PILOT_HREF + '"><span class="long">Start the pilot</span><span class="short">Pilot</span></a><button type="button" class="rs-zen" aria-pressed="false" aria-label="Turn on zen mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 19C5 11 11 4 20 4 20 13 13 19 5 19z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 15c2-2 4-5 6-8"/></svg></button><button type="button" class="rs-theme" aria-pressed="false" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3a8 8 0 1 0 7 12 7 7 0 1 1-7-12z"/></svg></button>';
     bar.appendChild(tools);
     const zenBtn = tools.querySelector('.rs-zen');
     const themeBtn = tools.querySelector('.rs-theme');

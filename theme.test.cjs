@@ -18,12 +18,12 @@ test('first visit is light and a stored choice wins', () => {
   assert.match(boot, /dataset\.theme/);
 });
 
-test('zen toggles, Escape exits, and the pilot link is the Razorpay URL', () => {
+test('zen toggles, Escape exits, and the header pilot opens the offer', () => {
   assert.equal(zenToggle(false), true);
   assert.equal(zenToggle(true), false);
   assert.equal(zenAfterKey(true, 'Escape'), false);
   assert.equal(zenAfterKey(true, 'Enter'), true);
-  assert.equal(PILOT_HREF, 'https://rzp.io/rzp/O9NhPGpb');
+  assert.equal(PILOT_HREF, '/decision-evaluator/');
   assert.match(css, /aria-pressed|rs-zen/);
   assert.match(css, /html\.rs-zen \.rs-zen\{opacity:1;pointer-events:auto\}/);
   assert.match(css, /max-width:760px/);

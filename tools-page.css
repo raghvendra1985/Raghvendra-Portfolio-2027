@@ -8,6 +8,14 @@
 .tools-page .discovery-link:is(:hover,:focus-visible){border-color:var(--t-blue)}
 .tools-page .discovery-link span{color:var(--t-muted)}
 .tools-page .tp-library{padding-top:56px}
+.tools-page .inner-hero .actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.tools-page .tp-grid .resource-card.is-product{grid-column:1/-1;border:2px solid var(--t-blue)}
+.tools-page .tp-offer-row{margin:8px 0 0}
+.tools-page .tp-offer-link{position:relative;z-index:2;color:var(--t-blue);font-weight:700}
+@media (min-width:900px){
+  .tools-page .tp-grid .resource-card.is-product{display:grid;grid-template-columns:minmax(220px,320px) 1fr;column-gap:28px;align-items:center}
+  .tools-page .tp-grid .resource-card.is-product .catalogue-preview{grid-row:1 / span 6}
+}
 .tools-page .tp-library-head h2{margin:8px 0 20px}
 .tools-page .tp-filter{display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--t-tint);border:1px solid var(--t-line);border-radius:22px;margin-bottom:24px}
 .tools-page .tp-filter label{font-weight:700;color:var(--t-ink)}
