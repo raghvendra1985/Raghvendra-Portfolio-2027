@@ -1,34 +1,63 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 
 const products = {
-  'ai-workflow-starter-kit': ['https://rzp.io/rzp/6zN91wN', 'https://test.checkout.dodopayments.com/buy/pdt_0NrGQJAY0aJw0E0fPKMDk?quantity=1'],
-  'design-process-workshop': ['https://rzp.io/rzp/Yy6HgAeg', 'https://test.checkout.dodopayments.com/buy/pdt_0NrGQkJT5lz0dUaXVkVTu?quantity=1'],
-  'concept-design-workshop': ['https://rzp.io/rzp/XQj1XObi', 'https://test.checkout.dodopayments.com/buy/pdt_0NrGQodf0pUIzRVzI8QGA?quantity=1'],
-  'design-elective-workshop': ['https://rzp.io/rzp/aa9H00Eh', 'https://test.checkout.dodopayments.com/buy/pdt_0NrGQulrEBKrQKP9aVHOB?quantity=1'],
-  'ux-ui-design-workshop': ['https://rzp.io/rzp/r1eReINi', 'https://test.checkout.dodopayments.com/buy/pdt_0NrGQyxgsabTNXmNREGUg?quantity=1'],
-  'game-design-workshop': ['https://rzp.io/rzp/nJA6cJNr', 'https://test.checkout.dodopayments.com/buy/pdt_0NrGR4b3jPtLRmO0e0XOR?quantity=1'],
-  'data-visualisation-workshop': ['https://rzp.io/rzp/bWPB47es', 'https://test.checkout.dodopayments.com/buy/pdt_0NrGRBiTRWD2tLIDA7kf2?quantity=1']
+  'ai-workflow-starter-kit': 'https://rzp.io/rzp/6zN91wN',
+  'design-process-workshop': 'https://rzp.io/rzp/Yy6HgAeg',
+  'concept-design-workshop': 'https://rzp.io/rzp/XQj1XObi',
+  'design-elective-workshop': 'https://rzp.io/rzp/aa9H00Eh',
+  'ux-ui-design-workshop': 'https://rzp.io/rzp/r1eReINi',
+  'game-design-workshop': 'https://rzp.io/rzp/nJA6cJNr',
+  'data-visualisation-workshop': 'https://rzp.io/rzp/bWPB47es'
 };
 
-test('each paid worksheet offers India and international checkout', () => {
+function walk(dir) {
+  return fs.readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
+    const full = path.join(dir, entry.name);
+    if (entry.name === 'node_modules' || entry.name === '.git') return [];
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+}
+
+test('each paid worksheet keeps India Razorpay and hides test checkout', () => {
   const index = fs.readFileSync(__dirname + '/resources/index.html', 'utf8');
   assert.equal(index.includes('Get access · ₹399'), false);
+  assert.equal(index.includes('dodopayments.com'), false);
+  assert.equal(index.includes('Dodo'), false);
+  assert.match(index, /International checkout is not available yet/);
   assert.match(index, /emailed after payment/);
-  for (const [slug, [india, intl]] of Object.entries(products)) {
+  for (const [slug, india] of Object.entries(products)) {
     const page = fs.readFileSync(__dirname + '/resources/' + slug + '/index.html', 'utf8');
     const gate = page.slice(page.indexOf('class="paid-gate"'), page.indexOf('</section>', page.indexOf('class="paid-gate"')));
     assert.equal(gate.includes('mailto:'), false, slug);
     assert.match(gate, new RegExp('href="' + india.replace(/[?]/g, '\\?') + '" target="_blank"'));
-    assert.match(gate, new RegExp('href="' + intl.replace(/[?]/g, '\\?') + '" target="_blank"'));
     assert.match(gate, /India · ₹399/);
-    assert.match(gate, /International · \$4\.99/);
-    assert.match(gate, /Dodo Test Mode/);
+    assert.equal(gate.includes('International · $4.99'), false, slug);
+    assert.equal(gate.includes('dodopayments.com'), false, slug);
+    assert.match(gate, /International checkout is not available yet/);
     assert.match(gate, /emailed after payment/);
+    assert.equal(page.includes('dodopayments.com'), false, slug);
+    assert.equal(page.includes('Dodo'), false, slug);
+    assert.match(page, new RegExp('href="' + india.replace(/[?]/g, '\\?') + '" target="_blank"'));
     assert.match(index, new RegExp(india.replace(/[?]/g, '\\?') + '" target="_blank"'));
-    assert.match(index, new RegExp(intl.replace(/[?]/g, '\\?') + '" target="_blank"'));
   }
+});
+
+test('public pages do not offer a Dodo test checkout', () => {
+  const offenders = [];
+  for (const file of walk(__dirname)) {
+    if (!/\.(html|js|mjs|css|xml|json|md|txt)$/.test(file)) continue;
+    if (file.endsWith('payments.test.cjs')) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    if (text.includes('dodopayments.com') || text.includes('Dodo Test Mode') || text.includes('Dodo')) offenders.push(path.relative(__dirname, file));
+  }
+  assert.deepEqual(offenders, []);
+  const services = fs.readFileSync(__dirname + '/services/index.html', 'utf8');
+  assert.match(services, /href="https:\/\/rzp\.io\/rzp\/6zN91wN" target="_blank"/);
+  assert.match(services, /Book Session — India · ₹9,999/);
+  assert.match(services, /International checkout is not available yet/);
 });
 
 test('free worksheets do not gain payment links', () => {

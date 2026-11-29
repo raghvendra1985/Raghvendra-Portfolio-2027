@@ -31,10 +31,14 @@ test('the product site is public and the studio tool is unchanged', () => {
     assert.equal(fs.existsSync(path.join(product, file)), false, file);
   }
   const studio = read(path.join(root, 'tools/decision-evaluator/index.html'));
+  const home = read(path.join(root, 'index.html'));
   assert.match(studio, /Original practice implementation/);
   assert.equal(studio.includes(pay), false);
   assert.equal(studio.includes('XMBzdzwk'), false);
-  assert.equal(read(path.join(root, 'index.html')).includes('href="/decision-evaluator/'), false);
+  assert.match(studio, /href="\/decision-evaluator\/">The founder-led pilot offer<\/a>/);
+  assert.match(home, /href="\/decision-evaluator\/" class="hx-persona-link">Launch Decision Evaluator/);
+  assert.match(home, /href="\/decision-evaluator\/" class="hx-eval-launch">Launch Full 4-Pillar Evaluator/);
+  assert.match(home, /View all 17 projects/);
   assert.equal(read(path.join(root, 'navigation.js')).includes('/decision-evaluator'), false);
   assert.equal(read(path.join(root, 'privacy/index.html')).includes('Decision Evaluator'), false);
 });
