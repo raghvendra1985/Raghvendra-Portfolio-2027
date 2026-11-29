@@ -193,6 +193,15 @@ test('work and knowledge menus list real pages and no invented metrics', functio
   });
   assert.equal(dn.WORK.some(function (item) { return item.href === '/work/growing-with-kid/'; }), true);
   assert.equal(dn.KNOWLEDGE.some(function (item) { return item.href === '/resources/design-thinking-workshop/'; }), true);
+  assert.equal(dn.SYSTEMS[0].href, '/tools/');
+  dn.SYSTEMS.slice(1).forEach(function (item) {
+    assert.equal(fs.existsSync(path.join(__dirname, item.href, 'index.html')), true, item.href);
+    assert.equal(typeof item.thumb, 'string');
+    assert.equal(item.thumb.length > 0, true, item.title);
+    assert.equal(fs.existsSync(path.join(__dirname, item.thumb.replace(/^\//, ''))), true, item.thumb);
+  });
+  assert.equal(dn.SYSTEMS.some(function (item) { return item.href === '/tools/decision-evaluator/'; }), true);
+  assert.equal(dn.SYSTEMS.some(function (item) { return item.href === '/tools/ai-readiness-scorecard/'; }), true);
 });
 
 test('styles keep the approved motion tokens, glass pills, and charcoal dark backdrop', function () {
