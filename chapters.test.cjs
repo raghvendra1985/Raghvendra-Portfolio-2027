@@ -14,8 +14,12 @@ test('reduced motion keeps chapter cards static and the home page renders them',
   assert.ok(end.scale < 0.5);
   assert.ok(end.radius >= 24);
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  ['01 · The work', '02 · Teaching', '03 · Say hi', '04 · On repeat'].forEach(label => assert.match(html, new RegExp(label)));
   const css = fs.readFileSync(path.join(__dirname, 'chapters.css'), 'utf8');
+  ['01 · The work', '02 · Teaching', '03 · Say hi', '04 · On repeat'].forEach(label => assert.match(html, new RegExp(label)));
+  ['work', 'teaching', 'hi', 'repeat'].forEach(name => {
+    assert.match(html, new RegExp('data-chapter="' + name + '"'));
+    assert.match(css, new RegExp('data-chapter="' + name + '"'));
+  });
   const js = fs.readFileSync(path.join(__dirname, 'chapters.js'), 'utf8');
   assert.match(css, /overflow:\s*clip/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
