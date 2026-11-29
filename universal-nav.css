@@ -1681,6 +1681,13 @@
 .testimonials-header {
   margin-bottom: 36px;
 }
+.testimonial-note {
+  color: #3c4658;
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

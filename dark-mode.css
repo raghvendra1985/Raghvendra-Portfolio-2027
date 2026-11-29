@@ -78,24 +78,26 @@ html[data-theme="dark"] .hx-offer-inner p { color: #d5dcf8; }
 html[data-theme="dark"] .hx-offer-inner .eyebrow { color: #FFE100; }
 
 html[data-theme="dark"] .testimonials-section {
-    background: #ffffff;
-    color: #101633;
+    background: #111214;
+    color: #F5F7FF;
+    border-top-color: #2A2D34;
   }
-html[data-theme="dark"] .about-page .testimonials-section h2,
+html[data-theme="dark"] .about-page .testimonials-section h2 {
+    color: #F5F7FF;
+  }
 html[data-theme="dark"] .about-page .testimonials-section .testimonials-header p {
-    color: #101633;
-  }
-html[data-theme="dark"] .about-page .testimonials-section .eyebrow {
-    color: #0022cb;
+    color: #AAB4DC;
   }
 html[data-theme="dark"] .testimonial-card {
     background: #1B1D22;
     color: #F5F7FF;
     border-color: #2A2D34;
   }
+html[data-theme="dark"] .testimonial-card:hover { box-shadow: none; }
 html[data-theme="dark"] .testimonial-quote,
 html[data-theme="dark"] .testimonial-author-name { color: #F5F7FF; }
 html[data-theme="dark"] .testimonial-author-title { color: #AAB4DC; }
+html[data-theme="dark"] .testimonial-author-block { border-top-color: #2A2D34; }
 html[data-theme="dark"] .testimonial-role-badge { color: #101633; background: #FFE100; }
 
 html[data-theme="dark"] .hn-pulse { background: #ffe100; }
