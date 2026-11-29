@@ -1,0 +1,56 @@
+/* Heuristic review sheet: editorial type, large numerals 01-10 on an asymmetric grid, print stylesheet. */
+.sheet{font-family:var(--f-sans);background:var(--c-paper);color:var(--c-ink)}
+.sheet .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sheet header{background:var(--c-paper);border-bottom:1px solid var(--hair)}
+.sheet .brand{font-weight:650}
+.sheet header .brand{view-transition-name:brand}
+.sheet .mark{border-radius:50%;background:var(--c-ink);font-family:var(--f-serif);font-size:1.25rem}
+.sheet .nav-links a{display:inline-flex;align-items:center;min-height:44px}
+.sheet main{padding:clamp(48px,8vw,112px) 0 72px}
+.sheet main .wrap{max-width:1160px}
+.sheet h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(3rem,8vw,7rem);line-height:.92;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+.sheet .sheet-sub{color:var(--c-blue);margin:0 0 clamp(28px,4vw,48px);font-size:.75rem;letter-spacing:.08em}
+.sheet main>.wrap>p{font-size:1.0625rem;max-width:70ch}
+.sheet main>.wrap>p strong:first-child{font-family:var(--f-wide);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-right:.4em}
+.heuristics{list-style:none;margin:clamp(40px,6vw,80px) 0;padding:0;border-top:1px solid var(--c-ink)}
+.h-item{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:clamp(16px,3vw,40px);padding:clamp(24px,3.5vw,40px) 0;border-bottom:1px solid var(--hair);break-inside:avoid}
+.h-num{margin:0;font-family:var(--f-serif);font-size:clamp(4rem,9vw,8.5rem);line-height:.8;letter-spacing:-.03em;color:var(--c-ink)}
+.h-item:nth-child(even) .h-num{color:var(--c-blue)}
+.h-body h3{font-family:var(--f-serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.02;letter-spacing:-.01em;margin:0 0 18px;max-width:22ch}
+.h-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px)}
+.h-cols p{margin:0;font-size:1.0625rem;line-height:1.6;max-width:none}
+.h-cols .label{color:var(--c-muted);margin-bottom:8px;font-size:.75rem}
+.h-pri{display:flex;align-items:center;gap:10px;margin:18px 0 0}
+.h-pri .label{color:var(--c-muted)}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--c-ink);font-family:var(--f-wide);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.h-item[data-priority="high"] .chip{background:var(--c-sun);border-color:var(--c-sun)}
+.sheet-h2{font-family:var(--f-serif);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.02em;margin:clamp(40px,6vw,72px) 0 18px}
+.sheet main ol:not(.heuristics){padding-left:1.4em;font-size:1.0625rem}
+.sheet main ol:not(.heuristics) li{margin-bottom:10px}
+.sheet footer{background:var(--c-ink);color:var(--c-mist);border-top:0}
+.sheet footer a{color:#fff}
+.sheet footer a:focus-visible{outline-color:#fff0a0}
+@media(max-width:760px){
+  .h-item{grid-template-columns:1fr}
+  .h-num{font-size:4rem;margin-bottom:10px}
+  .h-cols{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  .dock-root,.skip-link,header .nav-links{display:none!important}
+  .sheet,.sheet header,.sheet footer{background:#fff!important;color:#000!important}
+  .sheet *{box-shadow:none!important;animation:none!important;transition:none!important}
+  .sheet main{padding:0}
+  .sheet h1{font-size:40pt}
+  .h-item{grid-template-columns:22mm 1fr;padding:6mm 0;page-break-inside:avoid}
+  .h-num{font-size:30pt;color:#000!important}
+  .h-body h3{font-size:16pt}
+  .h-cols{grid-template-columns:1fr 1fr;gap:6mm}
+  .h-cols p,.sheet main>.wrap>p,.sheet main ol li{font-size:10pt;line-height:1.45}
+  .chip{border-color:#000!important;background:none!important}
+  .h-item[data-priority="high"] .chip{border-width:2px}
+  .sheet a{color:#000;text-decoration:underline}
+  .sheet main a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}
+  .sheet footer{border-top:1px solid #000;padding-top:4mm}
+}
+.sheet .h-item{max-width:none}.sheet .h-pri,.sheet .h-num{max-width:none}

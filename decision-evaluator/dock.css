@@ -1,0 +1,116 @@
+/* Corner dock: fixed bottom-right quick actions + menu (Realevate-style).
+   Shared by index, feedback, privacy and ten-heuristic-evaluation. Markup is injected by dock.js. */
+:root{--dock-ease:cubic-bezier(.4,.3,0,.99);--dock-r:16px;--dock-b:28px;--dock-navy:#101633;--dock-blue:#0022cb;--dock-sun:#eed200}
+@media(min-width:768px){:root{--dock-r:24px}}
+.dock-scrolled{--dock-b:16px}
+
+/* dock shell */
+nav.dock{position:fixed;right:var(--dock-r);bottom:calc(var(--dock-b) + env(safe-area-inset-bottom,0px));z-index:50;
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:0;margin:0;pointer-events:none;
+  font:700 .95rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  opacity:0;visibility:hidden;transform:translateY(16px) scale(.96);transform-origin:100% 100%;
+  transition:opacity .35s var(--dock-ease),transform .5s var(--dock-ease),visibility 0s linear .5s,bottom .4s ease}
+nav.dock.is-shown{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--dock-ease),transform .5s var(--dock-ease),visibility 0s,bottom .4s ease}
+nav.dock>*{pointer-events:auto}
+
+/* contextual pill: wipe fill on hover */
+.dock-pill{--bg:var(--dock-blue);--fg:#fff;--hbg:var(--dock-navy);--hfg:#fff;
+  display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;white-space:nowrap;
+  text-decoration:none;letter-spacing:-.01em;color:var(--fg);
+  background:linear-gradient(90deg,var(--hbg) 0 50%,var(--bg) 50% 100%) 100% 0/201% 100% no-repeat;
+  box-shadow:0 12px 30px #10163333,0 2px 6px #1016331f;
+  transition:background-position .75s cubic-bezier(.7,.6,0,1),color .3s ease,opacity .25s ease,transform .4s var(--dock-ease),visibility 0s}
+.dock-pill:hover,.dock-pill:focus-visible{background-position:0 0;color:var(--hfg)}
+.dock-pill.is-off{opacity:0;visibility:hidden;transform:translateX(12px);pointer-events:none;
+  transition:opacity .2s ease,transform .3s var(--dock-ease),visibility 0s linear .3s}
+.dock-label,.dock-arrow{transition:opacity .12s linear}
+.dock-pill.is-swapping .dock-label,.dock-pill.is-swapping .dock-arrow{opacity:0}
+.dock-arrow{display:inline-block;transition:opacity .12s linear,transform .4s var(--dock-ease)}
+.dock-arrow:empty{display:none}
+.dock-pill:hover .dock-arrow{transform:translateX(3px)}
+.dock-short{display:none}
+nav.dock[data-theme="dark"] .dock-pill{--bg:#fff;--fg:var(--dock-navy);--hbg:#fff0a0;--hfg:var(--dock-navy)}
+nav.dock[data-theme] .dock-pill[data-variant="sun"]{--bg:var(--dock-sun);--fg:var(--dock-navy);--hbg:#fff3a6;--hfg:var(--dock-navy)}
+
+/* menu square */
+.dock-btn{position:relative;display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;margin:0;border:0;border-radius:14px;cursor:pointer;
+  background:var(--dock-navy);color:#fff;box-shadow:0 12px 30px #10163333,0 2px 6px #1016331f;
+  transition:background-color .3s ease,color .3s ease}
+nav.dock[data-theme="dark"] .dock-btn,.dock-open nav.dock .dock-btn{background:#fff;color:var(--dock-navy)}
+.dock-bars{position:relative;display:block;width:18px;height:12px}
+.dock-bars i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .5s var(--dock-ease)}
+.dock-bars i:first-child{top:2px}.dock-bars i:last-child{top:8px}
+.dock-open .dock-bars i:first-child{transform:translateY(3px) rotate(45deg)}
+.dock-open .dock-bars i:last-child{transform:translateY(-3px) rotate(-45deg)}
+
+/* focus rings (3px, visible on every theme) */
+nav.dock a:focus-visible,nav.dock button:focus-visible,.dock-menu a:focus-visible{outline:3px solid var(--dock-blue);outline-offset:3px}
+nav.dock[data-theme="dark"] a:focus-visible,nav.dock[data-theme="dark"] button:focus-visible,.dock-open nav.dock button:focus-visible{outline-color:#fff0a0}
+
+/* overlay */
+.dock-overlay{position:fixed;inset:0;z-index:49;background:rgba(16,22,51,.36);opacity:0;visibility:hidden;
+  transition:opacity .35s var(--dock-ease),visibility 0s linear .35s}
+.dock-open .dock-overlay{opacity:1;visibility:visible;transition:opacity .5s var(--dock-ease),visibility 0s}
+
+/* panel grows out of the corner */
+.dock-menu{position:fixed;z-index:51;right:var(--dock-r);bottom:calc(var(--dock-b) + 60px + env(safe-area-inset-bottom,0px));
+  width:min(340px,calc(100vw - 2 * var(--dock-r)));max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow:auto;
+  box-sizing:border-box;padding:20px 22px 14px;border-radius:16px;background:#fff;color:var(--dock-navy);
+  box-shadow:0 30px 80px #10163359,0 4px 14px #10163322;
+  font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  clip-path:inset(100% 0 0 100% round 16px);visibility:hidden;
+  transition:clip-path .35s var(--dock-ease),visibility 0s linear .35s,bottom .4s ease}
+.dock-open .dock-menu{clip-path:inset(0 round 16px);visibility:visible;transition:clip-path .5s var(--dock-ease),visibility 0s,bottom .4s ease}
+nav.dock-menu-nav{display:block;min-height:0}
+.dock-menu-title{margin:0 0 8px;font-size:.75rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#535c70}
+.dock-links{list-style:none;margin:0;padding:0}
+.dock-links li,.dock-meta{opacity:0;transform:translateY(10px);
+  transition:opacity .18s cubic-bezier(.55,0,1,.45),transform .18s cubic-bezier(.55,0,1,.45)}
+.dock-open .dock-links li,.dock-open .dock-meta{opacity:1;transform:none;
+  transition:opacity .4s var(--dock-ease),transform .4s var(--dock-ease);transition-delay:calc(.12s + var(--i,0) * .04s)}
+.dock-links a{display:flex;align-items:baseline;gap:12px;min-height:44px;padding:5px 0;color:var(--dock-navy);text-decoration:none;
+  font-size:1.5rem;font-weight:720;letter-spacing:-.04em;line-height:1.15}
+.dock-links a small{flex:none;width:1.6rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#535c70}
+.dock-links a span{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .5s var(--dock-ease)}
+.dock-links a:hover{color:var(--dock-blue)}
+.dock-links a:hover span,.dock-links a:focus-visible span{background-size:100% 2px}
+.dock-meta{display:flex;flex-wrap:wrap;gap:0 18px;margin:10px 0 0;padding-top:8px;border-top:1px solid #dfe3f1;font-size:.9rem}
+.dock-meta a{display:inline-flex;align-items:center;min-height:44px;color:var(--dock-blue);text-underline-offset:4px;overflow-wrap:anywhere}
+
+/* scroll lock while the menu is open */
+.dock-lock,.dock-lock body{overflow:hidden}
+.dock-lock body{padding-right:var(--dock-sbw,0px)}
+
+/* index: header CTA moves into the dock */
+[data-dock-header-cta]{transition:opacity .3s ease,visibility 0s}
+.dock-cta-moved [data-dock-header-cta]{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
+
+/* keep the last footer links clear of the dock */
+.has-dock .site-footer,.has-dock body>footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+
+/* mobile */
+@media(max-width:640px){
+  .dock-long{display:none}.dock-short{display:inline}
+  .dock-pill{padding:0 18px;gap:8px}
+  .dock-links a{font-size:1.35rem}
+}
+
+/* reduced motion: opacity-only fades, no clip-path / translate / bottom shift, instant label swap (dock.js) */
+@media(prefers-reduced-motion:reduce){
+  nav.dock,nav.dock.is-shown{transform:none;transition:opacity .15s linear,visibility 0s linear .15s}
+  nav.dock.is-shown{transition:opacity .15s linear,visibility 0s}
+  .dock-pill,.dock-pill.is-off{transform:none;transition:opacity .15s linear,visibility 0s linear .15s}
+  .dock-pill:not(.is-off){transition:opacity .15s linear,visibility 0s}
+  .dock-arrow,.dock-pill:hover .dock-arrow{transform:none;transition:none}
+  .dock-label{transition:none}
+  .dock-bars i{transition:none}
+  .dock-overlay,.dock-open .dock-overlay{transition:opacity .15s linear,visibility 0s linear .15s}
+  .dock-open .dock-overlay{transition:opacity .15s linear,visibility 0s}
+  .dock-menu,.dock-open .dock-menu{clip-path:none;transition:opacity .15s linear,visibility 0s linear .15s}
+  .dock-menu{opacity:0}
+  .dock-open .dock-menu{opacity:1;transition:opacity .15s linear,visibility 0s}
+  .dock-links li,.dock-meta,.dock-open .dock-links li,.dock-open .dock-meta{transform:none;transition:opacity .15s linear;transition-delay:0s}
+  .dock-links a span{transition:none}
+  [data-dock-header-cta],.dock-cta-moved [data-dock-header-cta]{transition:none}
+}
+@media(forced-colors:active){.dock-pill,.dock-btn,.dock-menu{border:1px solid CanvasText}}
