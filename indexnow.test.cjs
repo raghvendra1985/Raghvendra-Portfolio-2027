@@ -17,10 +17,8 @@ test('the IndexNow key file matches the workflow and skips the markdown rewrite'
   assert.match(workflow, /keyLocation/);
   assert.match(workflow, /sitemap\.xml/);
   assert.match(workflow, /branches:\s*\[main\]/);
-  const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-  const rewrite = vercel.rewrites.find(rule => rule.destination === '/api/markdown/$1');
-  assert.match(rewrite.source, /\\.txt\$/);
-  assert.equal(new RegExp(rewrite.source).test(`/${key}.txt`), false);
+  const {markdownApiPath} = await import('./lib/negotiate.mjs');
+  assert.equal(markdownApiPath(`/${key}.txt`, 'text/markdown'), null);
   const {walkPublic} = await import('./lib/public-tree.mjs');
   const files = await walkPublic(root);
   assert.equal(files.includes(`${key}.txt`), true);
