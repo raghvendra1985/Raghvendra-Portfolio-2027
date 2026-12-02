@@ -4,7 +4,11 @@ const {pathToFileURL} = require('node:url');
 const {join} = require('node:path');
 
 function requestPath(url) {
-  const pathname = String(url || '/').split('?')[0];
+  const raw = String(url || '/');
+  const split = raw.indexOf('?');
+  const pathname = split === -1 ? raw : raw.slice(0, split);
+  const explicit = new URLSearchParams(split === -1 ? '' : raw.slice(split + 1)).get('path');
+  if (explicit) return explicit.startsWith('/') ? explicit : `/${explicit}`;
   if (pathname === '/api/markdown' || pathname === '/api/markdown/') return '/';
   const prefix = '/api/markdown/';
   if (pathname.startsWith(prefix)) return `/${pathname.slice(prefix.length)}`;
