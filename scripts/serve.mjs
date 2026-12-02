@@ -4,7 +4,7 @@ import {resolve, relative, extname, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {htmlToMarkdown} from '../lib/html-to-markdown.mjs';
 import {negotiate} from '../lib/negotiate.mjs';
-import manifest from '../content/agent-pages.json' with {type: 'json'};
+import manifest from '../lib/agent-manifest.mjs';
 
 const args = process.argv.slice(2), flag = args.indexOf('--port'), port = Number(flag >= 0 ? args[flag + 1] : process.env.PORT || 4173);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Choose a port between 1 and 65535.');

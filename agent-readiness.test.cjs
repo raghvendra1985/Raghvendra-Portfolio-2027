@@ -12,7 +12,7 @@ async function load() {
   const negotiate = await import('./lib/negotiate.mjs');
   const pages = await import('./lib/agent-pages.mjs');
   const tree = await import('./lib/public-tree.mjs');
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'content/agent-pages.json'), 'utf8'));
+  const manifest = (await import('./lib/agent-manifest.mjs')).default;
   return {negotiate, pages, tree, manifest};
 }
 
@@ -200,19 +200,20 @@ test('homepage Person JSON-LD description matches the visible hero', () => {
 });
 
 test('routing middleware is Node.js and the static build does not publish it', async () => {
-  const proxy = fs.readFileSync(path.join(root, 'proxy.mjs'), 'utf8');
-  assert.match(proxy, /runtime:\s*'nodejs'/);
-  assert.equal(/runtime:\s*['"]edge['"]/.test(proxy), false);
-  assert.match(proxy, /from '@vercel\/functions'/);
+  const middleware = fs.readFileSync(path.join(root, 'middleware.mjs'), 'utf8');
+  assert.match(middleware, /runtime:\s*'nodejs'/);
+  assert.equal(/runtime:\s*['"]edge['"]/.test(middleware), false);
+  assert.match(middleware, /from '@vercel\/functions'/);
   const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-  assert.equal(vercel.proxy.entrypoint, 'proxy.mjs');
+  assert.equal(vercel.proxy, undefined);
+  assert.equal(/edge/.test(JSON.stringify(vercel)), false);
   assert.equal(vercel.functions['api/enquiry.js'].maxDuration, 10);
   assert.equal(vercel.rewrites[0].source, '/decision-evaluator');
   assert.equal(vercel.rewrites[0].destination, '/decision-evaluator/index.html');
   const {tree} = await load();
   const files = await tree.walkPublic(root);
-  assert.equal(files.includes('proxy.mjs'), false);
-  assert.equal(files.includes('content/agent-pages.json'), false);
+  assert.equal(files.includes('middleware.mjs'), false);
+  assert.equal(files.includes('lib/agent-manifest.mjs'), false);
   assert.equal(files.includes('api/enquiry.js'), false);
   assert.equal(files.includes('index.html'), true);
   assert.equal(files.includes('llms.txt'), true);

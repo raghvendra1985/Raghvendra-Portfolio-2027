@@ -1,19 +1,19 @@
 import {next} from '@vercel/functions';
 import {negotiate} from './lib/negotiate.mjs';
-import manifest from './content/agent-pages.json' with {type: 'json'};
+import manifest from './lib/agent-manifest.mjs';
 
 /**
- * Node.js routing middleware (Vercel `proxy.entrypoint`).
- * Both HTML and Markdown for negotiated pages are returned here, with
- * `Vary: Accept` and `s-maxage`, so the edge cache stores them separately.
- * Static files and the platform HTML 404 pass through unchanged apart from Vary.
+ * Node.js routing middleware for this static site.
+ * Negotiated pages are answered here, with Vary: Accept and s-maxage, so the
+ * edge cache can store the HTML and Markdown variants separately. Every other
+ * request continues to the static file, including the platform HTML 404.
  */
 export const config = {
   runtime: 'nodejs',
   matcher: ['/((?!api/|_vercel/|assets/).*)'],
 };
 
-export default function proxy(request) {
+export default function middleware(request) {
   const url = new URL(request.url);
   const result = negotiate({
     method: request.method,
