@@ -5,17 +5,6 @@
   "outputDirectory": "dist",
   "cleanUrls": false,
   "rewrites": [
-    {
-      "source": "/((?!api/|_vercel/|assets/)(?!.*\\.txt$).*)",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": "^(?:(?!text/html).)*text/markdown"
-        }
-      ],
-      "destination": "/api/markdown/$1"
-    },
     { "source": "/decision-evaluator", "destination": "/decision-evaluator/index.html" }
   ],
   "headers": [

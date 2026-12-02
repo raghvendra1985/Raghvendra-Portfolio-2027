@@ -1,8 +1,5 @@
-/* Markdown negotiation for the static site.
-   Routing Middleware was not registered: Vercel only compiles a .js/.ts
-   entrypoint, and middleware.mjs never ran. This function is a normal
-   /api route, same as enquiry.js, reached by a rewrite when Accept
-   prefers text/markdown. */
+/* Markdown body for a path the edge middleware rewrote here before the
+   static filesystem check. Same Node function style as enquiry.js. */
 const {pathToFileURL} = require('node:url');
 const {join} = require('node:path');
 

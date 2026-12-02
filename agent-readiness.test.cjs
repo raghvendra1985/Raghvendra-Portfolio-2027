@@ -214,21 +214,34 @@ test('homepage Person JSON-LD description matches the visible hero', () => {
   }
 });
 
-test('markdown negotiation is a Node function rewrite, not an unregistered .mjs middleware', async () => {
+test('edge middleware rewrites markdown before the filesystem, and the API still renders it', async () => {
   assert.equal(fs.existsSync(path.join(root, 'middleware.mjs')), false);
   assert.equal(fs.existsSync(path.join(root, 'proxy.js')), false);
+  const middleware = fs.readFileSync(path.join(root, 'middleware.js'), 'utf8');
+  assert.match(middleware, /runtime:\s*'edge'/);
+  assert.equal(middleware.includes('agent-manifest'), false);
+  assert.match(middleware, /from '@vercel\/functions'/);
   const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
   assert.equal(vercel.proxy, undefined);
+  assert.equal(vercel.cleanUrls, false);
   assert.equal(/edge/.test(JSON.stringify(vercel)), false);
   assert.equal(vercel.functions['api/enquiry.js'].maxDuration, 10);
   assert.equal(vercel.functions['api/markdown.js'].includeFiles, 'lib/**');
-  const markdownRewrite = vercel.rewrites.find(rule => rule.destination === '/api/markdown/$1');
-  assert.ok(markdownRewrite);
-  assert.equal(markdownRewrite.has[0].key, 'accept');
-  assert.match(markdownRewrite.has[0].value, /text\/markdown/);
-  assert.equal(vercel.rewrites.at(-1).source, '/decision-evaluator');
+  assert.equal(vercel.rewrites.some(rule => String(rule.destination).startsWith('/api/markdown')), false);
+  assert.equal(vercel.rewrites[0].source, '/decision-evaluator');
+  assert.equal(vercel.rewrites[0].destination, '/decision-evaluator/index.html');
   assert.equal(vercel.headers[0].headers[0].key, 'Vary');
   assert.equal(vercel.headers[0].headers[0].value, 'Accept');
+  const {markdownApiPath} = await import('./lib/negotiate.mjs');
+  const browser = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
+  assert.equal(markdownApiPath('/', 'text/markdown'), '/api/markdown');
+  assert.equal(markdownApiPath('/work/', 'text/markdown'), '/api/markdown/work/');
+  assert.equal(markdownApiPath('/some-path-that-does-not-exist', 'text/markdown'), '/api/markdown/some-path-that-does-not-exist');
+  assert.equal(markdownApiPath('/', 'text/html'), null);
+  assert.equal(markdownApiPath('/', browser), null);
+  assert.equal(markdownApiPath('/716209245cccf7a400db73c14a3f76e2.txt', 'text/markdown'), null);
+  assert.equal(markdownApiPath('/llms.txt', 'text/markdown'), null);
+  assert.equal(markdownApiPath('/styles.css', 'text/markdown'), null);
   const {requestPath} = require('./api/markdown.js');
   assert.equal(requestPath('/api/markdown'), '/');
   assert.equal(requestPath('/api/markdown/work/'), '/work/');
@@ -251,6 +264,7 @@ test('markdown negotiation is a Node function rewrite, not an unregistered .mjs 
   assert.equal(negotiate.preferredType('text/markdown'), 'text/markdown');
   const {tree} = await load();
   const files = await tree.walkPublic(root);
+  assert.equal(files.includes('middleware.js'), false);
   assert.equal(files.includes('api/markdown.js'), false);
   assert.equal(files.includes('lib/agent-manifest.mjs'), false);
   assert.equal(files.includes('api/enquiry.js'), false);
