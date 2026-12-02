@@ -199,20 +199,23 @@ test('homepage Person JSON-LD description matches the visible hero', () => {
   }
 });
 
-test('routing middleware is Node.js and the static build does not publish it', async () => {
-  const middleware = fs.readFileSync(path.join(root, 'middleware.mjs'), 'utf8');
-  assert.match(middleware, /runtime:\s*'nodejs'/);
-  assert.equal(/runtime:\s*['"]edge['"]/.test(middleware), false);
-  assert.match(middleware, /from '@vercel\/functions'/);
+test('routing middleware is a .js entrypoint and the static build does not publish it', async () => {
+  const entry = fs.readFileSync(path.join(root, 'proxy.js'), 'utf8');
+  assert.match(entry, /runtime:\s*'nodejs'/);
+  assert.equal(/runtime:\s*['"]edge['"]/.test(entry), false);
+  assert.match(entry, /from '@vercel\/functions'/);
+  assert.equal(fs.existsSync(path.join(root, 'middleware.mjs')), false);
   const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-  assert.equal(vercel.proxy, undefined);
+  assert.equal(vercel.proxy.entrypoint, 'proxy.js');
+  assert.match(vercel.proxy.entrypoint, /\.js$/);
+  assert.equal(/\.mjs$/.test(vercel.proxy.entrypoint), false);
   assert.equal(/edge/.test(JSON.stringify(vercel)), false);
   assert.equal(vercel.functions['api/enquiry.js'].maxDuration, 10);
   assert.equal(vercel.rewrites[0].source, '/decision-evaluator');
   assert.equal(vercel.rewrites[0].destination, '/decision-evaluator/index.html');
   const {tree} = await load();
   const files = await tree.walkPublic(root);
-  assert.equal(files.includes('middleware.mjs'), false);
+  assert.equal(files.includes('proxy.js'), false);
   assert.equal(files.includes('lib/agent-manifest.mjs'), false);
   assert.equal(files.includes('api/enquiry.js'), false);
   assert.equal(files.includes('index.html'), true);

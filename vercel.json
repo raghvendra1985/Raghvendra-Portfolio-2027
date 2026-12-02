@@ -11,5 +11,9 @@
     "api/enquiry.js": {
       "maxDuration": 10
     }
+  },
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": ["/((?!api/|_vercel/|assets/).*)"]
   }
 }
