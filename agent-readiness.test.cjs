@@ -234,9 +234,9 @@ test('edge middleware rewrites markdown before the filesystem, and the API still
   assert.equal(vercel.headers[0].headers[0].value, 'Accept');
   const {markdownApiPath} = await import('./lib/negotiate.mjs');
   const browser = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
-  assert.equal(markdownApiPath('/', 'text/markdown'), '/api/markdown');
-  assert.equal(markdownApiPath('/work/', 'text/markdown'), '/api/markdown/work/');
-  assert.equal(markdownApiPath('/some-path-that-does-not-exist', 'text/markdown'), '/api/markdown/some-path-that-does-not-exist');
+  assert.equal(markdownApiPath('/', 'text/markdown'), '/api/markdown?path=%2F');
+  assert.equal(markdownApiPath('/work/', 'text/markdown'), '/api/markdown?path=%2Fwork%2F');
+  assert.equal(markdownApiPath('/some-path-that-does-not-exist', 'text/markdown'), '/api/markdown?path=%2Fsome-path-that-does-not-exist');
   assert.equal(markdownApiPath('/', 'text/html'), null);
   assert.equal(markdownApiPath('/', browser), null);
   assert.equal(markdownApiPath('/716209245cccf7a400db73c14a3f76e2.txt', 'text/markdown'), null);
@@ -244,7 +244,8 @@ test('edge middleware rewrites markdown before the filesystem, and the API still
   assert.equal(markdownApiPath('/styles.css', 'text/markdown'), null);
   const {requestPath} = require('./api/markdown.js');
   assert.equal(requestPath('/api/markdown'), '/');
-  assert.equal(requestPath('/api/markdown/work/'), '/work/');
+  assert.equal(requestPath('/api/markdown?path=%2Fwork%2F'), '/work/');
+  assert.equal(requestPath('/api/markdown?path=%2Fsome-path-that-does-not-exist'), '/some-path-that-does-not-exist');
   assert.equal(requestPath('/api/markdown/some-path-that-does-not-exist'), '/some-path-that-does-not-exist');
   const handler = require('./api/markdown.js');
   const {negotiate, manifest} = await load();
@@ -257,10 +258,14 @@ test('edge middleware rewrites markdown before the filesystem, and the API still
   assert.equal(html.status, 200);
   assert.equal(html.headers['Content-Type'], 'text/html; charset=utf-8');
   assert.equal(html.body, manifest.pages['/'].html);
-  const missing = await invoke(handler, {url: '/api/markdown/some-path-that-does-not-exist', headers: {accept: 'text/markdown'}});
+  const missing = await invoke(handler, {url: '/api/markdown?path=%2Fsome-path-that-does-not-exist', headers: {accept: 'text/markdown'}});
   assert.equal(missing.status, 404);
   assert.match(missing.headers['Content-Type'], /^text\/markdown/);
+  assert.ok(missing.body.length >= 20);
+  assert.match(missing.body, /not found/i);
+  assert.match(missing.body, /https:\/\/www\.raghvendrasingh\.com\//);
   assert.match(missing.body, /\/llms\.txt/);
+  assert.match(missing.body, /\/sitemap\.xml/);
   assert.equal(negotiate.preferredType('text/markdown'), 'text/markdown');
   const {tree} = await load();
   const files = await tree.walkPublic(root);

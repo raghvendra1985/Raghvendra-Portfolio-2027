@@ -17,6 +17,8 @@ export default function middleware(request) {
   const url = new URL(request.url);
   const destination = markdownApiPath(url.pathname, request.headers.get('accept'));
   if (!destination) return next();
-  url.pathname = destination;
+  const target = new URL(destination, url.origin);
+  url.pathname = target.pathname;
+  target.searchParams.forEach((value, key) => url.searchParams.set(key, value));
   return rewrite(url);
 }
