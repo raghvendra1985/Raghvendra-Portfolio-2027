@@ -10,6 +10,13 @@
   "functions": {
     "api/enquiry.js": {
       "maxDuration": 10
+    },
+    "proxy.mjs": {
+      "includeFiles": "content/agent-pages.json"
     }
+  },
+  "proxy": {
+    "entrypoint": "proxy.mjs",
+    "matcher": ["/((?!api/|_vercel/|assets/).*)"]
   }
 }

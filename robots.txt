@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.raghvendrasingh.com/sitemap.xml
+
+# llms.txt: https://www.raghvendrasingh.com/llms.txt
