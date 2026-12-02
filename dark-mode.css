@@ -632,3 +632,10 @@ html[data-theme="dark"] .wi-count {
   background: #1B1D22;
   color: #E4E9FA;
 }
+html[data-theme="dark"] .hx-choose,
+html[data-theme="dark"] .hx-metric-source,
+html[data-theme="dark"] .hx-metric-note,
+html[data-theme="dark"] .teaching-scope {
+  color: #A9AEB8;
+}
+html[data-theme="dark"] .hx-metric-source a { color: #ffe100; }
