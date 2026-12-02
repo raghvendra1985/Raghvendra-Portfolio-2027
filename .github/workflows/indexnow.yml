@@ -1,0 +1,71 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  INDEXNOW_KEY: 716209245cccf7a400db73c14a3f76e2
+  INDEXNOW_HOST: www.raghvendrasingh.com
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait until production serves the IndexNow key
+        run: |
+          set -euo pipefail
+          url="https://${INDEXNOW_HOST}/${INDEXNOW_KEY}.txt"
+          for attempt in $(seq 1 30); do
+            body="$(curl -fsS --max-time 20 "$url" 2>/dev/null | tr -d '[:space:]' || true)"
+            if [ "$body" = "$INDEXNOW_KEY" ]; then
+              echo "Production is serving ${url}"
+              exit 0
+            fi
+            echo "Waiting for ${url} (${attempt}/30)"
+            sleep 20
+          done
+          echo "Timed out waiting for the IndexNow key file" >&2
+          exit 1
+
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const key = process.env.INDEXNOW_KEY;
+          const host = process.env.INDEXNOW_HOST;
+          const fileKey = fs.readFileSync(`${key}.txt`, 'utf8').trim();
+          if (fileKey !== key) {
+            throw new Error('IndexNow key file does not match INDEXNOW_KEY');
+          }
+          const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+          const urlList = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(match => match[1]);
+          if (urlList.length === 0) throw new Error('sitemap.xml has no URLs');
+          const payload = {
+            host,
+            key,
+            keyLocation: `https://${host}/${key}.txt`,
+            urlList,
+          };
+          fetch('https://api.indexnow.org/indexnow', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json; charset=utf-8'},
+            body: JSON.stringify(payload),
+          }).then(async response => {
+            const text = await response.text();
+            console.log(response.status, text.slice(0, 500));
+            if (response.status !== 200 && response.status !== 202) {
+              throw new Error(`IndexNow returned ${response.status}`);
+            }
+            console.log(`Submitted ${urlList.length} URLs`);
+          }).catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE

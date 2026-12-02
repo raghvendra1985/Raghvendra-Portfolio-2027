@@ -6,7 +6,7 @@
   "cleanUrls": false,
   "rewrites": [
     {
-      "source": "/((?!api/|_vercel/|assets/).*)",
+      "source": "/((?!api/|_vercel/|assets/)(?!.*\\.txt$).*)",
       "has": [
         {
           "type": "header",
