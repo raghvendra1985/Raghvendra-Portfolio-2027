@@ -16,6 +16,21 @@ async function load() {
   return {negotiate, pages, tree, manifest};
 }
 
+function invoke(handler, {url, headers, method = 'GET'}) {
+  return new Promise((resolve, reject) => {
+    const res = {
+      statusCode: 0,
+      headers: {},
+      setHeader(key, value) { this.headers[key] = value; },
+      end(body) {
+        const text = Buffer.isBuffer(body) ? body.toString('utf8') : (body == null ? '' : String(body));
+        resolve({status: this.statusCode, headers: this.headers, body: text});
+      },
+    };
+    Promise.resolve(handler({method, url, headers}, res)).catch(reject);
+  });
+}
+
 function request(port, urlPath, headers) {
   return new Promise((resolve, reject) => {
     const req = http.request({hostname: '127.0.0.1', port, path: urlPath, method: 'GET', headers}, res => {
@@ -199,20 +214,44 @@ test('homepage Person JSON-LD description matches the visible hero', () => {
   }
 });
 
-test('routing middleware is Node.js and the static build does not publish it', async () => {
-  const middleware = fs.readFileSync(path.join(root, 'middleware.mjs'), 'utf8');
-  assert.match(middleware, /runtime:\s*'nodejs'/);
-  assert.equal(/runtime:\s*['"]edge['"]/.test(middleware), false);
-  assert.match(middleware, /from '@vercel\/functions'/);
+test('markdown negotiation is a Node function rewrite, not an unregistered .mjs middleware', async () => {
+  assert.equal(fs.existsSync(path.join(root, 'middleware.mjs')), false);
+  assert.equal(fs.existsSync(path.join(root, 'proxy.js')), false);
   const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
   assert.equal(vercel.proxy, undefined);
   assert.equal(/edge/.test(JSON.stringify(vercel)), false);
   assert.equal(vercel.functions['api/enquiry.js'].maxDuration, 10);
-  assert.equal(vercel.rewrites[0].source, '/decision-evaluator');
-  assert.equal(vercel.rewrites[0].destination, '/decision-evaluator/index.html');
+  assert.equal(vercel.functions['api/markdown.js'].includeFiles, 'lib/**');
+  const markdownRewrite = vercel.rewrites.find(rule => rule.destination === '/api/markdown/$1');
+  assert.ok(markdownRewrite);
+  assert.equal(markdownRewrite.has[0].key, 'accept');
+  assert.match(markdownRewrite.has[0].value, /text\/markdown/);
+  assert.equal(vercel.rewrites.at(-1).source, '/decision-evaluator');
+  assert.equal(vercel.headers[0].headers[0].key, 'Vary');
+  assert.equal(vercel.headers[0].headers[0].value, 'Accept');
+  const {requestPath} = require('./api/markdown.js');
+  assert.equal(requestPath('/api/markdown'), '/');
+  assert.equal(requestPath('/api/markdown/work/'), '/work/');
+  assert.equal(requestPath('/api/markdown/some-path-that-does-not-exist'), '/some-path-that-does-not-exist');
+  const handler = require('./api/markdown.js');
+  const {negotiate, manifest} = await load();
+  const home = await invoke(handler, {url: '/api/markdown', headers: {accept: 'text/markdown'}});
+  assert.equal(home.status, 200);
+  assert.equal(home.headers['Content-Type'], 'text/markdown; charset=utf-8');
+  assert.equal(home.headers.Vary, 'Accept');
+  assert.match(home.body, /# Raghvendra Singh helps product teams/);
+  const html = await invoke(handler, {url: '/api/markdown', headers: {accept: 'text/html'}});
+  assert.equal(html.status, 200);
+  assert.equal(html.headers['Content-Type'], 'text/html; charset=utf-8');
+  assert.equal(html.body, manifest.pages['/'].html);
+  const missing = await invoke(handler, {url: '/api/markdown/some-path-that-does-not-exist', headers: {accept: 'text/markdown'}});
+  assert.equal(missing.status, 404);
+  assert.match(missing.headers['Content-Type'], /^text\/markdown/);
+  assert.match(missing.body, /\/llms\.txt/);
+  assert.equal(negotiate.preferredType('text/markdown'), 'text/markdown');
   const {tree} = await load();
   const files = await tree.walkPublic(root);
-  assert.equal(files.includes('middleware.mjs'), false);
+  assert.equal(files.includes('api/markdown.js'), false);
   assert.equal(files.includes('lib/agent-manifest.mjs'), false);
   assert.equal(files.includes('api/enquiry.js'), false);
   assert.equal(files.includes('index.html'), true);
