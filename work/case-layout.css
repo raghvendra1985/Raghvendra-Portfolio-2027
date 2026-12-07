@@ -161,6 +161,30 @@
   color: #ffffff !important;
 }
 
+/* Brand block. Chrome uses case tokens (they flip in dark mode). Swatch fills are the client colours, inside the chip only. */
+.case-layout .case-swatches{list-style:none;padding:0;margin:28px 0 8px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.case-layout .case-swatches li{display:flex;gap:14px;align-items:center;max-width:none;margin:0;padding:14px;background:var(--case-tint);border:1px solid var(--case-line);border-radius:var(--case-r)}
+.case-swatch{flex:0 0 56px;width:56px;height:56px;border-radius:12px;border:1px solid var(--case-line)}
+.case-layout .case-swatch-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.case-layout .case-swatch-meta strong{color:var(--case-ink);font-weight:650}
+.case-layout .case-swatch-meta span{color:var(--case-muted);font-size:.9rem}
+.case-layout .case-type{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:28px 0 8px}
+.case-layout .case-type>div{background:var(--case-tint);border:1px solid var(--case-line);border-radius:var(--case-r);padding:16px 18px;max-width:none}
+.case-layout .case-type dd{margin:4px 0 0}
+.case-layout .case-observed{margin-top:20px;padding:22px 24px;border:1px solid var(--case-line);border-radius:var(--case-r);background:var(--case-tint)}
+.case-layout .case-observed h3{margin-top:0}
+.case-layout .case-observed ul{margin:0;padding-left:1.2em}
+.case-layout .case-observed li{margin:0 0 10px}
+.case-layout .case-frame-note{margin:12px 6px 4px;font-size:.9rem;color:var(--case-muted);line-height:1.5}
+.case-layout .case-gallery figure.case-shot-natural>div,
+.case-layout .case-gallery figure.case-shot-natural>div>div,
+.case-layout .case-gallery figure.case-shot-natural>div>div>a,
+.case-layout .case-gallery figure.case-shot-natural .case-image{aspect-ratio:auto;height:auto}
+.case-layout .case-gallery figure.case-shot-natural img{width:100%;height:auto;object-fit:contain}
+.case-layout .case-gallery figure.case-mark .case-image,
+.case-layout .case-gallery figure.case-mark>div{background:#F8F4ED}
+.case-layout .case-gallery figure.case-mark .case-image{display:flex;align-items:center;justify-content:center}
+.case-layout .case-gallery figure.case-mark img{width:auto;height:68%;max-width:42%;object-fit:contain}
 /* Full-width case figures, tile states, sitemap, in-frame colour specimen */
 .case-layout .case-figures{display:grid;gap:clamp(16px,2.5vw,28px);margin-top:8px}
 .case-layout .case-figure{margin:0;max-width:100%;min-width:0}
