@@ -221,3 +221,10 @@
 .case-layout .case-frame .case-swatch-grey{background:#80868B}
 .case-layout .case-frame .case-swatch-ink{background:#4A4A4A}
 .case-layout .case-frame .case-swatch-foot{background:#F0F5F5}
+/* Narrow boards and a phone row that stays at or under the native 390 px width. */
+.case-layout .case-journey,.case-layout .case-board{max-width:720px;margin-inline:auto}
+.case-layout .case-journey img,.case-layout .case-board img{width:100%;height:auto}
+.case-layout .case-phones{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px;margin-top:16px}
+.case-layout .case-phones figure{margin:0;width:min(100%,200px);max-width:390px;min-width:0}
+.case-layout .case-phones .case-frame{padding:8px}
+.case-layout .case-phones img{width:100%;max-width:390px;height:auto}
