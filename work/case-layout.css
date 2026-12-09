@@ -221,3 +221,19 @@
 .case-layout .case-frame .case-swatch-grey{background:#80868B}
 .case-layout .case-frame .case-swatch-ink{background:#4A4A4A}
 .case-layout .case-frame .case-swatch-foot{background:#F0F5F5}
+
+/* Sagacito: wide frames, two-up pairs, and scrollable boards. No new colours. */
+.case-layout.case-sagacito .case-meta{grid-template-columns:1fr}
+@media(min-width:701px){.case-layout.case-sagacito .case-meta{grid-template-columns:1fr 1fr}}
+.case-layout.case-sagacito .case-frame-pair{display:grid;gap:clamp(16px,2.5vw,28px);min-width:0}
+@media(min-width:960px){.case-layout.case-sagacito .case-frame-pair{grid-template-columns:1fr 1fr}}
+.case-layout.case-sagacito .case-frame-pair .case-frame,
+.case-layout.case-sagacito .case-figure{min-width:0;max-width:100%}
+.case-layout.case-sagacito .case-figure>figcaption{padding:12px 6px 4px}
+.case-layout.case-sagacito .case-sample-note{display:block;margin-top:6px;font-size:.8rem}
+.case-layout.case-sagacito .case-proto{margin:0 0 28px}
+.case-layout.case-sagacito .case-frame-scroll{max-height:min(70vh,640px);overflow:auto;border-radius:14px;overscroll-behavior:contain}
+.case-layout.case-sagacito .case-frame-scroll:focus-visible{outline:3px solid var(--case-blue);outline-offset:2px}
+.case-layout.case-sagacito .case-frame img,
+.case-layout.case-sagacito .case-frame-scroll img,
+.case-layout.case-sagacito .case-figure img{max-width:100%;height:auto}
