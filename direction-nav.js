@@ -20,6 +20,7 @@
     { href: '/work/pacific-design-house/', title: 'Ethical garment manufacturing, on the web', thumb: '/assets/work/pacific-design-house/cover-card.webp' },
     { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/cover-card.webp' },
     { href: '/work/shuttl/', title: 'An end-to-end design system for urban mobility at scale', thumb: '/assets/work/shuttl/cover-card.webp' },
+    { href: '/work/udbodhan/', title: 'Redesigning the Udbodhan website: a magazine, a book shop and a heritage site', thumb: '/assets/work/udbodhan/cover-card.webp' },
     { href: '/work/urban-prakriti/', title: 'A health brand for city residents, built as a founder', thumb: '/assets/work/urban-prakriti/cover-card.webp' },
     { href: '/work/verizon/', title: 'Turnkey digital signage across distributed locations', thumb: '/assets/work/verizon/gallery-01.svg' },
     { href: '/work/viralops/', title: 'Redesigning the ViralOps website as a gateway to four verticals', thumb: '/assets/work/viralops/cover-card.webp' },
