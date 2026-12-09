@@ -270,6 +270,8 @@
   .case-udbodhan .udb-laptop,.case-udbodhan .udb-handset{width:100%;flex-basis:auto}
   .case-udbodhan .udb-handset{max-width:280px}
 }
+.case-udbodhan .udb-source{margin:14px 0 0;font-size:.85rem;color:var(--case-muted)}
+.case-udbodhan .udb-before-phones{grid-template-columns:repeat(2,minmax(0,190px));justify-content:center;margin-top:22px}
 @media(prefers-reduced-motion:reduce){
   .case-udbodhan .udb-stage,
   .case-udbodhan .udb-play,
