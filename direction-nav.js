@@ -16,13 +16,13 @@
     { href: '/work/growing-with-kid/', title: 'Small moments. Big yaadein.', thumb: '/assets/work/growing-with-kid/cover-card.webp' },
     { href: '/work/hempel/', title: 'Workshop insights into digitized coatings procurement', thumb: '/assets/work/hempel/gallery-01.svg' },
     { href: '/work/nye/', title: 'A shared design language for payments, banking and investments', thumb: '/assets/work/nye/cover-card.webp' },
-    { href: '/work/obzrv/', title: 'A real-time F&B analytics MVP for the Gulf', thumb: '/assets/work/obzrv/gallery-01.svg' },
+    { href: '/work/obzrv/', title: 'A real-time F&B analytics MVP for the Gulf', thumb: '/assets/work/obzrv/cover-card.webp' },
     { href: '/work/pacific-design-house/', title: 'Ethical garment manufacturing, on the web', thumb: '/assets/work/pacific-design-house/cover-card.webp' },
-    { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/gallery-01.svg' },
+    { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/cover-card.webp' },
     { href: '/work/shuttl/', title: 'An end-to-end design system for urban mobility at scale', thumb: '/assets/work/shuttl/cover-card.webp' },
     { href: '/work/urban-prakriti/', title: 'A health brand for city residents, built as a founder', thumb: '/assets/work/urban-prakriti/cover-card.webp' },
     { href: '/work/verizon/', title: 'Turnkey digital signage across distributed locations', thumb: '/assets/work/verizon/gallery-01.svg' },
-    { href: '/work/viralops/', title: 'Dual-product web redesign under ambiguous scope', thumb: '/assets/work/viralops/gallery-01.svg' },
+    { href: '/work/viralops/', title: 'Dual-product web redesign under ambiguous scope', thumb: '/assets/work/viralops/cover-card.webp' },
     { href: '/work/strike-money/', title: 'Strike Money — design system and trading product UI', thumb: '/assets/work/strike-money/cover-card.webp' }
   ];
 
