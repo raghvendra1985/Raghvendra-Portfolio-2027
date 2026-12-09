@@ -16,7 +16,7 @@
     { href: '/work/growing-with-kid/', title: 'Small moments. Big yaadein.', thumb: '/assets/work/growing-with-kid/cover.png' },
     { href: '/work/hempel/', title: 'Workshop insights into digitized coatings procurement', thumb: '/assets/work/hempel/gallery-01.svg' },
     { href: '/work/nye/', title: 'A shared design language for payments, banking and investments', thumb: '/assets/work/nye/landing-entry.jpg' },
-    { href: '/work/obzrv/', title: 'Obzrv: a production-ready design system and screens for food-delivery market intelligence', thumb: '/assets/work/obzrv/cover.webp' },
+    { href: '/work/obzrv/', title: 'Obzrv: a production-ready design system and screens for food-delivery market intelligence', thumb: '/assets/work/obzrv/cover-card.webp' },
     { href: '/work/pacific-design-house/', title: 'Ethical garment manufacturing, on the web', thumb: '/assets/work/pacific-design-house/website-home-hero.webp' },
     { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/gallery-01.svg' },
     { href: '/work/shuttl/', title: 'An end-to-end design system for urban mobility at scale', thumb: '/assets/work/shuttl/cover.webp' },
