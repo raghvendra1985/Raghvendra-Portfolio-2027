@@ -18,7 +18,7 @@
     { href: '/work/nye/', title: 'A shared design language for payments, banking and investments', thumb: '/assets/work/nye/landing-entry.jpg' },
     { href: '/work/obzrv/', title: 'Obzrv: a production-ready design system and screens for food-delivery market intelligence', thumb: '/assets/work/obzrv/cover-card.webp' },
     { href: '/work/pacific-design-house/', title: 'Ethical garment manufacturing, on the web', thumb: '/assets/work/pacific-design-house/website-home-hero.webp' },
-    { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/gallery-01.svg' },
+    { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/cover-card.webp' },
     { href: '/work/shuttl/', title: 'An end-to-end design system for urban mobility at scale', thumb: '/assets/work/shuttl/cover.webp' },
     { href: '/work/urban-prakriti/', title: 'A health brand for city residents, built as a founder', thumb: '/assets/work/urban-prakriti/live-home-hero.webp' },
     { href: '/work/verizon/', title: 'Turnkey digital signage across distributed locations', thumb: '/assets/work/verizon/gallery-01.svg' },
