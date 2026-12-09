@@ -257,7 +257,7 @@ test('mega menu groups keep every existing destination and the published pilot l
   assert.equal(dn.SYSTEMS.some(function (item) { return item.href === '/tools/design-detective/' && item.groups.length === 0; }), true);
 
   assert.equal(dn.MENUS.work.featured.href, '/work/nye-team/');
-  assert.match(dn.MENUS.work.featured.image, /nye-team\/multi-device-cover\.png$/);
+  assert.match(dn.MENUS.work.featured.image, /nye-team\/cover-card\.webp$/);
   assert.match(dn.MENUS.work.intro, /product design leadership, enterprise systems, and founder-built products/);
   assert.equal(dn.MENUS.knowledge.featured.buy.href, 'https://rzp.io/rzp/O9NhPGpb');
   assert.equal(dn.MENUS.systems.featured.buy.href, 'https://rzp.io/rzp/O9NhPGpb');
