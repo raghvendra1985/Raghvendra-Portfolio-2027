@@ -7,23 +7,23 @@
 
   var WORK = [
     { href: '/work/', title: 'All selected work', thumb: '/assets/covers/nav/all-work.png' },
-    { href: '/work/nye-team/', title: 'Building the NYE design org: nine hires, one design language, three platforms in fourteen months', thumb: '/assets/work/nye-team/multi-device-cover.png' },
-    { href: '/work/crowley/', title: 'Unifying freight quoting across a fragmented supply chain', thumb: '/assets/work/crowley/cover.webp' },
-    { href: '/work/gwk-ghostwriter/', title: 'A personal AI LinkedIn studio — memory, voice, and a research-to-post workflow', thumb: '/assets/work/gwk-ghostwriter/cover.png' },
-    { href: '/work/2886/', title: 'Craft technique, modern cut', thumb: '/assets/work/2886/live-home-hero.webp' },
+    { href: '/work/nye-team/', title: 'Building the NYE design org: nine hires, one design language, three platforms in fourteen months', thumb: '/assets/work/nye-team/cover-card.webp' },
+    { href: '/work/crowley/', title: 'Unifying freight quoting across a fragmented supply chain', thumb: '/assets/work/crowley/cover-card.webp' },
+    { href: '/work/gwk-ghostwriter/', title: 'A personal AI LinkedIn studio — memory, voice, and a research-to-post workflow', thumb: '/assets/work/gwk-ghostwriter/cover-card.webp' },
+    { href: '/work/2886/', title: 'Craft technique, modern cut', thumb: '/assets/work/2886/cover-card.webp' },
     { href: '/work/bolo-buddy/', title: 'Culturally rooted bedtime stories for Indian children', thumb: '/assets/work/bolo-buddy/cover.png' },
     { href: '/work/eqty/', title: 'A modular fintech operating system, from strategy to architecture', thumb: '/assets/work/eqty/gallery-01.svg' },
-    { href: '/work/growing-with-kid/', title: 'Small moments. Big yaadein.', thumb: '/assets/work/growing-with-kid/cover.png' },
+    { href: '/work/growing-with-kid/', title: 'Small moments. Big yaadein.', thumb: '/assets/work/growing-with-kid/cover-card.webp' },
     { href: '/work/hempel/', title: 'Workshop insights into digitized coatings procurement', thumb: '/assets/work/hempel/gallery-01.svg' },
-    { href: '/work/nye/', title: 'A shared design language for payments, banking and investments', thumb: '/assets/work/nye/landing-entry.jpg' },
-    { href: '/work/obzrv/', title: 'A real-time F&B analytics MVP for the Gulf', thumb: '/assets/work/obzrv/gallery-01.svg' },
-    { href: '/work/pacific-design-house/', title: 'Ethical garment manufacturing, on the web', thumb: '/assets/work/pacific-design-house/website-home-hero.webp' },
-    { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/gallery-01.svg' },
-    { href: '/work/shuttl/', title: 'An end-to-end design system for urban mobility at scale', thumb: '/assets/work/shuttl/cover.webp' },
-    { href: '/work/urban-prakriti/', title: 'A health brand for city residents, built as a founder', thumb: '/assets/work/urban-prakriti/live-home-hero.webp' },
+    { href: '/work/nye/', title: 'A shared design language for payments, banking and investments', thumb: '/assets/work/nye/cover-card.webp' },
+    { href: '/work/obzrv/', title: 'A real-time F&B analytics MVP for the Gulf', thumb: '/assets/work/obzrv/cover-card.webp' },
+    { href: '/work/pacific-design-house/', title: 'Ethical garment manufacturing, on the web', thumb: '/assets/work/pacific-design-house/cover-card.webp' },
+    { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/cover-card.webp' },
+    { href: '/work/shuttl/', title: 'An end-to-end design system for urban mobility at scale', thumb: '/assets/work/shuttl/cover-card.webp' },
+    { href: '/work/urban-prakriti/', title: 'A health brand for city residents, built as a founder', thumb: '/assets/work/urban-prakriti/cover-card.webp' },
     { href: '/work/verizon/', title: 'Turnkey digital signage across distributed locations', thumb: '/assets/work/verizon/gallery-01.svg' },
-    { href: '/work/viralops/', title: 'Dual-product web redesign under ambiguous scope', thumb: '/assets/work/viralops/gallery-01.svg' },
-    { href: '/work/strike-money/', title: 'Strike Money — design system and trading product UI', thumb: '/assets/work/strike-money/07-ds-cover.png' }
+    { href: '/work/viralops/', title: 'Dual-product web redesign under ambiguous scope', thumb: '/assets/work/viralops/cover-card.webp' },
+    { href: '/work/strike-money/', title: 'Strike Money — design system and trading product UI', thumb: '/assets/work/strike-money/cover-card.webp' }
   ];
 
   var KNOWLEDGE = [
