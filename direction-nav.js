@@ -22,7 +22,7 @@
     { href: '/work/shuttl/', title: 'An end-to-end design system for urban mobility at scale', thumb: '/assets/work/shuttl/cover.webp' },
     { href: '/work/urban-prakriti/', title: 'A health brand for city residents, built as a founder', thumb: '/assets/work/urban-prakriti/live-home-hero.webp' },
     { href: '/work/verizon/', title: 'Turnkey digital signage across distributed locations', thumb: '/assets/work/verizon/gallery-01.svg' },
-    { href: '/work/viralops/', title: 'Redesigning the ViralOps website as a gateway to four verticals', thumb: '/assets/work/viralops/cover.webp' },
+    { href: '/work/viralops/', title: 'Redesigning the ViralOps website as a gateway to four verticals', thumb: '/assets/work/viralops/cover-card.webp' },
     { href: '/work/strike-money/', title: 'Strike Money — design system and trading product UI', thumb: '/assets/work/strike-money/07-ds-cover.png' }
   ];
 
