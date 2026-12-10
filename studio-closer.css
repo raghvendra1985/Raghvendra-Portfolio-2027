@@ -16,13 +16,15 @@
 
 .studio-closer .footer-logo {
   display: block;
-  width: min(100%, 920px);
+  width: fit-content;
+  max-width: 100%;
   margin: 0 0 clamp(28px, 4vw, 48px);
 }
 
 .studio-closer .footer-logo img {
   display: block;
-  width: 100%;
+  width: 240px;
+  max-width: 100%;
   height: auto;
 }
 

@@ -175,10 +175,6 @@ html[data-theme="dark"] footer.centered-footer {
 html[data-theme="dark"] .centered-footer .footer-bottom,
 html[data-theme="dark"] footer { border-color: #2A2D34; }
 
-html[data-theme="dark"] .centered-footer .footer-logo img {
-    content: url("/assets/logo-footer-transparent.png");
-    filter: brightness(0) invert(0.96);
-  }
 
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,

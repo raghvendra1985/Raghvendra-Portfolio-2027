@@ -24,13 +24,16 @@
     const zenBtn = tools.querySelector('.rs-zen');
     const themeBtn = tools.querySelector('.rs-theme');
     function logo(next) {
-      const img = doc.querySelector('.hn-logo');
-      if (!img) return;
-      const narrow = win.matchMedia('(max-width: 600px)').matches;
-      img.src = next === 'dark'
-        ? (narrow ? '/assets/logo-et-c-mobile-dark.svg' : '/assets/logo-et-c-dark.svg')
-        : (narrow ? '/assets/logo-et-c-mobile.svg' : '/assets/logo-et-c-light.svg');
-      doc.querySelectorAll('source[media*="prefers-color-scheme: dark"]').forEach(function (node) { node.remove(); });
+      const src = next === 'dark'
+        ? '/assets/logo-elevate-thrive-dark.svg'
+        : '/assets/logo-elevate-thrive-light.svg';
+      doc.querySelectorAll('.hn-logo, .centered-footer .footer-logo img').forEach(function (img) {
+        img.src = src;
+        const picture = img.parentElement;
+        if (picture && picture.tagName === 'PICTURE') {
+          picture.querySelectorAll('source').forEach(function (node) { node.remove(); });
+        }
+      });
     }
     function paintTheme(next, store) {
       theme = themeFromStorage(next);

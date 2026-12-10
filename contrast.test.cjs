@@ -23,6 +23,8 @@ test('dark palette text clears WCAG and the footer logo is not a white slab', ()
   assert.ok(contrast('#ffe100', '#111214') >= 3);
   const css = fs.readFileSync(path.join(__dirname, 'dark-mode.css'), 'utf8');
   assert.match(css, /html\[data-theme="dark"\] \.teaching-lead/);
-  assert.match(css, /logo-footer-transparent\.png/);
-  assert.doesNotMatch(css, /brightness\(0\) invert\(0\.95\)/);
+  assert.doesNotMatch(css, /logo-footer-transparent\.png/);
+  assert.doesNotMatch(css, /brightness\(0\) invert/);
+  const theme = fs.readFileSync(path.join(__dirname, 'theme.js'), 'utf8');
+  assert.match(theme, /logo-elevate-thrive-dark\.svg/);
 });

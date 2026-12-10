@@ -105,13 +105,6 @@ if (brief) {
   }
 }
 if (typeof document.createElement === 'function') {
-  const utilities = document.querySelector('.footer-utilities');
-  if (utilities && !utilities.querySelector('a[href="/privacy/"]')) {
-    const privacy = document.createElement('a');
-    privacy.href = '/privacy/';
-    privacy.textContent = 'Privacy';
-    utilities.prepend(privacy);
-  }
   if (document.head && !document.querySelector('script[data-analytics="vercel"]')) {
     const queue = document.createElement('script');
     queue.dataset.analytics = 'vercel';

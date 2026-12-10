@@ -85,7 +85,7 @@ test('the services form has an optional phone, three unticked consents, and a pr
     const field = html.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0];
     assert.equal(field.includes('checked'), false, name);
   }
-  assert.match(html, /href="\/privacy\/"/);
+  assert.equal(html.includes('href="/privacy/"'), false);
 });
 
 test('privacy, robots, sitemap, and llms.txt are public drafts without invented claims', () => {
@@ -96,13 +96,14 @@ test('privacy, robots, sitemap, and llms.txt are public drafts without invented 
   const robots = fs.readFileSync(__dirname + '/robots.txt', 'utf8');
   assert.match(robots, /Sitemap: https:\/\/www\.raghvendrasingh\.com\/sitemap\.xml/);
   const sitemap = fs.readFileSync(__dirname + '/sitemap.xml', 'utf8');
-  for (const path of ['/', '/work/', '/services/', '/about/', '/learning/', '/newsletter/', '/resources/', '/tools/', '/privacy/']) {
+  for (const path of ['/', '/work/', '/services/', '/about/', '/learning/', '/newsletter/', '/resources/', '/tools/']) {
     assert.match(sitemap, new RegExp('https://www\\.raghvendrasingh\\.com' + path.replace(/[/?]/g, '\\$&')));
   }
+  assert.equal(sitemap.includes('https://www.raghvendrasingh.com/privacy/'), false);
   const llms = fs.readFileSync(__dirname + '/llms.txt', 'utf8');
   assert.match(llms, /hello@raghvendrasingh\.com/);
   assert.match(llms, /https:\/\/www\.raghvendrasingh\.com\/cv\.pdf/);
-  assert.match(llms, /Privacy/);
+  assert.equal(llms.includes('/privacy/'), false);
   const site = fs.readFileSync(__dirname + '/site.js', 'utf8');
   assert.match(site, /\/_vercel\/insights\/script\.js/);
   assert.equal(site.includes('googletagmanager'), false);

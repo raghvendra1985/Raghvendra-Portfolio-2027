@@ -295,6 +295,6 @@ test('every shared header loads the direction nav and the logo svgs are untouche
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, /\/direction-nav\.css/);
     assert.match(html, /\/direction-nav\.js/);
-    assert.match(html, /logo-et-c-light\.svg/);
+    assert.match(html, /logo-elevate-thrive-light\.svg/);
   });
 });

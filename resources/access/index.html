@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><script>try{document.documentElement.dataset.theme=localStorage.getItem("rs_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<head><script>try{document.documentElement.dataset.theme=localStorage.getItem("rs_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}
+document.addEventListener("DOMContentLoaded",function(){var src=document.documentElement.dataset.theme==="dark"?"/assets/logo-elevate-thrive-dark.svg":"/assets/logo-elevate-thrive-light.svg";document.querySelectorAll(".hn-logo, .centered-footer .footer-logo img").forEach(function(img){img.src=src;});});</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Your Toolkit Access &amp; Receipt — Elevate Thrive</title>
@@ -163,10 +164,7 @@
     <div class="hn-inner">
       <a href="/" class="hn-identity" aria-label="Elevate Thrive by Raghvendra Singh">
         <picture>
-          <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="/assets/logo-et-c-mobile-dark.svg">
-          <source media="(prefers-color-scheme: dark)" srcset="/assets/logo-et-c-dark.svg">
-          <source media="(max-width: 600px)" srcset="/assets/logo-et-c-mobile.svg">
-          <img class="hn-logo" src="/assets/logo-et-c-light.svg" alt="Elevate Thrive by Raghvendra Singh" width="212" height="51">
+          <img class="hn-logo" src="/assets/logo-elevate-thrive-light.svg" alt="Elevate Thrive by Raghvendra Singh" width="212" height="51">
         </picture>
       </a>
 
@@ -217,10 +215,10 @@
   <footer class="centered-footer">
     <div class="footer-inner">
       <a class="brand footer-logo" href="/" aria-label="Elevate Thrive home">
-        <img src="/assets/logo-footer-final.png" alt="ElevateThrive Consulting" width="1356" height="300" loading="lazy">
+        <img src="/assets/logo-elevate-thrive-light.svg" alt="Elevate Thrive by Raghvendra Singh" width="212" height="51" loading="lazy">
       </a>
       <div class="footer-bottom">
-        <small>© 2026 Elevate Thrive Consulting</small>
+        <small>© 2026 Elevate Thrive</small>
         <div class="footer-utilities">
           <a href="#top">Back to top ↑</a>
         </div>

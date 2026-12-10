@@ -29,7 +29,6 @@ How an agent should act:
 - [Studio tools](https://www.raghvendrasingh.com/tools/): Free in-browser practice tools. No account.
 - [Product Decision Evaluator](https://www.raghvendrasingh.com/decision-evaluator/): Product site, separate from the studio tool at /tools/decision-evaluator/. Sample review, feedback, and the product privacy note are linked from that page.
 - [Free Decision Evaluator](https://www.raghvendrasingh.com/tools/decision-evaluator/): In-browser practice. Entries stay on the page until downloaded.
-- [Privacy](https://www.raghvendrasingh.com/privacy/): Draft privacy note for the enquiry form. Not legal advice.
 
 ## Discovery
 

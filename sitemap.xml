@@ -2,20 +2,73 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.raghvendrasingh.com/</loc></url>
   <url><loc>https://www.raghvendrasingh.com/llms.txt</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/work/</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/work/ottara/</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/services/</loc></url>
   <url><loc>https://www.raghvendrasingh.com/about/</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/learning/</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/newsletter/</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/resources/</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/resources/access/</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/tools/</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/tools/ai-readiness-scorecard/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/assets/_backup-nye-app-figma-20261104-142130/nye-team-index.html</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/assets/_backup-nye-app-figma-20261104-142130/services-index.html</loc></url>
   <url><loc>https://www.raghvendrasingh.com/decision-evaluator/</loc></url>
   <url><loc>https://www.raghvendrasingh.com/decision-evaluator/decision-evaluator.html</loc></url>
   <url><loc>https://www.raghvendrasingh.com/decision-evaluator/feedback.html</loc></url>
   <url><loc>https://www.raghvendrasingh.com/decision-evaluator/privacy.html</loc></url>
   <url><loc>https://www.raghvendrasingh.com/decision-evaluator/ten-heuristic-evaluation.html</loc></url>
-  <url><loc>https://www.raghvendrasingh.com/privacy/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/learning/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/better-decisions-practical-progress/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/choose-the-right-workflow/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/notes/ai-products-earn-trust/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/notes/building-growing-with-kid/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/notes/critique-system/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/notes/operating-model-invisible/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/notes/stop-designing-screens/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/newsletter/notes/teaching-design-through-decisions/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/access/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/ai-opportunity-audit/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/ai-workflow-starter-kit/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/concept-design-workshop/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/data-visualisation-workshop/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/design-elective-workshop/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/design-process-workshop/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/design-thinking-workshop/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/game-design-workshop/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/portfolio-development-workshop/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/product-decision-canvas/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/review/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/resources/ux-ui-design-workshop/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/services/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/100-design-prompts/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/ai-readiness-scorecard/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/brief-me/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/crit-card/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/decision-evaluator/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/design-dare/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/design-detective/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/design-entrance-simulator/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/design-iq/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/design-roulette/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/idea-gym/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/jury-me/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/portfolio-roast/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/sketch-roulette/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/tools/what-should-i-design/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/2886/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/bolo-buddy/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/crowley/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/eqty/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/growing-with-kid/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/gwk-ghostwriter/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/hempel/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/nye-team/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/nye/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/obzrv/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/ottara/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/pacific-design-house/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/sagacito/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/shuttl/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/strike-money/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/udbodhan/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/urban-prakriti/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/verizon/</loc></url>
+  <url><loc>https://www.raghvendrasingh.com/work/viralops/</loc></url>
 </urlset>
