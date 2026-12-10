@@ -42,7 +42,7 @@ test('the product site is public and the studio tool is unchanged', () => {
   assert.equal(home.includes('class="btn-cobalt">Start the pilot'), false);
   assert.equal(home.includes('XMBzdzwk'), false);
   assert.equal(home.includes('hx-eval-widget'), false);
-  assert.match(home, /View all 17 projects/);
+  assert.match(home, /View all 19 projects/);
   assert.equal(read(path.join(root, 'navigation.js')).includes('/decision-evaluator'), false);
   assert.equal(read(path.join(root, 'privacy/index.html')).includes('Decision Evaluator'), false);
 });

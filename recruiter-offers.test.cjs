@@ -77,6 +77,6 @@ test('the services page lists every published case study', () => {
   const expected = [...work.matchAll(/href="(\/work\/[a-z0-9-]+\/)"/g)].map((match) => match[1]);
   const listed = [...section.matchAll(/href="(\/work\/[a-z0-9-]+\/)"/g)].map((match) => match[1]);
   assert.deepEqual(listed, expected);
-  assert.equal(listed.length, 17);
+  assert.equal(listed.length, 19);
   assert.equal(section.includes('Selected practice'), false);
 });
