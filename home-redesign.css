@@ -915,3 +915,78 @@ html:not([data-theme="dark"]) .hx-persona-link { text-decoration: underline; tex
   .hx-h1-intro { font-size: clamp(1.65rem, 7.4vw, 2rem); }
   .footer-wordmark .hn-name { font-size: 22px; }
 }
+
+/* Leadership, client process, and AI workflow. Reuses the home type and charcoal pair. */
+.hx-practice { padding: 36px 0 8px; }
+.hx-practice .hx-work-header { margin-bottom: 22px; }
+.hx-practice .hx-work-desc { max-width: 62ch; font-size: 15px; line-height: 1.5; }
+.hx-practice-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  counter-reset: practice;
+}
+.hx-practice-grid li {
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--white);
+  color: var(--ink);
+}
+.hx-practice-grid h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.hx-practice-grid h3::before {
+  counter-increment: practice;
+  content: counter(practice, decimal-leading-zero);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  color: #111214;
+  background: #ffe100;
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+.hx-practice-grid p {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.hx-practice-note {
+  margin: 16px 0 0;
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.hx-practice-note a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: #ffe100;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
+}
+@media (min-width: 900px) {
+  .hx-practice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+html[data-theme="dark"] .hx-practice .hx-work-h2,
+html[data-theme="dark"] .hx-practice-grid h3,
+html[data-theme="dark"] .hx-practice-note { color: #F5F5F7; }
+html[data-theme="dark"] .hx-practice .hx-work-desc,
+html[data-theme="dark"] .hx-practice-grid p { color: #A9AEB8; }
+html[data-theme="dark"] .hx-practice-grid li { background: #1B1D22; border-color: #2A2D34; }
