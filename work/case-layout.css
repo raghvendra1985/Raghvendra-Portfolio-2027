@@ -228,3 +228,10 @@
 .case-layout .case-phones figure{margin:0;width:min(100%,200px);max-width:390px;min-width:0}
 .case-layout .case-phones .case-frame{padding:8px}
 .case-layout .case-phones img{width:100%;max-width:390px;height:auto}
+/* Text sitemap beside a diagram; wireframes under a full-width tile */
+.case-layout .case-split{display:grid;gap:clamp(20px,3vw,36px);align-items:start}
+@media(min-width:900px){.case-layout .case-split{grid-template-columns:minmax(14rem,22rem) minmax(0,1fr)}}
+.case-layout .case-split .case-figure{margin:0}
+.case-layout .case-wire{display:grid;gap:clamp(16px,2.5vw,28px);margin-top:8px}
+@media(min-width:700px){.case-layout .case-dcards.case-quad{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.case-layout .case-wire{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.case-layout .case-wire .case-span{grid-column:1/-1}}
