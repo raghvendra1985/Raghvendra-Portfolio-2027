@@ -5,61 +5,144 @@
   var SPY_ROOT_MARGIN = '-45% 0px -45% 0px';
   var HOME_LABELS = { work: 'Work', offer: 'Pilot', teaching: 'Teaching', about: 'About', contact: 'Contact' };
 
+  /* Work groups come from the work-index lede and the card roles.
+     Product leadership: Senior Manager, Lead UX, Senior Product Designer, Founding Design Partner.
+     Enterprise systems: Staff Design Consultant (Crowley and Verizon are the Nagarro enterprise work; Hempel shares that role).
+     Founder-built: Founder, Cofounder, Solo founder.
+     Freelance & independent: Designer and Freelance designer. */
+  var WORK_GROUPS = [
+    { id: 'all', label: 'All work' },
+    { id: 'leadership', label: 'Product leadership' },
+    { id: 'enterprise', label: 'Enterprise systems' },
+    { id: 'founder', label: 'Founder-built' },
+    { id: 'independent', label: 'Freelance & independent' }
+  ];
+
   var WORK = [
     { href: '/work/', title: 'All selected work', thumb: '/assets/covers/nav/all-work.png' },
-    { href: '/work/nye-team/', title: 'Building the NYE design org: nine hires, one design language, three platforms in fourteen months', thumb: '/assets/work/nye-team/multi-device-cover.png' },
-    { href: '/work/crowley/', title: 'Unifying freight quoting across a fragmented supply chain', thumb: '/assets/work/crowley/cover.webp' },
-    { href: '/work/gwk-ghostwriter/', title: 'A personal AI LinkedIn studio — memory, voice, and a research-to-post workflow', thumb: '/assets/work/gwk-ghostwriter/cover.png' },
-    { href: '/work/2886/', title: 'Craft technique, modern cut', thumb: '/assets/work/2886/live-home-hero.webp' },
-    { href: '/work/bolo-buddy/', title: 'Culturally rooted bedtime stories for Indian children', thumb: '/assets/work/bolo-buddy/cover.png' },
-    { href: '/work/eqty/', title: 'A modular fintech operating system, from strategy to architecture', thumb: '/assets/work/eqty/gallery-01.svg' },
-    { href: '/work/growing-with-kid/', title: 'Small moments. Big yaadein.', thumb: '/assets/work/growing-with-kid/cover.png' },
-    { href: '/work/hempel/', title: 'Workshop insights into digitized coatings procurement', thumb: '/assets/work/hempel/gallery-01.svg' },
-    { href: '/work/nye/', title: 'A shared design language for payments, banking and investments', thumb: '/assets/work/nye/landing-entry.jpg' },
-    { href: '/work/obzrv/', title: 'A real-time F&B analytics MVP for the Gulf', thumb: '/assets/work/obzrv/gallery-01.svg' },
-    { href: '/work/pacific-design-house/', title: 'Ethical garment manufacturing, on the web', thumb: '/assets/work/pacific-design-house/website-home-hero.webp' },
-    { href: '/work/sagacito/', title: 'An AI-driven revenue suite for perishable media inventory', thumb: '/assets/work/sagacito/gallery-01.svg' },
-    { href: '/work/shuttl/', title: 'An end-to-end design system for urban mobility at scale', thumb: '/assets/work/shuttl/cover.webp' },
-    { href: '/work/udbodhan/', title: 'Redesigning the Udbodhan website: a magazine, a book shop and a heritage site', thumb: '/assets/work/udbodhan/cover-card.webp' },
-    { href: '/work/urban-prakriti/', title: 'A health brand for city residents, built as a founder', thumb: '/assets/work/urban-prakriti/live-home-hero.webp' },
-    { href: '/work/verizon/', title: 'Turnkey digital signage across distributed locations', thumb: '/assets/work/verizon/gallery-01.svg' },
-    { href: '/work/viralops/', title: 'Dual-product web redesign under ambiguous scope', thumb: '/assets/work/viralops/gallery-01.svg' },
-    { href: '/work/strike-money/', title: 'Strike Money — design system and trading product UI', thumb: '/assets/work/strike-money/07-ds-cover.png' }
+    { href: '/work/nye-team/', group: 'leadership', role: 'Senior Manager UX · RapiPay', title: 'Building the NYE design org: nine hires, one design language, three platforms in fourteen months', dek: 'Built the design function and unified the NYE experience across web, iOS and Android.', thumb: '/assets/work/nye-team/cover-card.webp' },
+    { href: '/work/crowley/', group: 'enterprise', role: 'Staff Design Consultant · Nagarro', title: 'Unifying freight quoting across a fragmented supply chain', dek: 'Documented a three-step freight quoting flow and its design-system patterns.', thumb: '/assets/work/crowley/cover-card.webp' },
+    { href: '/work/gwk-ghostwriter/', group: 'founder', role: 'Founder / product builder', title: 'A personal AI LinkedIn studio — memory, voice, and a research-to-post workflow', dek: 'Built a runnable research-to-post prototype with persistent voice and source handling.', thumb: '/assets/work/gwk-ghostwriter/cover-card.webp' },
+    { href: '/work/2886/', group: 'independent', role: 'Designer', title: 'Craft technique, modern cut', dek: 'Artisan-led fashion brand named after the founder’s ancestral weaving village — traditional craft with minimal modern design.', thumb: '/assets/work/2886/cover-card.webp' },
+    { href: '/work/bolo-buddy/', group: 'founder', role: 'Cofounder', title: 'Culturally rooted bedtime stories for Indian children', dek: 'Live product at bolobuddy.in for Indian families seeking culturally rooted, screen-free bedtime stories.', thumb: '/assets/work/bolo-buddy/cover.png' },
+    { href: '/work/eqty/', group: 'leadership', role: 'Founding Design Partner', title: 'A modular fintech operating system, from strategy to architecture', dek: 'Founding design partnership for a modular fintech OS — trust, workflows, and clarity across complex financial systems.', thumb: '/assets/work/eqty/gallery-01.svg' },
+    { href: '/work/growing-with-kid/', group: 'founder', role: 'Solo founder', title: 'Small moments. Big yaadein.', dek: 'Activities, stories, rituals and keepsakes for Indian families, ages 3–9.', thumb: '/assets/work/growing-with-kid/cover-card.webp' },
+    { href: '/work/hempel/', group: 'enterprise', role: 'Staff Design Consultant', title: 'Workshop insights into digitized coatings procurement', dek: 'A three-month advisory that ranked procurement friction by ROI and informed MyHempel’s core feature set.', thumb: '/assets/work/hempel/gallery-01.svg' },
+    { href: '/work/nye/', group: 'leadership', role: 'Senior Manager UX', title: 'A shared design language for payments, banking and investments', dek: 'Live product on web and stores; engagement design approach documented in portfolio screens. Less duplicated design remains an intended benefit only.', thumb: '/assets/work/nye/cover-card.webp' },
+    { href: '/work/obzrv/', group: 'independent', role: 'Freelance designer', title: 'A real-time F&B analytics MVP for the Gulf', dek: 'A working dashboard MVP for restaurants, cloud kitchens, brands, and distributors tracking live market activity.', thumb: '/assets/work/obzrv/cover-card.webp' },
+    { href: '/work/pacific-design-house/', group: 'independent', role: 'Designer', title: 'Ethical garment manufacturing, on the web', dek: 'Site for a New Delhi / Jaipur design, sourcing, and manufacturing house — 70,000+ garments a month, SEDEX-certified.', thumb: '/assets/work/pacific-design-house/cover-card.webp' },
+    { href: '/work/sagacito/', group: 'leadership', role: 'Lead UX Designer', title: 'An AI-driven revenue suite for perishable media inventory', dek: 'Ymax, Pgov, and RevX designed as one pre-sales-to-revenue pipeline for print, TV, and digital inventory.', thumb: '/assets/work/sagacito/cover-card.webp' },
+    { href: '/work/shuttl/', group: 'leadership', role: 'Lead UX Designer', title: 'An end-to-end design system for urban mobility at scale', dek: 'Rider, driver, and corporate surfaces on one system, plus the Shuttl for Enterprise website.', thumb: '/assets/work/shuttl/cover-card.webp' },
+    { href: '/work/udbodhan/', group: 'independent', role: 'Design consultant', title: 'Redesigning the Udbodhan website: a magazine, a book shop and a heritage site', dek: 'Website redesign for Udbodhan, the Ramakrishna Math magazine and publishing house: design system, desktop and mobile screens, and a clickable prototype.', thumb: '/assets/work/udbodhan/cover-card.webp' },
+    { href: '/work/urban-prakriti/', group: 'founder', role: 'Cofounder', title: 'A health brand for city residents, built as a founder', dek: 'Positioning, identity, and D2C e-commerce for plant-based superfoods with transparent sourcing.', thumb: '/assets/work/urban-prakriti/cover-card.webp' },
+    { href: '/work/verizon/', group: 'enterprise', role: 'Staff Design Consultant', title: 'Turnkey digital signage across distributed locations', dek: 'Nagarro client engagement — a compact media-player architecture and cloud portal for campaign playback across retail, transit, and campus screens without depending on site Wi-Fi.', thumb: '/assets/work/verizon/gallery-01.svg' },
+    { href: '/work/viralops/', group: 'independent', role: 'Freelance / independent designer', title: 'Redesigning the ViralOps website as a gateway to four verticals', dek: 'Website redesign for ViralOps, a hospitality-tech platform serving hotels, cinema, corporates and airlines — desktop and mobile.', thumb: '/assets/work/viralops/cover-card.webp' },
+    { href: '/work/strike-money/', group: 'leadership', role: 'Freelance Senior Product Designer', title: 'Strike Money — design system and trading product UI', dek: 'How I designed and shipped trading product UI and a reusable design system, then refined monitoring workflows after launch.', thumb: '/assets/work/strike-money/cover-card.webp' }
+  ];
+
+  /* Resource groups follow the library filters: free/paid access, and the
+     "AI & product decisions" topic versus the eight design workshops. */
+  var KNOWLEDGE_GROUPS = [
+    { id: 'all', label: 'All resources' },
+    { id: 'free', label: 'Free worksheets' },
+    { id: 'paid', label: 'Paid worksheets' },
+    { id: 'consulting', label: 'AI & product decisions' },
+    { id: 'workshops', label: 'Design workshops' }
   ];
 
   var KNOWLEDGE = [
     { href: '/resources/', title: 'All resources', thumb: '/assets/covers/nav/all-knowledge.png' },
-    { href: '/resources/ai-opportunity-audit/', title: 'AI Opportunity & Workflow Audit', thumb: '/assets/covers/knowledge/ai-opportunity-audit-thumb.png' },
-    { href: '/resources/product-decision-canvas/', title: 'Product Decision & Experiment Canvas', thumb: '/assets/covers/knowledge/product-decision-canvas-thumb.png' },
-    { href: '/resources/ai-workflow-starter-kit/', title: 'Practical AI Workflow Starter Kit', thumb: '/assets/covers/knowledge/ai-workflow-starter-kit-thumb.png' },
-    { href: '/resources/design-thinking-workshop/', title: 'Design Thinking Workshop', thumb: '/assets/covers/knowledge/design-thinking-workshop-thumb.png' },
-    { href: '/resources/design-process-workshop/', title: 'Design Process Workshop', thumb: '/assets/covers/knowledge/design-process-workshop-thumb.png' },
-    { href: '/resources/concept-design-workshop/', title: 'Concept Design Workshop', thumb: '/assets/covers/knowledge/concept-design-workshop-thumb.png' },
-    { href: '/resources/design-elective-workshop/', title: 'Design Elective Workshop', thumb: '/assets/covers/knowledge/design-elective-workshop-thumb.png' },
-    { href: '/resources/portfolio-development-workshop/', title: 'Portfolio Development Workshop', thumb: '/assets/covers/knowledge/portfolio-development-workshop-thumb.png' },
-    { href: '/resources/ux-ui-design-workshop/', title: 'UX / UI Design Workshop', thumb: '/assets/covers/knowledge/ux-ui-design-workshop-thumb.png' },
-    { href: '/resources/game-design-workshop/', title: 'Game Design Workshop', thumb: '/assets/covers/knowledge/game-design-workshop-thumb.png' },
-    { href: '/resources/data-visualisation-workshop/', title: 'Data Visualisation Workshop', thumb: '/assets/covers/knowledge/data-visualisation-workshop-thumb.png' }
+    { href: '/resources/ai-opportunity-audit/', groups: ['free', 'consulting'], title: 'AI Opportunity & Workflow Audit', dek: 'Identify one workflow worth improving.', thumb: '/assets/covers/knowledge/ai-opportunity-audit-thumb.png' },
+    { href: '/resources/product-decision-canvas/', groups: ['free', 'consulting'], title: 'Product Decision & Experiment Canvas', dek: 'Frame a problem and choose a test.', thumb: '/assets/covers/knowledge/product-decision-canvas-thumb.png' },
+    { href: '/resources/ai-workflow-starter-kit/', groups: ['paid', 'consulting'], title: 'Practical AI Workflow Starter Kit', dek: 'Build and evaluate one repeatable workflow.', thumb: '/assets/covers/knowledge/ai-workflow-starter-kit-thumb.png' },
+    { href: '/resources/design-thinking-workshop/', groups: ['free', 'workshops'], title: 'Design Thinking Workshop', dek: 'Frame a human-centred problem and test a small response.', thumb: '/assets/covers/knowledge/design-thinking-workshop-thumb.png' },
+    { href: '/resources/design-process-workshop/', groups: ['paid', 'workshops'], title: 'Design Process Workshop', dek: 'Make the path from question to evidence visible.', thumb: '/assets/covers/knowledge/design-process-workshop-thumb.png' },
+    { href: '/resources/concept-design-workshop/', groups: ['paid', 'workshops'], title: 'Concept Design Workshop', dek: 'Develop distinct concepts and choose one using explicit criteria.', thumb: '/assets/covers/knowledge/concept-design-workshop-thumb.png' },
+    { href: '/resources/design-elective-workshop/', groups: ['paid', 'workshops'], title: 'Design Elective Workshop', dek: 'Plan a focused cross-disciplinary design exploration.', thumb: '/assets/covers/knowledge/design-elective-workshop-thumb.png' },
+    { href: '/resources/portfolio-development-workshop/', groups: ['free', 'workshops'], title: 'Portfolio Development Workshop', dek: 'Turn one project into an evidence-led case study.', thumb: '/assets/covers/knowledge/portfolio-development-workshop-thumb.png' },
+    { href: '/resources/ux-ui-design-workshop/', groups: ['paid', 'workshops'], title: 'UX / UI Design Workshop', dek: 'Connect one user task to a clear, testable interface.', thumb: '/assets/covers/knowledge/ux-ui-design-workshop-thumb.png' },
+    { href: '/resources/game-design-workshop/', groups: ['paid', 'workshops'], title: 'Game Design Workshop', dek: 'Prototype and playtest one meaningful game loop.', thumb: '/assets/covers/knowledge/game-design-workshop-thumb.png' },
+    { href: '/resources/data-visualisation-workshop/', groups: ['paid', 'workshops'], title: 'Data Visualisation Workshop', dek: 'Choose and test an honest visual explanation of data.', thumb: '/assets/covers/knowledge/data-visualisation-workshop-thumb.png' }
+  ];
+
+  /* Tool groups follow the practice-set filters in tools.js. Design Detective
+     is only in All tools, matching that map. */
+  var SYSTEMS_GROUPS = [
+    { id: 'all', label: 'All tools' },
+    { id: 'diagnostic', label: 'Diagnostics & audit' },
+    { id: 'critique', label: 'Critique & rehearsal' },
+    { id: 'ideation', label: 'Ideation & prompts' },
+    { id: 'timed', label: 'Timed drills' }
   ];
 
   var SYSTEMS = [
     { href: '/tools/', title: 'All tools', thumb: '/assets/covers/nav/all-tools.png' },
-    { href: '/tools/ai-readiness-scorecard/', title: 'AI Readiness Diagnostic', thumb: '/assets/covers/tools/ai-readiness-scorecard-thumb.png' },
-    { href: '/tools/decision-evaluator/', title: 'Decision Evaluator', thumb: '/assets/covers/tools/decision-evaluator-thumb.png' },
-    { href: '/tools/jury-me/', title: 'Jury Me', thumb: '/assets/covers/tools/jury-me-thumb.png' },
-    { href: '/tools/portfolio-roast/', title: 'Portfolio Roast', thumb: '/assets/covers/tools/portfolio-roast-thumb.png' },
-    { href: '/tools/brief-me/', title: 'Brief Me', thumb: '/assets/covers/tools/brief-me-thumb.png' },
-    { href: '/tools/design-roulette/', title: 'Design Roulette', thumb: '/assets/covers/tools/design-roulette-thumb.png' },
-    { href: '/tools/design-iq/', title: 'Design IQ', thumb: '/assets/covers/tools/design-iq-thumb.png' },
-    { href: '/tools/sketch-roulette/', title: 'Sketch Roulette', thumb: '/assets/covers/tools/sketch-roulette-thumb.png' },
-    { href: '/tools/crit-card/', title: 'Crit Card', thumb: '/assets/covers/tools/crit-card-thumb.png' },
-    { href: '/tools/idea-gym/', title: 'Idea Gym', thumb: '/assets/covers/tools/idea-gym-thumb.png' },
-    { href: '/tools/what-should-i-design/', title: 'What Should I Design?', thumb: '/assets/covers/tools/what-should-i-design-thumb.png' },
-    { href: '/tools/design-dare/', title: 'Design Dare', thumb: '/assets/covers/tools/design-dare-thumb.png' },
-    { href: '/tools/design-detective/', title: 'Design Detective', thumb: '/assets/covers/tools/design-detective-thumb.png' },
-    { href: '/tools/design-entrance-simulator/', title: 'Design Entrance Simulator', thumb: '/assets/covers/tools/design-entrance-simulator-thumb.png' },
-    { href: '/tools/100-design-prompts/', title: '100 Design Prompts', thumb: '/assets/covers/tools/100-design-prompts-thumb.png' }
+    { href: '/tools/ai-readiness-scorecard/', groups: ['diagnostic'], title: 'AI Readiness Diagnostic', dek: 'Evaluate team AI maturity and workflow guardrails in 2 min.', thumb: '/assets/covers/tools/ai-readiness-scorecard-thumb.png' },
+    { href: '/tools/decision-evaluator/', groups: ['diagnostic'], title: 'Decision Evaluator', dek: 'Free practice version of the Product Decision Evaluator. The founder-led pilot is a separate offer.', thumb: '/assets/covers/tools/decision-evaluator-thumb.png' },
+    { href: '/tools/jury-me/', groups: ['critique', 'timed'], title: 'Jury Me', dek: 'Rehearse the decisions behind your project.', thumb: '/assets/covers/tools/jury-me-thumb.png' },
+    { href: '/tools/portfolio-roast/', groups: ['diagnostic', 'critique'], title: 'Portfolio Roast', dek: 'Audit the evidence in one case study.', thumb: '/assets/covers/tools/portfolio-roast-thumb.png' },
+    { href: '/tools/brief-me/', groups: ['ideation'], title: 'Brief Me', dek: 'Turn a vague opportunity into a bounded project brief.', thumb: '/assets/covers/tools/brief-me-thumb.png' },
+    { href: '/tools/design-roulette/', groups: ['ideation'], title: 'Design Roulette', dek: 'Draw a focused challenge and start making.', thumb: '/assets/covers/tools/design-roulette-thumb.png' },
+    { href: '/tools/design-iq/', groups: ['diagnostic'], title: 'Design IQ', dek: 'Reflect on your practice and choose what to work on next.', thumb: '/assets/covers/tools/design-iq-thumb.png' },
+    { href: '/tools/sketch-roulette/', groups: ['ideation', 'timed'], title: 'Sketch Roulette', dek: 'Combine an object, a user and a constraint into a sketch drill.', thumb: '/assets/covers/tools/sketch-roulette-thumb.png' },
+    { href: '/tools/crit-card/', groups: ['critique'], title: 'Crit Card', dek: 'Draw a question that helps a stuck project move forward.', thumb: '/assets/covers/tools/crit-card-thumb.png' },
+    { href: '/tools/idea-gym/', groups: ['ideation', 'timed'], title: 'Idea Gym', dek: 'Build range through three timed creative rounds.', thumb: '/assets/covers/tools/idea-gym-thumb.png' },
+    { href: '/tools/what-should-i-design/', groups: ['ideation'], title: 'What Should I Design?', dek: 'Choose a project that matches your goal, medium and available time.', thumb: '/assets/covers/tools/what-should-i-design-thumb.png' },
+    { href: '/tools/design-dare/', groups: ['critique', 'timed'], title: 'Design Dare', dek: 'Make and defend a point of view under a constraint.', thumb: '/assets/covers/tools/design-dare-thumb.png' },
+    { href: '/tools/design-detective/', groups: [], title: 'Design Detective', dek: 'Separate what you observed from what you inferred.', thumb: '/assets/covers/tools/design-detective-thumb.png' },
+    { href: '/tools/design-entrance-simulator/', groups: ['timed'], title: 'Design Entrance Simulator', dek: 'Try a timed, original practice set and review your reasoning.', thumb: '/assets/covers/tools/design-entrance-simulator-thumb.png' },
+    { href: '/tools/100-design-prompts/', groups: ['ideation'], title: '100 Design Prompts', dek: 'Explore one hundred original practice prompts across ten contexts.', thumb: '/assets/covers/tools/100-design-prompts-thumb.png' }
   ];
+
+  var OFFER_BUY = 'https://rzp.io/rzp/O9NhPGpb';
+
+  var MENUS = {
+    work: {
+      groups: WORK_GROUPS,
+      items: WORK,
+      intro: 'Case studies covering product design leadership, enterprise systems, and founder-built products.',
+      featured: {
+        href: '/work/nye-team/',
+        kicker: 'Design leadership · Employment',
+        title: 'Building the NYE design org: nine hires, one design language, three platforms in fourteen months',
+        meta: 'Senior Manager UX · RapiPay',
+        dek: 'Built the design function and unified the NYE experience across web, iOS and Android.',
+        image: '/assets/work/nye-team/cover-card.webp',
+        cta: 'Read the case study'
+      }
+    },
+    knowledge: {
+      groups: KNOWLEDGE_GROUPS,
+      items: KNOWLEDGE,
+      intro: 'Practical worksheets for AI, product decisions and eight design workshop topics.',
+      featured: {
+        href: '/decision-evaluator/',
+        kicker: 'Founder-led pilot · ₹15,000 one-time',
+        title: 'Decision Evaluator',
+        dek: 'One branded review, a baseline and test plan, and a follow-up readout.',
+        image: '/assets/covers/tools/decision-evaluator.png',
+        cta: 'Open the offer',
+        buy: { href: OFFER_BUY, label: 'Buy the pilot · ₹15,000' }
+      }
+    },
+    systems: {
+      groups: SYSTEMS_GROUPS,
+      items: SYSTEMS,
+      intro: 'Decision Evaluator is the product. These are free practice starts.',
+      featured: {
+        href: '/decision-evaluator/',
+        kicker: 'Founder-led pilot · ₹15,000 one-time',
+        title: 'Decision Evaluator',
+        dek: 'One branded review, a baseline and test plan, and a follow-up readout.',
+        image: '/assets/covers/tools/decision-evaluator.png',
+        cta: 'Open the offer',
+        buy: { href: OFFER_BUY, label: 'Buy the pilot · ₹15,000' }
+      }
+    }
+  };
+
+  var HOVER_OPEN_MS = 180;
+  var HOVER_CLOSE_MS = 320;
 
   function shouldHideNav(state) {
     if (state.scrollY < 80) return false;
@@ -172,6 +255,15 @@
     if (panel.dataset && panel.dataset.kind === 'rail') {
       left = Math.max(12, t.left - pw - 12);
       top = Math.min(Math.max(12, t.top - 8), (view.innerHeight || 800) - ph - 12);
+    } else if (panel.dataset && panel.dataset.kind === 'drop') {
+      var vw = view.innerWidth || 1200;
+      var vh = view.innerHeight || 800;
+      pw = panel.offsetWidth || Math.min(1080, vw - 32);
+      ph = panel.offsetHeight || 480;
+      left = Math.max(16, Math.round((vw - pw) / 2));
+      if (left + pw > vw - 16) left = Math.max(16, vw - 16 - pw);
+      top = Math.max(t.bottom + 8, 78);
+      if (top + ph > vh - 12) top = Math.max(12, vh - 12 - ph);
     } else {
       left = t.left;
       top = Math.max(t.bottom + 8, 80);
@@ -206,10 +298,12 @@
     return bits.length;
   }
 
-  function openGrow(panel, trigger) {
+  function openGrow(panel, trigger, opts) {
     if (!panel || !trigger) return null;
+    opts = opts || {};
     var doc = panel.ownerDocument || root.document;
     var view = (doc && doc.defaultView) || root;
+    var wasClosed = !panel.classList.contains('is-open') && !panel.classList.contains('is-closing');
     if (doc) {
       var open = doc.querySelectorAll ? doc.querySelectorAll('.dn-grow-panel.is-open') : [];
       for (var i = 0; i < open.length; i++) if (open[i] !== panel) closeGrow(open[i]);
@@ -235,7 +329,9 @@
     function show() {
       panel.classList.add('is-open');
       panel.classList.remove('is-closing');
-      focusWithoutScroll(closeBtn);
+      if (wasClosed && panel._selectGroup) panel._selectGroup('all');
+      if (opts.focus === false) return;
+      focusWithoutScroll(opts.focusEl || closeBtn);
     }
     var raf = view.requestAnimationFrame;
     if (raf) raf(function () { raf(show); });
@@ -447,6 +543,9 @@
         closeGrow(open);
         return;
       }
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        if (moveInPanel(event, open)) return;
+      }
       if (event.key === 'Tab') trapTab(event, open, open._dn && open._dn.trigger);
     });
     doc.addEventListener('click', function (event) {
@@ -498,8 +597,13 @@
 
     triggers.forEach(function (pair) {
       pair.trigger.addEventListener('click', function () {
+        clearHover(pair);
         if (pair.panel.classList.contains('is-open')) closeGrow(pair.panel);
         else openGrow(pair.panel, pair.trigger);
+      });
+      wireHover(view, pair);
+      pair.trigger.addEventListener('keydown', function (event) {
+        onTriggerKey(doc, pair, event);
       });
     });
   }
@@ -555,9 +659,9 @@
     var list = doc.createElement('div');
     list.className = 'dn-sheet-list';
     list.appendChild(destLink(doc, 'Decision Evaluator', '/decision-evaluator/'));
-    list.appendChild(accordion(doc, 'Work', 'dn-acc-work', WORK));
-    list.appendChild(accordion(doc, 'Resources', 'dn-acc-knowledge', KNOWLEDGE));
-    list.appendChild(accordion(doc, 'Tools', 'dn-acc-systems', SYSTEMS));
+    list.appendChild(accordion(doc, 'Work', 'dn-acc-work', MENUS.work));
+    list.appendChild(accordion(doc, 'Resources', 'dn-acc-knowledge', MENUS.knowledge));
+    list.appendChild(accordion(doc, 'Tools', 'dn-acc-systems', MENUS.systems));
     list.appendChild(destLink(doc, 'About', '/about/'));
     list.appendChild(destLink(doc, 'Contact', '/#contact'));
     var cta = doc.createElement('button');
@@ -600,7 +704,438 @@
     else fn();
   }
 
-  function accordion(doc, label, id, items) {
+  function itemGroups(item) {
+    if (item.groups && item.groups.length) return item.groups;
+    if (item.group) return [item.group];
+    return [];
+  }
+
+  function matchesGroup(item, group) {
+    if (!group || group === 'all') return true;
+    var groups = itemGroups(item);
+    for (var i = 0; i < groups.length; i++) if (groups[i] === group) return true;
+    return false;
+  }
+
+  function countInGroup(items, group) {
+    var n = 0;
+    for (var i = 1; i < items.length; i++) if (matchesGroup(items[i], group)) n += 1;
+    return n;
+  }
+
+  function gridStep(index, key, length, columns) {
+    if (!length) return 0;
+    var col = columns || 1;
+    var next = index;
+    if (key === 'ArrowRight') next = index + 1;
+    else if (key === 'ArrowLeft') next = index - 1;
+    else if (key === 'ArrowDown') next = index + col;
+    else if (key === 'ArrowUp') next = index - col;
+    else return index;
+    if (next < 0 || next >= length) return index;
+    return next;
+  }
+
+  function sectionStep(index, key, length) {
+    if (!length) return 0;
+    if (key === 'ArrowDown' || key === 'ArrowRight') return Math.min(length - 1, index + 1);
+    if (key === 'ArrowUp' || key === 'ArrowLeft') return Math.max(0, index - 1);
+    return index;
+  }
+
+  function canHover(view) {
+    try {
+      return !!(view.matchMedia('(hover: hover) and (pointer: fine)').matches && view.matchMedia('(min-width: 1100px)').matches);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function clearHover(pair) {
+    var view = (pair.trigger.ownerDocument && pair.trigger.ownerDocument.defaultView) || root;
+    if (pair._openT) { view.clearTimeout(pair._openT); pair._openT = 0; }
+    if (pair._closeT) { view.clearTimeout(pair._closeT); pair._closeT = 0; }
+  }
+
+  function wireHover(view, pair) {
+    function armClose() {
+      if (!canHover(view)) return;
+      if (pair._closeT) view.clearTimeout(pair._closeT);
+      pair._closeT = view.setTimeout(function () {
+        pair._closeT = 0;
+        if (pair.panel.classList.contains('is-open')) closeGrow(pair.panel);
+      }, HOVER_CLOSE_MS);
+    }
+    pair.trigger.addEventListener('mouseenter', function () {
+      if (!canHover(view)) return;
+      if (pair._closeT) { view.clearTimeout(pair._closeT); pair._closeT = 0; }
+      if (pair._openT) view.clearTimeout(pair._openT);
+      pair._openT = view.setTimeout(function () {
+        pair._openT = 0;
+        if (!pair.panel.classList.contains('is-open') && !pair.panel.classList.contains('is-closing')) {
+          openGrow(pair.panel, pair.trigger, { focus: false });
+        }
+      }, HOVER_OPEN_MS);
+    });
+    pair.trigger.addEventListener('mouseleave', function () {
+      if (pair._openT) { view.clearTimeout(pair._openT); pair._openT = 0; }
+      armClose();
+    });
+    pair.panel.addEventListener('mouseenter', function () {
+      if (pair._closeT) { view.clearTimeout(pair._closeT); pair._closeT = 0; }
+    });
+    pair.panel.addEventListener('mouseleave', armClose);
+  }
+
+  function onTriggerKey(doc, pair, event) {
+    var buttons = doc.querySelectorAll('.dn-drop-btn');
+    var list = [];
+    for (var i = 0; i < buttons.length; i++) list.push(buttons[i]);
+    var index = list.indexOf(pair.trigger);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      var first = pair.panel.querySelector('.dn-sec');
+      openGrow(pair.panel, pair.trigger, { focusEl: first || null });
+      return;
+    }
+    if ((event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') || index < 0) return;
+    var next = event.key === 'ArrowRight' ? list[index + 1] : list[index - 1];
+    if (!next) return;
+    event.preventDefault();
+    if (pair.panel.classList.contains('is-open') && next._dnPanel) openGrow(next._dnPanel, next, { focus: false });
+    focusWithoutScroll(next);
+  }
+
+  function itemLink(doc, item, featuredHref) {
+    var a = doc.createElement('a');
+    a.className = 'dn-item';
+    a.href = item.href;
+    a.setAttribute('data-groups', itemGroups(item).join(' '));
+    if (featuredHref && item.href === featuredHref) a.setAttribute('data-feature-dup', '1');
+    if (item.thumb) {
+      var img = doc.createElement('img');
+      img.className = 'dn-item-thumb';
+      img.alt = '';
+      img.src = item.thumb;
+      img.width = 44;
+      img.height = 44;
+      a.appendChild(img);
+    }
+    var copy = doc.createElement('span');
+    copy.className = 'dn-item-copy';
+    var title = doc.createElement('span');
+    title.className = 'dn-item-title';
+    title.textContent = item.title;
+    copy.appendChild(title);
+    if (item.dek) {
+      var dek = doc.createElement('span');
+      dek.className = 'dn-item-dek';
+      dek.textContent = item.dek;
+      copy.appendChild(dek);
+    }
+    a.appendChild(copy);
+    return a;
+  }
+
+  function featureLine(doc, className, text) {
+    var span = doc.createElement('span');
+    span.className = className;
+    span.textContent = text;
+    return span;
+  }
+
+  function buildFeature(doc, featured) {
+    var box = doc.createElement('div');
+    box.className = 'dn-feature';
+    var link = doc.createElement('a');
+    link.className = 'dn-feature-link dn-stagger';
+    link.href = featured.href;
+    if (featured.image) {
+      var img = doc.createElement('img');
+      img.className = 'dn-feature-img';
+      img.alt = '';
+      img.src = featured.image;
+      link.appendChild(img);
+    }
+    var copy = doc.createElement('span');
+    copy.className = 'dn-feature-copy';
+    if (featured.kicker) copy.appendChild(featureLine(doc, 'dn-feature-kicker', featured.kicker));
+    copy.appendChild(featureLine(doc, 'dn-feature-title', featured.title));
+    if (featured.meta) copy.appendChild(featureLine(doc, 'dn-feature-meta', featured.meta));
+    if (featured.dek) copy.appendChild(featureLine(doc, 'dn-feature-dek', featured.dek));
+    copy.appendChild(featureLine(doc, 'dn-feature-go', (featured.cta || 'Open') + ' →'));
+    link.appendChild(copy);
+    box.appendChild(link);
+    if (featured.buy && featured.buy.href) {
+      var buy = doc.createElement('a');
+      buy.className = 'dn-buy';
+      buy.href = featured.buy.href;
+      buy.target = '_blank';
+      buy.rel = 'noopener noreferrer';
+      buy.textContent = featured.buy.label;
+      box.appendChild(buy);
+    }
+    return box;
+  }
+
+  function buildMega(doc, kind, spec) {
+    var menu = doc.createElement('div');
+    menu.className = 'dn-mega';
+    var side = doc.createElement('div');
+    side.className = 'dn-mega-side';
+    side.setAttribute('role', 'tablist');
+    side.setAttribute('aria-orientation', 'vertical');
+    var sideNames = { work: 'Work sections', knowledge: 'Resource sections', systems: 'Tool sections' };
+    side.setAttribute('aria-label', sideNames[kind] || 'Sections');
+    var main = doc.createElement('div');
+    main.className = 'dn-mega-main';
+    main.id = 'dn-mega-' + kind;
+    main.setAttribute('role', 'tabpanel');
+    var head = doc.createElement('div');
+    head.className = 'dn-mega-head';
+    var intro = doc.createElement('p');
+    intro.className = 'dn-intro';
+    intro.id = 'dn-intro-' + kind;
+    intro.textContent = spec.intro;
+    head.appendChild(intro);
+    var indexLink = doc.createElement('a');
+    indexLink.className = 'dn-index dn-side-index dn-stagger';
+    indexLink.href = spec.items[0].href;
+    indexLink.textContent = spec.items[0].title + ' →';
+    var rule = doc.createElement('hr');
+    rule.className = 'dn-rule';
+    var body = doc.createElement('div');
+    body.className = 'dn-mega-body';
+    body.appendChild(buildFeature(doc, spec.featured));
+    var grid = doc.createElement('div');
+    grid.className = 'dn-mega-grid';
+    for (var i = 1; i < spec.items.length; i++) grid.appendChild(itemLink(doc, spec.items[i], spec.featured.href));
+    body.appendChild(grid);
+    main.appendChild(head);
+    main.appendChild(rule);
+    main.appendChild(body);
+    spec.groups.forEach(function (group) {
+      var tab = doc.createElement('button');
+      tab.type = 'button';
+      tab.className = 'dn-sec dn-stagger';
+      tab.id = 'dn-tab-' + kind + '-' + group.id;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('data-group', group.id);
+      tab.setAttribute('aria-controls', main.id);
+      tab.setAttribute('aria-selected', 'false');
+      var label = doc.createElement('span');
+      label.className = 'dn-sec-label';
+      label.textContent = group.label;
+      var meta = doc.createElement('span');
+      meta.className = 'dn-sec-meta';
+      meta.setAttribute('aria-hidden', 'true');
+      var count = doc.createElement('span');
+      count.className = 'dn-sec-count';
+      count.textContent = String(countInGroup(spec.items, group.id));
+      var arrow = doc.createElement('span');
+      arrow.className = 'dn-sec-arrow';
+      arrow.textContent = '→';
+      meta.appendChild(count);
+      meta.appendChild(arrow);
+      tab.appendChild(label);
+      tab.appendChild(meta);
+      side.appendChild(tab);
+    });
+    side.appendChild(indexLink);
+    menu.appendChild(side);
+    menu.appendChild(main);
+
+    function select(id) {
+      var tabs = side.querySelectorAll('.dn-sec');
+      for (var t = 0; t < tabs.length; t++) {
+        var on = tabs[t].getAttribute('data-group') === id;
+        tabs[t].classList.toggle('is-active', on);
+        tabs[t].setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) main.setAttribute('aria-labelledby', tabs[t].id);
+      }
+      var items = grid.querySelectorAll('.dn-item');
+      for (var n = 0; n < items.length; n++) {
+        var item = items[n];
+        var groups = String(item.getAttribute('data-groups') || '').split(' ').filter(Boolean);
+        var show = id === 'all' || groups.indexOf(id) !== -1;
+        if (item.getAttribute('data-feature-dup') === '1') show = false;
+        item.hidden = !show;
+      }
+    }
+    var tabs = side.querySelectorAll('.dn-sec');
+    for (var t = 0; t < tabs.length; t++) {
+      (function (tab) {
+        function choose() { select(tab.getAttribute('data-group')); }
+        tab.addEventListener('mouseenter', choose);
+        tab.addEventListener('focus', choose);
+        tab.addEventListener('click', choose);
+      })(tabs[t]);
+    }
+    select('all');
+    menu._selectGroup = select;
+    return menu;
+  }
+
+  function buildStack(doc, spec) {
+    var stack = doc.createElement('div');
+    stack.className = 'dn-stack';
+    var intro = doc.createElement('p');
+    intro.className = 'dn-intro';
+    intro.textContent = spec.intro;
+    stack.appendChild(intro);
+    spec.groups.forEach(function (group) {
+      var sub = doc.createElement('div');
+      sub.className = 'dn-sub';
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dn-sub-btn';
+      btn.setAttribute('aria-expanded', 'false');
+      var name = doc.createElement('span');
+      name.textContent = group.label;
+      var chev = doc.createElement('span');
+      chev.className = 'dn-chevron';
+      chev.setAttribute('aria-hidden', 'true');
+      btn.appendChild(name);
+      btn.appendChild(chev);
+      var panel = doc.createElement('div');
+      panel.className = 'dn-sub-panel';
+      panel.hidden = true;
+      if (group.id === 'all') {
+        panel.appendChild(buildFeature(doc, spec.featured));
+        var all = doc.createElement('a');
+        all.className = 'dn-index';
+        all.href = spec.items[0].href;
+        all.textContent = spec.items[0].title + ' →';
+        panel.appendChild(all);
+      }
+      for (var i = 1; i < spec.items.length; i++) {
+        if (!matchesGroup(spec.items[i], group.id)) continue;
+        panel.appendChild(itemLink(doc, spec.items[i], spec.featured.href));
+      }
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+      });
+      btn.addEventListener('keydown', function (event) {
+        var buttons = stack.querySelectorAll('.dn-sub-btn');
+        var list = [];
+        for (var b = 0; b < buttons.length; b++) list.push(buttons[b]);
+        var at = list.indexOf(btn);
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          var next = sectionStep(at, event.key, list.length);
+          if (next === at) return;
+          event.preventDefault();
+          event.stopPropagation();
+          focusWithoutScroll(list[next]);
+        } else if (event.key === 'ArrowRight' && btn.getAttribute('aria-expanded') !== 'true') {
+          event.preventDefault();
+          btn.click();
+        } else if (event.key === 'ArrowLeft' && btn.getAttribute('aria-expanded') === 'true') {
+          event.preventDefault();
+          btn.click();
+        }
+      });
+      sub.appendChild(btn);
+      sub.appendChild(panel);
+      stack.appendChild(sub);
+    });
+    return stack;
+  }
+
+  function moveInPanel(event, panel) {
+    var doc = panel.ownerDocument;
+    var active = doc && doc.activeElement;
+    if (!active || !panel.contains || !panel.contains(active)) return false;
+    if (panel.dataset && panel.dataset.kind === 'drop') return moveDrop(event, panel, active);
+    if (panel.dataset && panel.dataset.kind === 'sheet') return moveSheet(event, panel, active);
+    return false;
+  }
+
+  function moveDrop(event, panel, active) {
+    var key = event.key;
+    var side = panel.querySelectorAll('.dn-sec');
+    var sideIndex = -1;
+    for (var i = 0; i < side.length; i++) if (side[i] === active) sideIndex = i;
+    var items = [];
+    var nodes = panel.querySelectorAll('.dn-mega-grid .dn-item');
+    for (var n = 0; n < nodes.length; n++) if (!nodes[n].hidden) items.push(nodes[n]);
+    var feature = panel.querySelector('.dn-feature-link');
+    var buy = panel.querySelector('.dn-buy');
+    if (sideIndex >= 0) {
+      if (key === 'ArrowDown' || key === 'ArrowUp') {
+        event.preventDefault();
+        focusWithoutScroll(side[sectionStep(sideIndex, key, side.length)]);
+        return true;
+      }
+      if (key === 'ArrowRight') {
+        event.preventDefault();
+        focusWithoutScroll(feature || items[0]);
+        return true;
+      }
+      return false;
+    }
+    if (active === feature || active === buy) {
+      event.preventDefault();
+      if (key === 'ArrowLeft') {
+        focusWithoutScroll(panel.querySelector('.dn-sec.is-active') || side[0]);
+        return true;
+      }
+      if (key === 'ArrowUp' && active === buy && feature) {
+        focusWithoutScroll(feature);
+        return true;
+      }
+      if (key === 'ArrowDown' && active === feature && buy) {
+        focusWithoutScroll(buy);
+        return true;
+      }
+      if ((key === 'ArrowDown' || key === 'ArrowRight') && items[0]) focusWithoutScroll(items[0]);
+      return true;
+    }
+    var gridIndex = items.indexOf(active);
+    if (gridIndex < 0) return false;
+    if (key === 'ArrowLeft' && gridIndex % 2 === 0) {
+      event.preventDefault();
+      focusWithoutScroll(panel.querySelector('.dn-sec.is-active') || side[0]);
+      return true;
+    }
+    if (key === 'ArrowUp' && gridIndex < 2) {
+      event.preventDefault();
+      focusWithoutScroll(buy || feature);
+      return true;
+    }
+    event.preventDefault();
+    focusWithoutScroll(items[gridStep(gridIndex, key, items.length, 2)]);
+    return true;
+  }
+
+  function moveSheet(event, panel, active) {
+    if (active.classList && active.classList.contains('dn-sub-btn')) return false;
+    var sub = active.closest && active.closest('.dn-sub-panel');
+    if (!sub) return false;
+    var links = [];
+    var nodes = sub.querySelectorAll('a');
+    for (var i = 0; i < nodes.length; i++) if (!nodes[i].hidden) links.push(nodes[i]);
+    var index = links.indexOf(active);
+    if (index < 0) return false;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      var next = sectionStep(index, event.key, links.length);
+      if (next === index) return false;
+      event.preventDefault();
+      focusWithoutScroll(links[next]);
+      return true;
+    }
+    if (event.key === 'ArrowLeft') {
+      var btn = sub.parentElement && sub.parentElement.querySelector('.dn-sub-btn');
+      if (!btn) return false;
+      event.preventDefault();
+      focusWithoutScroll(btn);
+      return true;
+    }
+    return false;
+  }
+
+  function accordion(doc, label, id, spec) {
     var wrap = doc.createElement('div');
     wrap.className = 'dn-acc dn-stagger';
     var btn = doc.createElement('button');
@@ -619,7 +1154,7 @@
     panel.id = id;
     panel.className = 'dn-acc-panel';
     panel.hidden = true;
-    panel.appendChild(buildChooser(doc, items));
+    panel.appendChild(buildStack(doc, spec));
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
@@ -674,13 +1209,13 @@
       close.addEventListener('click', function (event) {
         closeGrow(event.currentTarget.closest('.dn-grow-panel'));
       });
-      var kicker = doc.createElement('p');
-      kicker.className = 'dn-kicker';
-      kicker.textContent = labels[kind];
+      var mega = buildMega(doc, kind, MENUS[kind]);
+      panel._selectGroup = mega._selectGroup;
       panel.appendChild(close);
-      panel.appendChild(kicker);
-      var menus = { work: WORK, knowledge: KNOWLEDGE, systems: SYSTEMS };
-      panel.appendChild(buildChooser(doc, menus[kind]));
+      panel.appendChild(mega);
+      var intro = panel.querySelector('.dn-intro');
+      if (intro && intro.id) panel.setAttribute('aria-describedby', intro.id);
+      btn._dnPanel = panel;
       doc.body.appendChild(panel);
       wrap.appendChild(btn);
       link.replaceWith(wrap);
@@ -874,6 +1409,15 @@
     WORK: WORK,
     KNOWLEDGE: KNOWLEDGE,
     SYSTEMS: SYSTEMS,
+    WORK_GROUPS: WORK_GROUPS,
+    KNOWLEDGE_GROUPS: KNOWLEDGE_GROUPS,
+    SYSTEMS_GROUPS: SYSTEMS_GROUPS,
+    MENUS: MENUS,
+    HOVER_OPEN_MS: HOVER_OPEN_MS,
+    HOVER_CLOSE_MS: HOVER_CLOSE_MS,
+    gridStep: gridStep,
+    sectionStep: sectionStep,
+    matchesGroup: matchesGroup,
     shouldHideNav: shouldHideNav,
     headerHidden: headerHidden,
     sectionInBand: sectionInBand,
