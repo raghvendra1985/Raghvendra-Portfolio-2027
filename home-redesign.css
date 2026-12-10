@@ -878,15 +878,100 @@ html[data-theme="dark"] .hx-pilot-link { color: #A9AEB8; }
 .hx-work-header .hx-persona-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 8px; }
 
 .hx-quotes, .hx-writing { padding: 24px 0 56px; }
-.hx-quote-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-@media (min-width: 900px) { .hx-quote-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.hx-quote-card { border: 2px dashed #ffe100; border-radius: 22px; padding: 22px; background: #fff; color: #111214; }
-html[data-theme="dark"] .hx-quote-card { background: #1B1D22; color: #F5F5F7; }
-.hx-placeholder-flag { display: inline-block; margin: 0 0 14px; padding: 4px 10px; border-radius: 99px; background: #ffe100; color: #111214; font-size: 11px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
-.hx-quote-card blockquote { margin: 0 0 16px; font-size: 1.05rem; line-height: 1.45; font-weight: 600; }
-.hx-quote-who, .hx-quote-role { margin: 0; font-size: 14px; }
-.hx-quote-role { color: #536173; }
-html[data-theme="dark"] .hx-quote-role { color: #A9AEB8; }
+.hx-quote-source {
+  margin: 0;
+  max-width: 42ch;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #536173;
+}
+html[data-theme="dark"] .hx-quote-source { color: #A9AEB8; }
+.hx-quote-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: stretch; }
+@media (min-width: 900px) { .hx-quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+.hx-quote-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid #e3e9f0;
+  border-top: 3px solid #ffe100;
+  border-radius: 22px;
+  padding: 22px;
+  background: #f4f6fc;
+  color: #111214;
+}
+html[data-theme="dark"] .hx-quote-card {
+  background: #1B1D22;
+  color: #F5F5F7;
+  border-color: #2A2D34;
+  border-top-color: #ffe100;
+}
+.hx-quote-card blockquote {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: inherit;
+}
+.hx-quote-card blockquote p { margin: 0; }
+.hx-quote-details { display: flex; flex-direction: column; margin-top: 12px; }
+.hx-quote-details:not([open]) .hx-quote-full { display: none; }
+.hx-quote-details .hx-quote-full { order: 1; }
+.hx-quote-details summary { order: 2; }
+.hx-quote-card:has(.hx-quote-details[open]) .hx-quote-excerpt { display: none; }
+.hx-quote-details summary {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 4px;
+  cursor: pointer;
+  list-style: none;
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111214;
+  text-decoration: underline;
+  text-decoration-color: #ffe100;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+.hx-quote-details summary::-webkit-details-marker { display: none; }
+.hx-quote-details summary:focus-visible { outline: 3px solid #111214; outline-offset: 3px; border-radius: 4px; }
+html[data-theme="dark"] .hx-quote-details summary { color: #F5F5F7; }
+html[data-theme="dark"] .hx-quote-details summary:focus-visible { outline-color: #ffe100; }
+.hx-quote-details[open] .hx-more,
+.hx-quote-details:not([open]) .hx-less { display: none; }
+.hx-quote-by {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e3e9f0;
+}
+html[data-theme="dark"] .hx-quote-by { border-top-color: #2A2D34; }
+.hx-quote-who { margin: 0; font-family: var(--font-display), "Space Grotesk", sans-serif; font-size: 1.05rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; }
+.hx-quote-who a,
+html[data-theme="dark"] main .hx-quote-card p.hx-quote-who a {
+  color: #111214;
+  text-decoration: underline;
+  text-decoration-color: #ffe100;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
+}
+html[data-theme="dark"] main .hx-quote-card p.hx-quote-who a { color: #F5F5F7; }
+.hx-quote-who a:focus-visible { outline: 3px solid #111214; outline-offset: 3px; border-radius: 4px; }
+html[data-theme="dark"] .hx-quote-who a:focus-visible { outline-color: #ffe100; }
+.hx-quote-role, .hx-quote-rel {
+  margin: 4px 0 0;
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #536173;
+}
+html[data-theme="dark"] .hx-quote-role,
+html[data-theme="dark"] .hx-quote-rel { color: #A9AEB8; }
 .hx-writing-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .hx-writing-list a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; color: #111214; text-decoration: underline; text-decoration-color: #ffe100; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
 html[data-theme="dark"] .hx-writing-list a { color: #F5F5F7; }
