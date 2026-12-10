@@ -19,7 +19,7 @@ How an agent should act:
 
 ## Pages
 
-- [Home](https://www.raghvendrasingh.com/): Product design and applied AI for product teams, the ₹15,000 Decision Evaluator pilot, selected work, and teaching.
+- [Home](https://www.raghvendrasingh.com/): Principal Product Designer and design leader, 14+ years, selected work, and teaching. The ₹15,000 Decision Evaluator pilot is a smaller way to start.
 - [Selected work](https://www.raghvendrasingh.com/work/): Published case studies. Outcomes on each study are only what that page states.
 - [Services](https://www.raghvendrasingh.com/services/): AI strategy, product design, and workflow automation. Fees are proposed after a conversation. Enquiry form: https://www.raghvendrasingh.com/services/#enquiry
 - [About](https://www.raghvendrasingh.com/about/): Short biography, practice, and how the work is done with teams.

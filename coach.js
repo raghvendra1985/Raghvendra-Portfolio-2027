@@ -19,7 +19,9 @@
   function prefersReduced(media, pressed) { return !!(media || pressed === 'true' || pressed === true); }
   function shouldStart(s) {
     if (!s || !s.home || s.intro || s.tour || !s.delayElapsed) return false;
-    return s.force ? true : !(s.seen || s.scrolled || s.clicked);
+    if (s.force) return true;
+    if (!s.requested) return false;
+    return !(s.seen || s.scrolled || s.clicked);
   }
   function completes(action, index, count) {
     return action === 'skip' || action === 'escape' || action === 'outside' || (action === 'next' && index === count - 1);
@@ -86,8 +88,17 @@
   function boot() {
     var body = document.body, path = location.pathname || '/';
     if (!(body && body.classList && body.classList.contains('home-page')) && path !== '/' && path !== '/index.html') return;
+    document.addEventListener('click', function (event) {
+      var pill = event.target && event.target.closest && event.target.closest('#et-tour-pill');
+      if (!pill || hasSeen(localStorage)) return;
+      var steps = resolveSteps(document, onScreen);
+      if (!steps.length) return;
+      event.preventDefault();
+      event.stopPropagation();
+      show(steps);
+    }, true);
     var force = forced(location.search);
-    if (hasSeen(localStorage) && !force) return;
+    if (!force || (hasSeen(localStorage) && !force)) return;
     var engaged = { scrolled: !force && (scrollY > 8 || !!location.hash), clicked: false }, t0 = performance.now(), timer = 0;
     function onScroll() { if (scrollY > 8) engaged.scrolled = true; }
     function onDown(event) { if (!(event.target && event.target.closest && event.target.closest('#rs-coach'))) engaged.clicked = true; }

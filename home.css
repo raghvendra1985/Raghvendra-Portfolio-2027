@@ -63,13 +63,18 @@
 .home-workshops a:hover,.home-workshops a:focus-visible{border-color:var(--h-blue);background:#eef1ff;color:var(--h-blue)}
 /* Contact band */
 .home-page .home-contact{background:#fff;padding-block:clamp(48px,7vw,96px)}
-.home-contact-band{background:linear-gradient(135deg,#0022cb 0%,#0b1430 100%);color:#fff;border-radius:24px;padding:clamp(36px,6vw,72px)}
-.home-page .home-contact-band .eyebrow{color:#dbe3ff}
-.home-page .home-contact-band h2{color:#fff}
-.home-page .home-contact-band p:not(.eyebrow){color:#e3e9ff}
-.home-page .home-contact-band .button{background:#fff;color:var(--h-blue)}
-.home-page .home-contact-band .button:hover{background:#eef1ff}
-.home-page .home-contact-band .email{color:#fff;text-decoration:underline;min-height:44px;display:flex;align-items:center}
+.home-contact-band{background:#111214;color:#F5F5F7;border-radius:24px;padding:clamp(36px,6vw,72px)}
+.home-page .home-contact-band .eyebrow{color:#ffe100}
+.home-page .home-contact-band h2{color:#F5F5F7}
+.home-page .home-contact-band p:not(.eyebrow){color:#A9AEB8}
+.home-page .home-contact-band .button{background:#ffe100;color:#111214}
+.home-page .home-contact-band .button:hover{background:#ffe100;color:#111214}
+.home-page .home-contact-band .email{color:#F5F5F7;text-decoration:underline;min-height:44px;display:flex;align-items:center}
+.home-page .button{background:#ffe100;color:#111214}
+.home-page .button:hover{background:#ffe100;color:#111214}
+html:not([data-theme="dark"]) .home-page a:focus-visible,
+html:not([data-theme="dark"]) .home-page button:focus-visible{outline-color:#111214}
+html:not([data-theme="dark"]) .home-page main .eyebrow{color:#111214}
 @media(max-width:900px){.home-service-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.home-page .entry-proof{padding:22px}.home-page .entry-portrait{max-width:180px}.home-card-link{align-self:stretch}}
 @media(prefers-reduced-motion:reduce){.home-page *{transition:none!important}.home-page .discovery-link:hover,.home-page .project-evidence-card:hover{transform:none}}

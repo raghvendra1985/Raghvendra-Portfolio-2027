@@ -25,10 +25,10 @@ test('twelve real tracks render from music.json with local covers', () => {
   assert.equal(data.tracks[11].title, 'Aaj Kal Zindagi');
 });
 
-test('the shelf sits before contact, links the radio, and stays inside the page', () => {
+test('the shelf sits after contact, links the radio, and stays inside the page', () => {
   const shelf = html.indexOf('id="on-repeat"');
   const contact = html.indexOf('id="contact"');
-  assert.ok(shelf > 0 && shelf < contact);
+  assert.ok(contact > 0 && shelf > contact);
   assert.match(html, /04 · On repeat/);
   assert.match(html, /The full radio/);
   assert.match(html, /37i9dQZF1E4CVBplrZZah6/);

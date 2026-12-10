@@ -69,14 +69,16 @@ test('homepage markdown reflects visible copy and skips hidden legacy blocks', a
   assert.equal(page.html, html);
   assert.equal(page.markdown.includes('<script'), false);
   assert.equal(page.markdown.includes('<!doctype'), false);
-  assert.match(page.markdown, /Raghvendra Singh helps product teams improve products and workflows with product design and applied AI/);
+  assert.match(page.markdown, /Principal Product Designer and design leader/);
   assert.match(page.markdown, /₹15,000/);
   assert.match(page.markdown, /one branded review, a baseline and test plan, and a follow-up readout/);
   assert.match(page.markdown, /19 projects/);
   assert.match(page.markdown, /NID, NIFT, and IIAD/);
   assert.match(page.markdown, /https:\/\/www\.raghvendrasingh\.com\/decision-evaluator\//);
+  assert.match(page.markdown, /What brings you here\?/);
   assert.equal(page.markdown.includes('Design better products'), false);
-  assert.equal(page.markdown.includes('What brings you here?'), false);
+  assert.equal(page.markdown.includes('He built'), false);
+  assert.equal(page.markdown.includes('measurement window'), false);
   assert.ok(page.markdown.length > 200);
 });
 
@@ -104,7 +106,7 @@ test('text/markdown and text/html negotiate without mixing bodies', async () => 
   assert.equal(markdown.headers.Vary, 'Accept');
   assert.match(markdown.headers['Cache-Control'], /s-maxage=\d+/);
   assert.equal(markdown.headers['Vercel-CDN-Cache-Control'].includes('s-maxage'), true);
-  assert.match(markdown.body, /# Raghvendra Singh helps product teams/);
+  assert.match(markdown.body, /# Principal Product Designer and design leader/);
   assert.equal(markdown.body.includes('<html'), false);
 
   const browser = negotiate({pathname: '/', accept: browserAccept, manifest});
@@ -203,11 +205,8 @@ test('homepage Person JSON-LD description matches the visible hero', () => {
   assert.equal(data.name, 'Raghvendra Singh');
   const visible = html.replace(block[0], '');
   for (const part of [
-    'Raghvendra Singh helps product teams improve products and workflows with product design and applied AI.',
-    '14+ years.',
-    'Consulting is the work with product teams.',
-    'The ₹15,000 pilot is the one-time way to start on a single flow.',
-    'Teaching critique at NID, NIFT, and IIAD is that same practice, in the classroom.',
+    'Principal Product Designer and design leader: 14+ years building design teams, design systems and AI-assisted products.',
+    'I help hiring managers judge a design leader, and I help product teams ship design systems and AI-assisted products.',
   ]) {
     assert.ok(data.description.includes(part), part);
     assert.ok(visible.includes(part), part);
@@ -253,7 +252,7 @@ test('edge middleware rewrites markdown before the filesystem, and the API still
   assert.equal(home.status, 200);
   assert.equal(home.headers['Content-Type'], 'text/markdown; charset=utf-8');
   assert.equal(home.headers.Vary, 'Accept');
-  assert.match(home.body, /# Raghvendra Singh helps product teams/);
+  assert.match(home.body, /# Principal Product Designer and design leader/);
   const html = await invoke(handler, {url: '/api/markdown', headers: {accept: 'text/html'}});
   assert.equal(html.status, 200);
   assert.equal(html.headers['Content-Type'], 'text/html; charset=utf-8');

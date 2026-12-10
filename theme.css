@@ -1,6 +1,6 @@
 .rs-head-tools{position:absolute;z-index:6;top:50%;right:16px;transform:translateY(-50%);display:flex;align-items:center;gap:8px}
 .hn-inner{padding-right:250px}
-.rs-pilot{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:99px;background:#0022cb;color:#fff;font-family:var(--font-display);font-weight:650;font-size:13px;text-decoration:none;white-space:nowrap}
+.rs-pilot{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:99px;background:#ffe100;color:#111214;font-family:var(--font-display);font-weight:650;font-size:13px;text-decoration:none;white-space:nowrap}
 .rs-pilot .short{display:none}
 .rs-zen,.rs-theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #2A2D34;border-radius:99px;background:#fff;color:#111214;cursor:pointer}
 .rs-zen svg,.rs-theme svg{width:20px;height:20px}
