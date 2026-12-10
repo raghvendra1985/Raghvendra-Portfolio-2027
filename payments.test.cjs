@@ -55,8 +55,9 @@ test('public pages do not offer a Dodo test checkout', () => {
   }
   assert.deepEqual(offenders, []);
   const services = fs.readFileSync(__dirname + '/services/index.html', 'utf8');
-  assert.match(services, /href="https:\/\/rzp\.io\/rzp\/6zN91wN" target="_blank"/);
-  assert.match(services, /Book Session — India · ₹9,999/);
+  assert.equal(services.includes('rzp.io/rzp/6zN91wN'), false);
+  assert.equal(services.includes('Book Session — India · ₹9,999'), false);
+  assert.match(services, /₹9,999/);
   assert.match(services, /International checkout is not available yet/);
 });
 

@@ -24,9 +24,11 @@ test('the product site is public and the studio tool is unchanged', () => {
   for (const file of [
     'index.html', 'decision-evaluator.html', 'feedback.html', 'privacy.html',
     'ten-heuristic-evaluation.html', 'dock.js', 'coach.js', 'motion.js',
-    'evaluator-motion.js', 'data/site-data.js', 'fonts/inter-latin-normal-100900.woff2',
-    'assets/c-cobalt-thrive-light.svg', 'favicon.svg'
+    'evaluator-motion.js', 'data/site-data.js', 'fonts/inter-latin-normal-100900.woff2'
   ]) assert.equal(fs.existsSync(path.join(product, file)), true, file);
+  assert.match(landing, /\/assets\/logo-elevate-thrive-light\.svg/);
+  assert.match(landing, /href="\/favicon\.svg"/);
+  assert.equal(landing.includes('c-cobalt-thrive'), false);
   for (const file of ['type-specimen.html', 'ux-qa-report.md', 'ten-heuristic-evaluation.md', 'evaluator-qa.mjs', 'data/README.md', 'product-infographics/SKILL.md']) {
     assert.equal(fs.existsSync(path.join(product, file)), false, file);
   }

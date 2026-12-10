@@ -13,7 +13,7 @@ Then visit http://127.0.0.1:4173. No dependency installation is required.
 - `index.html`: complete visible copy, section order, navigation, email destinations.
 - `styles.css`: brand tokens, typography, responsive layouts, sticky hero and reduced-motion styling.
 - `motion.js`: original editable SVG diagrams and scroll timeline. `render()` derives all animation values from the current scroll position; scrolling upward reverses the same calculation.
-- `assets/logo.svg`: updated ElevateThrive Consulting logo supplied on 1 November 2026, used by the website. `assets/logo.png` is the matching supplied raster copy. Original brand files are preserved.
+- `assets/logo-elevate-thrive-light.svg` and `assets/logo-elevate-thrive-dark.svg`: the Elevate Thrive logo. The mark and shapes match; the dark file recolours “elevate” and the subline for the dark bar.
 - `assets/SpaceGrotesk.ttf`: bundled variable body font, with its SIL Open Font License. Headings use the system's SF Pro Display where available, then system sans-serif fallbacks; proprietary Apple fonts are not redistributed.
 - `qa/`: browser screenshots. `OBSERVATIONS.md`: reference findings, implementation choices and verification.
 
@@ -29,7 +29,7 @@ The OS `prefers-reduced-motion` preference and the page's Reduce motion control 
 
 Run behavior checks with `node --test verify.cjs`. Tests need only Node's built-in modules. All production files work offline.
 
-Logo transitions: `branding.js` links black → blue to hero scroll progress and switches to white on a navy header over the founder section. Reduced-motion mode shows blue immediately on light backgrounds. Transparent SVG derivatives are in `assets/logo-black.svg`, `logo-blue.svg`, and `logo-white.svg`; only their white background rectangles were removed. Supplied brand originals remain unchanged.
+The site uses one Elevate Thrive logo. `branding.js` still drives the older header’s scroll colour when that header is present. Reduced-motion mode shows the end state immediately.
 
 ## First-release site pages
 

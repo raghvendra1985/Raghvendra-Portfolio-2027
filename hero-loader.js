@@ -4,7 +4,7 @@
  if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>0)return;
  try{if(sessionStorage.getItem('et-hero-intro'))return;sessionStorage.setItem('et-hero-intro','seen')}catch{}
  const loader=document.createElement('div');loader.className='hero-loader';loader.setAttribute('aria-label','Opening Elevate Thrive');
- loader.innerHTML='<div class="loader-brand"><img src="/assets/logo-header-white.svg" width="400" height="85" alt="ElevateThrive Consulting"><p>Learn. Build. Thrive.</p><span class="loader-track" aria-hidden="true"></span></div><button type="button">Skip introduction ↗</button>';
+ loader.innerHTML='<div class="loader-brand"><img src="/assets/logo-elevate-thrive-dark.svg" width="212" height="51" alt="Elevate Thrive by Raghvendra Singh"><p>Learn. Build. Thrive.</p><span class="loader-track" aria-hidden="true"></span></div><button type="button">Skip introduction ↗</button>';
  document.body.append(loader);root.classList.add('hero-loading');
  const regions=[...document.querySelectorAll('header,main,footer')].filter(e=>!e.inert);regions.forEach(e=>e.inert=true);
  let done=false;const started=performance.now();const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';

@@ -15,5 +15,5 @@ for (const rel of files) {
   await mkdir(dirname(to), {recursive: true});
   await copyFile(resolve(root, rel), to);
 }
-for (const name of ['index.html', 'services/index.html', 'about/index.html', 'learning/index.html', 'resources/index.html', 'tools/index.html', 'privacy/index.html', 'robots.txt', 'sitemap.xml', 'llms.txt']) await stat(resolve(dest, name));
+for (const name of ['index.html', 'services/index.html', 'about/index.html', 'learning/index.html', 'resources/index.html', 'tools/index.html', 'robots.txt', 'sitemap.xml', 'llms.txt']) await stat(resolve(dest, name));
 console.log(`Built ${files.length} public files in ${dest}\nPreview: npm run preview -- --port 4174`);
