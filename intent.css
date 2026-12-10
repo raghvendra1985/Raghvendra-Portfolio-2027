@@ -14,10 +14,10 @@
 .et-pill {
   position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 70;
   min-height: 44px; padding: 10px 18px; border: 0; border-radius: 99px;
-  background: #0022cb; color: #fff; font-size: 14px; font-weight: 600;
-  box-shadow: 0 12px 30px #0022cb33;
+  background: #ffe100; color: #111214; font-size: 14px; font-weight: 600;
+  box-shadow: 0 12px 30px #11121422;
 }
-.et-pill:hover { background: #001a9e; }
+.et-pill:hover { background: #ffe100; color: #111214; }
 .et-card {
   position: fixed; right: 16px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 70;
   width: min(380px, calc(100vw - 32px)); max-height: min(70vh, 420px); overflow: auto;

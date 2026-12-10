@@ -1,6 +1,6 @@
 /**
  * Grid Pulse — Interactive Architectural Canvas
- * Cobalt Blue (#0022CB) and Canary Yellow (#FFE000) reactive grid trail.
+ * Charcoal field with a #ffe100 reactive grid trail.
  * Zero external dependencies. Lightweight, high-frame-rate canvas with
  * text avoidance and prefers-reduced-motion protection.
  */
@@ -54,14 +54,10 @@
     const FADE_IN = 160;
     const FADE_OUT = 750;
 
-    // Cobalt palette with canary yellow accents
-    // Cobalt: hue 230, Canary Yellow: hue 50
-    const COBALT_TINTS = [
-      'hsl(230, 95%, 65%)',
-      'hsl(230, 95%, 58%)',
-      'hsl(230, 90%, 50%)',
-      'hsl(230, 90%, 42%)',
-      'hsl(50, 100%, 50%)' // Canary Yellow accent
+    const ACCENT_TINTS = [
+      'hsl(52, 100%, 62%)',
+      'hsl(52, 100%, 50%)',
+      '#ffe100'
     ];
 
     let cols = 1;
@@ -121,7 +117,7 @@
     };
 
     const pickColor = () => {
-      return COBALT_TINTS[Math.floor(Math.random() * COBALT_TINTS.length)];
+      return ACCENT_TINTS[Math.floor(Math.random() * ACCENT_TINTS.length)];
     };
 
     let frame = 0;
@@ -133,7 +129,7 @@
       ctx.clearRect(0, 0, width, height);
 
       // Draw subtle grid lines
-      ctx.strokeStyle = 'rgba(0, 34, 203, 0.05)';
+      ctx.strokeStyle = 'rgba(255, 225, 0, 0.07)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x <= width; x += cell) {

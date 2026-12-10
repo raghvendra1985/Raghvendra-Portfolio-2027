@@ -55,7 +55,9 @@ test('once seen, the walkthrough stays hidden unless ?coach=1', () => {
   assert.equal(coach.forced('?x=1&coach=1'), true);
   assert.equal(coach.forced('?coach=1#work'), true);
   assert.equal(coach.shouldStart(idle({ seen: true, force: true })), true);
-  assert.equal(coach.shouldStart(idle()), true);
+  assert.equal(coach.shouldStart(idle()), false);
+  assert.equal(coach.shouldStart(idle({ requested: true })), true);
+  assert.equal(coach.shouldStart(idle({ requested: true, seen: true })), false);
 });
 
 test('scroll, click, the intro, and the tour hold the first showing', () => {
@@ -76,7 +78,8 @@ test('reduced motion does not block the walkthrough', () => {
   assert.equal(coach.prefersReduced(true, 'false'), true);
   assert.equal(coach.prefersReduced(false, 'true'), true);
   assert.equal(coach.prefersReduced(false, 'false'), false);
-  assert.equal(coach.shouldStart(idle()), true);
+  assert.equal(coach.shouldStart(idle()), false);
+  assert.equal(coach.shouldStart(idle({ requested: true })), true);
 });
 
 test('a blocked store does not throw and counts as unseen', () => {

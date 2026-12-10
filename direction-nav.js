@@ -628,15 +628,18 @@
     compact.className = 'dn-compact';
     var pilot = doc.createElement('a');
     pilot.className = 'dn-glass dn-30s';
-    pilot.href = '/decision-evaluator/';
-    pilot.textContent = 'Pilot';
-    pilot.setAttribute('aria-label', 'Start the Decision Evaluator pilot');
+    pilot.href = '/work/';
+    pilot.textContent = 'View work';
+    pilot.setAttribute('aria-label', 'View selected work');
     var mark = doc.createElement('a');
     mark.className = 'dn-mark';
     mark.href = (identity && identity.getAttribute('href')) || '/';
     mark.setAttribute('aria-label', (identity && identity.getAttribute('aria-label')) || 'Home');
+    var wordmark = identity && identity.querySelector('.hn-wordmark');
     var picture = identity && identity.querySelector('picture');
-    if (picture) {
+    if (wordmark) {
+      mark.appendChild(wordmark.cloneNode(true));
+    } else if (picture) {
       var clone = picture.cloneNode(true);
       var clonedImg = clone.querySelector('img');
       if (clonedImg) clonedImg.alt = '';

@@ -7,7 +7,7 @@ const diagrams = [
 const titles = ['Strategy / Opportunity map', 'Product / Experience design', 'Systems / Connected workflows'];
 const lane = document.querySelector('#panels');
 const isHome = !!(document.body && document.body.classList && document.body.classList.contains('home-page'));
-if (!(isHome && lane.children.length)) {
+if (lane && !(isHome && lane.children.length)) {
 for (let i = 0; i < 10; i++) {
   const panel = document.createElement('div');
   panel.className = 'panel';
@@ -18,7 +18,7 @@ for (let i = 0; i < 10; i++) {
 document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = diagrams[Number(el.dataset.art)]; });
 const hero = document.querySelector('.hero');
 const stage = document.querySelector('.stage');
-const panels = [...lane.children];
+const panels = lane ? [...lane.children] : [];
 const floor = document.querySelector('.floor');
 const glow = document.querySelector('.glow');
 const hint = document.querySelector('.scroll-hint');

@@ -36,9 +36,11 @@ test('the product site is public and the studio tool is unchanged', () => {
   assert.equal(studio.includes(pay), false);
   assert.equal(studio.includes('XMBzdzwk'), false);
   assert.match(studio, /href="\/decision-evaluator\/">The founder-led pilot offer<\/a>/);
-  assert.match(home, /href="\/decision-evaluator\/" class="btn-cobalt">Start the pilot/);
-  assert.match(home, /href="\/decision-evaluator\/" class="hx-persona-link">Start the pilot/);
-  assert.match(home, /href="\/decision-evaluator\/" class="btn-cobalt">Open the offer/);
+  assert.match(home, /href="\/work\/" class="btn-cobalt">View selected work/);
+  assert.match(home, /href="\/decision-evaluator\/" class="hx-pilot-link">Start the pilot/);
+  assert.match(home, /href="\/decision-evaluator\/" class="btn-outline">See the pilot/);
+  assert.equal(home.includes('class="btn-cobalt">Start the pilot'), false);
+  assert.equal(home.includes('XMBzdzwk'), false);
   assert.equal(home.includes('hx-eval-widget'), false);
   assert.match(home, /View all 17 projects/);
   assert.equal(read(path.join(root, 'navigation.js')).includes('/decision-evaluator'), false);

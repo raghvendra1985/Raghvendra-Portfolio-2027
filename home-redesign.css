@@ -1,6 +1,6 @@
 /* ============================================================
    HOME REDESIGN — custom styles for the new homepage layout
-   Design system: white #ffffff canvas, cobalt #0022cb accent,
+   Design system: charcoal #111214 default, accent #ffe100 with #111214 text,
    #f4f6fc surfaces, Space Grotesk headings, Inter body,
    22-28px border radius, 99px pills, chromatic cobalt shadows.
    ============================================================ */
@@ -224,22 +224,25 @@ a.hn-cta { text-decoration: none; }
 .btn-cobalt {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   padding: 14px 24px;
   border-radius: var(--r-pill);
-  background: var(--cobalt);
-  color: var(--white);
+  background: #ffe100;
+  color: #111214;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0,34,203,0.25);
+  box-shadow: none;
   transition: background 0.15s, box-shadow 0.15s;
+  min-height: 48px;
 }
 .btn-cobalt:hover {
-  background: var(--cobalt-hover);
-  box-shadow: 0 6px 20px rgba(0,34,203,0.35);
+  background: #ffe100;
+  color: #111214;
+  box-shadow: none;
 }
 .btn-ghost {
   display: inline-flex;
@@ -260,19 +263,21 @@ a.hn-cta { text-decoration: none; }
 .btn-outline {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   padding: 13px 22px;
   border-radius: var(--r-pill);
-  border: 1px solid var(--border);
-  background: var(--white);
-  color: var(--muted-2);
+  border: 1px solid #111214;
+  background: transparent;
+  color: #111214;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  min-height: 48px;
 }
-.btn-outline:hover { color: var(--ink); border-color: rgba(0,34,203,0.3); }
+.btn-outline:hover { color: #111214; background: #ffe100; border-color: #ffe100; }
 
 /* ---- Section header ------------------------------------ */
 .hx-section-header {
@@ -791,8 +796,8 @@ a.hn-cta { text-decoration: none; }
   display: block;
   padding: 14px;
   border-radius: var(--r-pill);
-  background: var(--cobalt);
-  color: var(--white);
+  background: #ffe100;
+  color: #111214;
   font-size: 13px;
   font-weight: 600;
   text-align: center;
@@ -830,4 +835,83 @@ a.hn-cta { text-decoration: none; }
   .hn-logo { height: 41px; }
   /* 179px lockup plus the full Recruiter View pill needs a tighter inset at 390px. Bar stays 72px. */
   .hn-inner { padding: 0 12px; gap: 8px; }
+}
+
+/* Name-forward brand. The logo SVG stays in the DOM for the shared header contract. */
+.hn-wordmark, .dn-mark .hn-wordmark { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+.dn-mark .hn-wordmark { align-items: center; text-align: center; }
+.dn-mark .hn-name { font-size: 14px; color: #F5F5F7; }
+.dn-mark .hn-title { font-size: 10px; color: #A9AEB8; }
+html:not([data-theme="dark"]) .dn-mark .hn-name { color: #111214; }
+html:not([data-theme="dark"]) .dn-mark .hn-title { color: #536173; }
+.hn-wordmark .hn-name { font-family: var(--font-display); font-size: 16px; font-weight: 650; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
+.hn-wordmark .hn-title { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-2); line-height: 1.2; }
+.footer-wordmark { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto 28px; text-decoration: none; }
+.footer-wordmark .hn-name { font-family: var(--font-display); font-size: 28px; font-weight: 650; letter-spacing: -0.03em; color: #111214; }
+.footer-wordmark .hn-title { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #536173; }
+html[data-theme="dark"] .footer-wordmark .hn-name { color: #F5F5F7; }
+html[data-theme="dark"] .footer-wordmark .hn-title { color: #A9AEB8; }
+
+.hx-pilot-link { font-size: 13px; font-weight: 600; color: #111214; text-decoration: underline; text-underline-offset: 0.22em; }
+html[data-theme="dark"] .hx-pilot-link { color: #A9AEB8; }
+.hx-also { margin-top: 14px; }
+
+.hx-employers { padding: 28px 0 8px; }
+.hx-kicker, .hx-employers h2 { font-family: var(--font-display); font-size: 13px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); margin: 0 0 16px; }
+.hx-employer-list { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0; padding: 0; }
+@media (max-width: 760px) { .hx-employer-list { padding-right: 132px; } }
+.hx-employer-list li { display: flex; align-items: center; min-height: 44px; }
+.hx-word { font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; letter-spacing: -0.03em; color: var(--ink); }
+.hx-employer-list img { height: 36px; width: auto; max-width: 112px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px 8px; }
+
+.hx-work-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 900px) { .hx-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hx-case-compact { padding: 0; overflow: hidden; margin: 0; height: 100%; }
+.hx-case-compact > a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.hx-case-media { display: block; aspect-ratio: 16/10; background: #1B1D22; overflow: hidden; }
+.hx-case-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hx-case-body { display: block; padding: 20px 22px 24px; }
+.hx-case-compact .hx-case-h3 { font-size: clamp(1.15rem, 1.6vw, 1.45rem); }
+.hx-case-compact .hx-case-desc { margin-bottom: 0; }
+.hx-case-solo { max-width: 420px; }
+.hx-ai { padding-top: 0; }
+.hx-work-header .hx-persona-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 8px; }
+
+.hx-quotes, .hx-writing { padding: 24px 0 56px; }
+.hx-quote-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .hx-quote-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hx-quote-card { border: 2px dashed #ffe100; border-radius: 22px; padding: 22px; background: #fff; color: #111214; }
+html[data-theme="dark"] .hx-quote-card { background: #1B1D22; color: #F5F5F7; }
+.hx-placeholder-flag { display: inline-block; margin: 0 0 14px; padding: 4px 10px; border-radius: 99px; background: #ffe100; color: #111214; font-size: 11px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+.hx-quote-card blockquote { margin: 0 0 16px; font-size: 1.05rem; line-height: 1.45; font-weight: 600; }
+.hx-quote-who, .hx-quote-role { margin: 0; font-size: 14px; }
+.hx-quote-role { color: #536173; }
+html[data-theme="dark"] .hx-quote-role { color: #A9AEB8; }
+.hx-writing-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hx-writing-list a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; color: #111214; text-decoration: underline; text-decoration-color: #ffe100; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+html[data-theme="dark"] .hx-writing-list a { color: #F5F5F7; }
+
+html:not([data-theme="dark"]) .hx-pill,
+html:not([data-theme="dark"]) .hx-work-pretitle,
+html:not([data-theme="dark"]) .hx-persona-tag { background: #ffe100; color: #111214; }
+html:not([data-theme="dark"]) .hn-nav a:hover,
+html:not([data-theme="dark"]) .hn-nav a.active,
+html:not([data-theme="dark"]) .hx-also a,
+html:not([data-theme="dark"]) .hx-persona-link,
+html:not([data-theme="dark"]) .hx-case-meta-co,
+html:not([data-theme="dark"]) .hx-work-more,
+html:not([data-theme="dark"]) .hx-metric-source a,
+html:not([data-theme="dark"]) .hx-metric-value,
+html:not([data-theme="dark"]) .hx-drawer-label,
+html:not([data-theme="dark"]) .hx-drawer-avail-label,
+html:not([data-theme="dark"]) .hx-drawer-stat-val,
+html:not([data-theme="dark"]) .hn-cta,
+html:not([data-theme="dark"]) .hn-cta-quiet { color: #111214; }
+html:not([data-theme="dark"]) .hx-work-more,
+html:not([data-theme="dark"]) .hx-persona-link { text-decoration: underline; text-decoration-color: #ffe100; text-underline-offset: 0.2em; }
+
+@media (max-width: 640px) {
+  .hx-actions { flex-direction: column; align-items: stretch; }
+  .hx-h1-intro { font-size: clamp(1.65rem, 7.4vw, 2rem); }
+  .footer-wordmark .hn-name { font-size: 22px; }
 }
