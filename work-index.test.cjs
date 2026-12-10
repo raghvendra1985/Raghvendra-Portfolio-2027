@@ -34,7 +34,7 @@ test('curated labels map onto existing work cards and stay off other pages', () 
   const services = fs.readFileSync(path.join(root, 'services/index.html'), 'utf8');
   const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(work, /data-view="gallery"/);
-  assert.equal((work.match(/class="wi-card"/g) || []).length, 18);
+  assert.equal((work.match(/class="wi-card"/g) || []).length, 19);
   assert.doesNotMatch(services, /data-view="gallery"/);
   assert.doesNotMatch(home, /data-view="gallery"/);
   assert.deepEqual(api.CURATED.map(item => item.label), [

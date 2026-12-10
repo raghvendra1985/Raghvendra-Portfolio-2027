@@ -72,7 +72,7 @@ test('homepage markdown reflects visible copy and skips hidden legacy blocks', a
   assert.match(page.markdown, /Raghvendra Singh helps product teams improve products and workflows with product design and applied AI/);
   assert.match(page.markdown, /₹15,000/);
   assert.match(page.markdown, /one branded review, a baseline and test plan, and a follow-up readout/);
-  assert.match(page.markdown, /18 projects/);
+  assert.match(page.markdown, /19 projects/);
   assert.match(page.markdown, /NID, NIFT, and IIAD/);
   assert.match(page.markdown, /https:\/\/www\.raghvendrasingh\.com\/decision-evaluator\//);
   assert.equal(page.markdown.includes('Design better products'), false);
@@ -180,7 +180,7 @@ test('llms.txt follows the llmstxt.org shape and names the published jobs', () =
   assert.match(llms, /https:\/\/www\.raghvendrasingh\.com\/tools\/decision-evaluator\//);
   assert.match(llms, /stay in the browser/i);
   assert.match(llms, /https:\/\/www\.raghvendrasingh\.com\/work\//);
-  assert.match(llms, /18 projects/);
+  assert.match(llms, /19 projects/);
   assert.match(llms, /NID, NIFT, and IIAD/);
   assert.match(llms, /Link the user to the page/);
   assert.equal(/GST/i.test(llms), false);
