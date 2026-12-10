@@ -234,7 +234,7 @@ test('mega menu groups keep every existing destination and the published pilot l
     assert.equal(seen[item.href], undefined, item.href);
     seen[item.href] = item.group;
   });
-  assert.equal(Object.keys(seen).length, 18);
+  assert.equal(Object.keys(seen).length, 19);
   const counts = {};
   dn.WORK_GROUPS.forEach(function (group) { if (group.id !== 'all') counts[group.id] = 0; });
   Object.keys(seen).forEach(function (href) {

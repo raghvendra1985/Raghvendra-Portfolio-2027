@@ -222,6 +222,28 @@
 .case-layout .case-frame .case-swatch-ink{background:#4A4A4A}
 .case-layout .case-frame .case-swatch-foot{background:#F0F5F5}
 
+/* Charcoal device frames. Screen content keeps its own colour; the bezel uses the site charcoal pair. */
+.case-layout .case-concept-label{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:#ffe100;color:#111214;font-size:.85rem;font-weight:700;letter-spacing:.01em}
+.case-layout .case-devices{display:grid;gap:clamp(18px,3vw,32px);margin-top:8px}
+.case-layout .case-device{margin:0;min-width:0}
+.case-layout .case-device figcaption{padding:12px 4px 0}
+.case-layout .case-laptop,.case-layout .case-phone{background:#1B1D22;color:#A9AEB8}
+.case-layout .case-laptop{border-radius:16px 16px 12px 12px;padding:10px 10px 0;box-shadow:0 28px 50px -32px #111214}
+.case-layout .case-laptop-top{display:flex;justify-content:center;align-items:center;height:16px}
+.case-layout .case-laptop-cam{width:7px;height:7px;border-radius:50%;background:#111214;box-shadow:inset 0 0 0 1.5px #3a3d44}
+.case-layout .case-laptop-chin{height:14px;margin:0 18%;border-radius:0 0 10px 10px;background:#111214}
+.case-layout .case-phone{width:min(100%,280px);margin-inline:auto;border-radius:32px;padding:12px 10px 14px;box-shadow:0 24px 40px -28px #111214}
+.case-layout .case-phone-ear{width:72px;height:8px;margin:2px auto 8px;border-radius:999px;background:#111214}
+.case-layout .case-device-screen{overflow:auto;overscroll-behavior:contain;background:#fff;max-height:min(62vh,560px);border-radius:6px;scrollbar-color:#A9AEB8 #111214}
+.case-layout .case-phone .case-device-screen{max-height:min(68vh,520px);border-radius:18px}
+.case-layout .case-device.is-fit .case-device-screen{max-height:none;overflow:visible}
+.case-layout .case-device-screen:focus-visible{outline:3px solid #ffe100;outline-offset:3px}
+.case-layout .case-device img{width:100%;height:auto;max-width:none;border-radius:0}
+.case-layout .case-device-row{display:grid;gap:16px}
+@media(min-width:960px){.case-layout .case-device-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.case-layout.case-ottara .case-phones{display:grid;gap:clamp(16px,2.5vw,28px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}
+@media(prefers-reduced-motion:reduce){.case-layout .case-device-screen{scroll-behavior:auto}}
+
 /* Sagacito: wide frames, two-up pairs, and scrollable boards. No new colours. */
 .case-layout.case-sagacito .case-meta{grid-template-columns:1fr}
 @media(min-width:701px){.case-layout.case-sagacito .case-meta{grid-template-columns:1fr 1fr}}
