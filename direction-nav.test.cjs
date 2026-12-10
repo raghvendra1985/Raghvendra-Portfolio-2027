@@ -225,6 +225,58 @@ test('styles keep the approved motion tokens, glass pills, and charcoal dark bac
   assert.match(intent, /body\.is-menu-open \.et-pill/);
 });
 
+test('mega menu groups keep every existing destination and the published pilot link', function () {
+  const seen = {};
+  dn.WORK.slice(1).forEach(function (item) {
+    assert.equal(typeof item.dek, 'string');
+    assert.ok(item.dek.length > 8, item.href);
+    assert.ok(item.group, item.href);
+    assert.equal(seen[item.href], undefined, item.href);
+    seen[item.href] = item.group;
+  });
+  assert.equal(Object.keys(seen).length, 18);
+  const counts = {};
+  dn.WORK_GROUPS.forEach(function (group) { if (group.id !== 'all') counts[group.id] = 0; });
+  Object.keys(seen).forEach(function (href) {
+    assert.equal(typeof counts[seen[href]], 'number', seen[href]);
+    counts[seen[href]] += 1;
+  });
+  Object.keys(counts).forEach(function (id) { assert.ok(counts[id] > 0, id); });
+  assert.equal(dn.matchesGroup(dn.WORK[1], 'leadership'), true);
+  assert.equal(dn.matchesGroup(dn.WORK[1], 'founder'), false);
+  assert.equal(dn.matchesGroup(dn.WORK[1], 'all'), true);
+
+  dn.KNOWLEDGE.slice(1).forEach(function (item) {
+    assert.ok(item.groups && item.groups.length, item.href);
+    assert.ok(item.dek, item.href);
+  });
+  dn.SYSTEMS.slice(1).forEach(function (item) {
+    assert.ok(Array.isArray(item.groups), item.href);
+    assert.ok(item.dek, item.href);
+  });
+  assert.equal(dn.SYSTEMS.some(function (item) { return item.href === '/tools/design-detective/' && item.groups.length === 0; }), true);
+
+  assert.equal(dn.MENUS.work.featured.href, '/work/nye-team/');
+  assert.match(dn.MENUS.work.featured.image, /nye-team\/cover-card\.webp$/);
+  assert.match(dn.MENUS.work.intro, /product design leadership, enterprise systems, and founder-built products/);
+  assert.equal(dn.MENUS.knowledge.featured.buy.href, 'https://rzp.io/rzp/O9NhPGpb');
+  assert.equal(dn.MENUS.systems.featured.buy.href, 'https://rzp.io/rzp/O9NhPGpb');
+  assert.match(dn.MENUS.systems.featured.buy.label, /15,000/);
+  assert.match(dn.MENUS.systems.featured.kicker, /15,000/);
+  assert.equal(source.includes('XMBzdzwk'), false);
+  assert.equal(source.includes('Big Shoulders') || source.includes('Inter Tight') || source.includes('Nunito'), false);
+
+  assert.equal(dn.gridStep(0, 'ArrowRight', 4, 2), 1);
+  assert.equal(dn.gridStep(0, 'ArrowDown', 4, 2), 2);
+  assert.equal(dn.gridStep(1, 'ArrowLeft', 4, 2), 0);
+  assert.equal(dn.gridStep(0, 'ArrowLeft', 4, 2), 0);
+  assert.equal(dn.gridStep(3, 'ArrowDown', 4, 2), 3);
+  assert.equal(dn.sectionStep(0, 'ArrowDown', 5), 1);
+  assert.equal(dn.sectionStep(0, 'ArrowUp', 5), 0);
+  assert.ok(dn.HOVER_OPEN_MS >= 120 && dn.HOVER_OPEN_MS <= 300);
+  assert.ok(dn.HOVER_CLOSE_MS >= dn.HOVER_OPEN_MS);
+});
+
 test('every shared header loads the direction nav and the logo svgs are untouched', function () {
   function walk(dir, acc) {
     for (const name of fs.readdirSync(dir)) {
