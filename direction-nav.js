@@ -580,7 +580,8 @@
       wasHidden = shouldHideNav(state);
       previousY = state.scrollY;
       var menuOpen = doc.body.classList.contains('is-menu-open');
-      bar.classList.toggle('is-away', wasHidden && !menuOpen);
+      var compact = view.matchMedia && view.matchMedia('(max-width: 1099px)').matches;
+      bar.classList.toggle('is-away', !compact && wasHidden && !menuOpen);
       doc.body.classList.toggle('dn-nav-away', wasHidden && !!(rail && rail.enabled));
     }
     var box0 = heroBox();
@@ -622,6 +623,24 @@
       return el;
     }
     return null;
+  }
+
+  function panelFoot(doc) {
+    var foot = doc.createElement('div');
+    foot.className = 'dn-panel-foot';
+    var tag = doc.createElement('p');
+    tag.textContent = 'Learn. Build. Thrive.';
+    var status = doc.createElement('a');
+    status.className = 'dn-panel-status';
+    status.href = '/decision-evaluator/';
+    var dot = doc.createElement('span');
+    dot.className = 'dn-status-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    status.appendChild(dot);
+    status.appendChild(doc.createTextNode('Taking on pilots'));
+    foot.appendChild(tag);
+    foot.appendChild(status);
+    return foot;
   }
 
   function buildCompact(doc, bar) {
@@ -679,6 +698,7 @@
     });
     list.appendChild(cta);
     panel.appendChild(list);
+    panel.appendChild(panelFoot(doc));
     doc.body.appendChild(panel);
     menu.addEventListener('click', function () {
       if (panel.classList.contains('is-open')) closeGrow(panel);
@@ -1217,6 +1237,7 @@
       panel._selectGroup = mega._selectGroup;
       panel.appendChild(close);
       panel.appendChild(mega);
+      panel.appendChild(panelFoot(doc));
       var intro = panel.querySelector('.dn-intro');
       if (intro && intro.id) panel.setAttribute('aria-describedby', intro.id);
       btn._dnPanel = panel;

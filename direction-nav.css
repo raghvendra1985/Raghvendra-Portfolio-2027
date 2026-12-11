@@ -247,7 +247,10 @@ a.dn-30s { color: var(--dn-offwhite); text-decoration: none; }
   width: auto;
   max-width: none;
   max-height: calc(100dvh - 92px);
-  padding: 16px;
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 .dn-grow-panel[data-kind="drop"] {
   position: fixed;
@@ -256,6 +259,13 @@ a.dn-30s { color: var(--dn-offwhite); text-decoration: none; }
   max-height: min(82vh, 720px);
   padding: 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dn-grow-panel[data-kind="drop"] .dn-mega {
+  flex: 1 1 auto;
+  min-height: min(460px, calc(100dvh - 160px));
+  max-height: calc(min(82vh, 720px) - 52px);
 }
 .dn-grow-panel[data-kind="drop"] .dn-close {
   position: absolute;
@@ -1034,3 +1044,58 @@ html:has(#motion-toggle[aria-pressed="true"]) .hn-bar.dn-bar {
 html:has(#motion-toggle[aria-pressed="true"]) .dn-sec-arrow { transform: none; }
 html:has(#motion-toggle[aria-pressed="true"]) .dn-grow-panel { clip-path: none; transform: none; }
 html:has(#motion-toggle[aria-pressed="true"]) .dn-stagger { transform: none; }
+
+/* Footer strip inside the open menu. Tagline is existing studio copy. */
+.dn-grow-panel[data-kind="sheet"] .dn-sheet-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 8px;
+}
+.dn-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid #2A2D34;
+  background: #111214;
+  color: #A9AEB8;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.dn-grow-panel[data-kind="sheet"] .dn-panel-foot {
+  margin: 12px -16px 0;
+}
+.dn-panel-foot p {
+  margin: 0;
+  color: #A9AEB8;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.dn-panel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #F5F5F7;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dn-panel-status:hover { color: #ffe100; }
+.dn-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe100;
+  flex: none;
+}
+@media (max-width: 420px) {
+  .dn-panel-foot { align-items: flex-start; flex-direction: column; gap: 6px; }
+}
