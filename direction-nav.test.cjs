@@ -263,6 +263,9 @@ test('mega menu groups keep every existing destination and the published pilot l
   assert.equal(dn.MENUS.systems.featured.buy.href, 'https://rzp.io/rzp/O9NhPGpb');
   assert.match(dn.MENUS.systems.featured.buy.label, /15,000/);
   assert.match(dn.MENUS.systems.featured.kicker, /15,000/);
+  assert.equal(source.includes('Learn. Build. Thrive.'), true);
+  assert.match(source, /dn-panel-foot/);
+  assert.match(source, /Taking on pilots/);
   assert.equal(source.includes('XMBzdzwk'), false);
   assert.equal(source.includes('Big Shoulders') || source.includes('Inter Tight') || source.includes('Nunito'), false);
 

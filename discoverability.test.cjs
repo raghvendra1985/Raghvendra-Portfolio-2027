@@ -99,11 +99,11 @@ test('decision evaluator Service and FAQPage JSON-LD match the visible pilot and
   assert.equal(page.includes('Raghvendra Singh'), true);
 
   assert.equal(faq['@context'], 'https://schema.org');
-  const questions = [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map(match => ({
+  const questions = [...html.matchAll(/<button type="button" class="faq-q"[^>]*>([\s\S]*?)<\/button>[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map(match => ({
     name: textOf(match[1]),
     text: textOf(match[2]),
   }));
-  assert.equal(questions.length, 6);
+  assert.equal(questions.length, 12);
   assert.equal(faq.mainEntity.length, questions.length);
   faq.mainEntity.forEach((entity, index) => {
     assert.equal(entity['@type'], 'Question');
@@ -111,7 +111,10 @@ test('decision evaluator Service and FAQPage JSON-LD match the visible pilot and
     assert.equal(entity.acceptedAnswer['@type'], 'Answer');
     assert.equal(entity.acceptedAnswer.text, questions[index].text);
   });
-  assert.equal(/gst|tax/i.test(JSON.stringify(faq)), false);
+  const faqJson = JSON.stringify(faq);
+  assert.match(faqJson, /GST is not charged at this time/);
+  assert.match(faqJson, /GST at 18%/);
+  assert.match(faqJson, /full refund if cancelled before work starts|cancel before work starts/i);
 });
 
 test('llms.txt and negotiated markdown stay valid after the discoverability markup', async () => {

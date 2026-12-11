@@ -9,8 +9,9 @@
 <script>(function(){try{var k='et-type-preview',ok=/^(current|a|b|c)$/,q=new URLSearchParams(location.search).get('type'),s=null;try{s=localStorage.getItem(k)}catch(e){}var t=q&&ok.test(q)?q:(s&&ok.test(s)?s:'a');document.documentElement.setAttribute('data-type',t);if(q&&ok.test(q))try{localStorage.setItem(k,q)}catch(e){}}catch(e){document.documentElement.setAttribute('data-type','a')}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Product Decision Evaluator · Turn design critique into one fix to test · Elevate Thrive</title>
-<meta name="description" content="Product Decision Evaluator by Elevate Thrive. Bring a screenshot or link, rate four decision criteria, and leave with one priority fix and a test plan. Free browser demo, or a founder-led team pilot for ₹15,000 one-time.">
+<title>Product Decision Evaluator · Turn design critique into one fix to test · Elevate Thrive</title><link rel="canonical" href="https://www.raghvendrasingh.com/decision-evaluator/"><meta property="og:title" content="Product Decision Evaluator · Turn design critique into one fix to test · Elevate Thrive"><meta property="og:description" content="Product Decision Evaluator by Elevate Thrive. Bring a screenshot or link, rate four decision criteria, and leave with one priority fix and a test plan."><meta property="og:url" content="https://www.raghvendrasingh.com/decision-evaluator/"><meta property="og:type" content="website"><meta property="og:image" content="https://www.raghvendrasingh.com/assets/og-home.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.raghvendrasingh.com/assets/og-home.png">
+<meta name="description" content="Product Decision Evaluator by Elevate Thrive. Bring a screenshot or link, rate four decision criteria, and leave with one priority fix and a test plan.">
+<link rel="stylesheet" href="fonts/_downloaded-faces.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,6 +37,62 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the team pilot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The team pilot is a founder-led, one-time engagement, not a subscription. The Decision Evaluator is still being built, so this is an early pilot of a product in development, not a finished platform."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does the pilot run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It runs for 14 days from the agreed start date after payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's included in the ₹15,000 team pilot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It includes one branded review of a chosen flow, a baseline and written test plan, and one follow-up readout, delivered directly by me. One branded review run with Raghvendra, a baseline and test plan, and a follow-up readout of what changed. It's a one-time fee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is GST charged?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GST is not charged at this time, as I am a solo entrepreneur and GST registration is in process. Once GST registration is complete, this page and future invoices will be updated to include GST at 18%, as applicable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is payment due?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Payment is due in full at checkout, before the pilot starts, through the Razorpay payment page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the refund policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you cancel before work starts, you will receive a full refund to the original payment method, usually within 7–14 working days. Because this is an early pilot of a platform still being built, you will also receive a full refund if the pilot cannot be delivered as described, or if the product does not work as presented. Once work has started and the pilot is delivered as described, the fee is otherwise not refundable for a change of mind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who do I contact?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For refunds or invoice questions, write to hello@raghvendrasingh.com."
+      }
+    },
     {
       "@type": "Question",
       "name": "What do I need to bring?",
@@ -66,14 +123,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. The score is a structured self-assessment that helps a team agree on one priority. Business results are recorded separately, with a baseline, sample and time period, so a UX rating is never presented as measured performance."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What's included in the ₹15,000 team pilot?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "One branded review run with Raghvendra, a baseline and test plan, and a follow-up readout of what changed. It's a one-time fee."
       }
     },
     {
@@ -237,7 +286,16 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
 .plans-bg{background:var(--paper);border-block:1px solid var(--border)}
 .plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:960px;margin-inline:auto}
 .plan-card{position:relative;background:#fff;border:1px solid var(--border);border-radius:20px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;min-width:0}
-.plan-card.team{border:2px solid var(--blue);box-shadow:0 18px 40px #0022cb1f}
+.plan-card.team{background:#111214;color:#F5F5F7;border:1px solid #1B1D22;box-shadow:none}
+.plan-card.team h3,.plan-card.team .plan-price,.plan-card.team .pilot-terms h4{font-family:"Space Grotesk",Inter,sans-serif;color:#F5F5F7}
+.plan-card.team .plan-price{color:#ffe100}
+.plan-card.team .plan-price small{color:#A9AEB8}
+.plan-card.team .plan-for,.plan-card.team .plan-span,.plan-card.team .plan-gst,.plan-card.team .pilot-terms p,.plan-card.team .plan-fine,.plan-card.team .pay-note{color:#A9AEB8}
+.plan-card.team .plan-span,.plan-card.team .plan-gst{margin:0 0 8px;font-family:Inter,sans-serif;font-size:.95rem}
+.plan-card.team ul li::before{background:#1B1D22;color:#ffe100}
+.plan-card.team .button.primary{background:#ffe100;border-color:#ffe100;color:#111214;font-family:Inter,sans-serif}
+.plan-card.team .button:not(.primary){background:transparent;color:#F5F5F7;border-color:#2A2D34}
+.plan-card.team a{color:#ffe100}
 .badge{position:absolute;top:-13px;left:24px;background:var(--sun);color:#151a2b;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:100px}
 .plan-for{color:var(--muted);margin-bottom:14px}
 .plan-price{font-size:2.3rem;font-weight:800;letter-spacing:-.04em;margin:0 0 4px;line-height:1.1}
@@ -256,13 +314,17 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
 .quotes figure{margin:0}
 .quotes blockquote{margin:0 0 10px;font-size:1.05rem}
 /* faq */
-.faq{max-width:820px;margin-inline:auto}
-.faq details{border-bottom:1px solid var(--border)}
-.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-weight:700;font-size:1.05rem;cursor:pointer;list-style:none;min-height:44px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:1.4rem;font-weight:500;color:var(--blue);flex:none}
-.faq details[open] summary::after{content:"–"}
-.faq details p{margin:0 0 18px;color:var(--muted);max-width:68ch}
+.faq{max-width:820px;margin-inline:auto;background:#111214;color:#F5F5F7;border-radius:20px;padding:6px 22px}
+.faq-item{border-bottom:1px solid #2A2D34}
+.faq-item h3{margin:0;font-size:1rem;font-weight:500}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:16px 0;border:0;background:transparent;color:#F5F5F7;font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;font-size:1.05rem;line-height:1.3;text-align:left;cursor:pointer;min-height:44px}
+.faq-q::after{content:"+";font-size:1.4rem;font-weight:500;color:#ffe100;flex:none}
+.faq-q[aria-expanded="true"]::after{content:"–"}
+.faq-a{display:none}
+.faq-item.is-open .faq-a{display:block}
+.faq-a p{margin:0 0 18px;color:#A9AEB8;max-width:68ch;font-family:Inter,sans-serif}
+.faq-a a{color:#ffe100}
+.faq-q:focus-visible{outline:3px solid #ffe100;outline-offset:3px}
 /* cta / lead form */
 .cta{background:var(--blue);color:#fff;position:relative;overflow:hidden}
 .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,#3d57ff 0%,transparent 55%);pointer-events:none}
@@ -322,6 +384,26 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
 <link rel="stylesheet" href="type.css">
 <link rel="stylesheet" href="landing.css">
 <link rel="stylesheet" href="coach.css">
+<style>
+.editorial .plan-card.team{background:#111214;color:#F5F5F7;border:1px solid #1B1D22;box-shadow:none}
+.editorial .plan-card.team h3,
+.editorial .plan-card.team li,
+.editorial .plan-card.team .pilot-terms h4{color:#F5F5F7;font-family:"Space Grotesk",Inter,sans-serif}
+.editorial .plan-card.team .plan-price{color:#ffe100;font-family:"Space Grotesk",Inter,sans-serif}
+.editorial .plan-card.team .plan-price small,
+.editorial .plan-card.team .plan-for,
+.editorial .plan-card.team .plan-span,
+.editorial .plan-card.team .plan-gst,
+.editorial .plan-card.team .pilot-terms p,
+.editorial .plan-card.team .plan-fine,
+.editorial .plan-card.team .pay-note{color:#A9AEB8;font-family:Inter,sans-serif}
+.editorial .plan-card.team ul li::before{background:#1B1D22;color:#ffe100}
+.editorial .plan-card.team .button.primary{background:#ffe100;border-color:#ffe100;color:#111214}
+.editorial .plan-card.team .button:not(.primary){background:transparent;color:#F5F5F7;border-color:#2A2D34}
+.editorial .plan-card.team a{color:#ffe100}
+.editorial .faq-q,.editorial .faq-a p{font-family:Inter,sans-serif}
+.editorial .faq-q{font-family:"Space Grotesk",Inter,sans-serif;color:#F5F5F7}
+</style>
 </head>
 <body data-dock-page="index" class="editorial">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -613,11 +695,14 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
         <h3 id="plan-team" style="margin-top:12px">Team pilot</h3>
         <p class="plan-for">For startups and product teams with one flow that matters.</p>
         <p class="plan-price">₹15,000 <small>one-time</small></p>
+        <p class="plan-span">14 days from the agreed start date after payment.</p>
+        <p class="plan-gst">GST is not charged at this time.</p>
         <ul>
-          <li>One branded review, run with Raghvendra</li>
-          <li>Baseline and test plan</li>
-          <li>Follow-up readout</li>
+          <li>One branded review of a chosen flow</li>
+          <li>A baseline and written test plan</li>
+          <li>One follow-up readout</li>
         </ul>
+        <p class="plan-span">One branded review run with Raghvendra, a baseline and test plan, and a follow-up readout of what changed.</p>
         <div class="pilot-terms" id="pilot-terms">
           <div>
             <h4>Pilot duration</h4>
@@ -679,13 +764,19 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
 <section class="section steps-bg" id="faq" aria-labelledby="faq-title" data-dock="pilot">
   <div class="wrap">
     <div class="section-head center"><p class="eyebrow">FAQ</p><h2 id="faq-title" data-lines>Questions buyers ask</h2></div>
-    <div class="faq">
-      <details><summary>What do I need to bring?</summary><p>A screenshot or a link to the flow you want to decide on. You can also start from a worked example to see how a review works.</p></details>
-      <details><summary>What are the four criteria?</summary><p>Clarity (can users tell what they're deciding and what happens next?), Recovery (can they undo or correct a mistake?), Effort (does the flow reuse what they've already provided?) and Feedback (can they tell whether an action is pending, complete or needs attention?). Each is rated 0–2.</p></details>
-      <details><summary>Is my data stored or shared?</summary><p>In the browser demo, ratings, notes, screenshots and drafts stay in your browser's local storage on your device. They are not sent to an Elevate Thrive server. See the <a href="privacy.html">privacy note</a>.</p></details>
-      <details><summary>Is the score a validated benchmark?</summary><p>No. The score is a structured self-assessment that helps a team agree on one priority. Business results are recorded separately, with a baseline, sample and time period, so a UX rating is never presented as measured performance.</p></details>
-      <details><summary>What's included in the ₹15,000 team pilot?</summary><p>One branded review run with Raghvendra, a baseline and test plan, and a follow-up readout of what changed. It's a one-time fee.</p></details>
-      <details><summary>How do I start a pilot?</summary><p>Fill in the short form below or email <a href="mailto:hello@raghvendrasingh.com?subject=Decision%20Evaluator%20team%20pilot">hello@raghvendrasingh.com</a>. You'll get a reply to agree the flow and timing.</p></details>
+    <div class="faq" id="faq-list">
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-pilot" id="faq-q-pilot">What is the team pilot?</button></h3><div class="faq-a" id="faq-a-pilot" role="region" aria-labelledby="faq-q-pilot"><p>The team pilot is a founder-led, one-time engagement, not a subscription. The Decision Evaluator is still being built, so this is an early pilot of a product in development, not a finished platform.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-length" id="faq-q-length">How long does the pilot run?</button></h3><div class="faq-a" id="faq-a-length" role="region" aria-labelledby="faq-q-length"><p>It runs for 14 days from the agreed start date after payment.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-included" id="faq-q-included">What's included in the ₹15,000 team pilot?</button></h3><div class="faq-a" id="faq-a-included" role="region" aria-labelledby="faq-q-included"><p>It includes one branded review of a chosen flow, a baseline and written test plan, and one follow-up readout, delivered directly by me. One branded review run with Raghvendra, a baseline and test plan, and a follow-up readout of what changed. It's a one-time fee.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-gst" id="faq-q-gst">Is GST charged?</button></h3><div class="faq-a" id="faq-a-gst" role="region" aria-labelledby="faq-q-gst"><p>GST is not charged at this time, as I am a solo entrepreneur and GST registration is in process. Once GST registration is complete, this page and future invoices will be updated to include GST at 18%, as applicable.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-pay" id="faq-q-pay">When is payment due?</button></h3><div class="faq-a" id="faq-a-pay" role="region" aria-labelledby="faq-q-pay"><p>Payment is due in full at checkout, before the pilot starts, through the Razorpay payment page.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-refund" id="faq-q-refund">What is the refund policy?</button></h3><div class="faq-a" id="faq-a-refund" role="region" aria-labelledby="faq-q-refund"><p>If you cancel before work starts, you will receive a full refund to the original payment method, usually within 7–14 working days. Because this is an early pilot of a platform still being built, you will also receive a full refund if the pilot cannot be delivered as described, or if the product does not work as presented. Once work has started and the pilot is delivered as described, the fee is otherwise not refundable for a change of mind.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-contact" id="faq-q-contact">Who do I contact?</button></h3><div class="faq-a" id="faq-a-contact" role="region" aria-labelledby="faq-q-contact"><p>For refunds or invoice questions, write to <a href="mailto:hello@raghvendrasingh.com">hello@raghvendrasingh.com</a>.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-bring" id="faq-q-bring">What do I need to bring?</button></h3><div class="faq-a" id="faq-a-bring" role="region" aria-labelledby="faq-q-bring"><p>A screenshot or a link to the flow you want to decide on. You can also start from a worked example to see how a review works.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-criteria" id="faq-q-criteria">What are the four criteria?</button></h3><div class="faq-a" id="faq-a-criteria" role="region" aria-labelledby="faq-q-criteria"><p>Clarity (can users tell what they're deciding and what happens next?), Recovery (can they undo or correct a mistake?), Effort (does the flow reuse what they've already provided?) and Feedback (can they tell whether an action is pending, complete or needs attention?). Each is rated 0–2.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-data" id="faq-q-data">Is my data stored or shared?</button></h3><div class="faq-a" id="faq-a-data" role="region" aria-labelledby="faq-q-data"><p>In the browser demo, ratings, notes, screenshots and drafts stay in your browser's local storage on your device. They are not sent to an Elevate Thrive server. See the <a href="privacy.html">privacy note</a>.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-score" id="faq-q-score">Is the score a validated benchmark?</button></h3><div class="faq-a" id="faq-a-score" role="region" aria-labelledby="faq-q-score"><p>No. The score is a structured self-assessment that helps a team agree on one priority. Business results are recorded separately, with a baseline, sample and time period, so a UX rating is never presented as measured performance.</p></div></div>
+      <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-start" id="faq-q-start">How do I start a pilot?</button></h3><div class="faq-a" id="faq-a-start" role="region" aria-labelledby="faq-q-start"><p>Fill in the short form below or email <a href="mailto:hello@raghvendrasingh.com?subject=Decision%20Evaluator%20team%20pilot">hello@raghvendrasingh.com</a>. You'll get a reply to agree the flow and timing.</p></div></div>
     </div>
   </div>
 </section>
@@ -787,6 +878,28 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
     status.style.color='';
     status.textContent='Opening your email app… If nothing opens, email hello@raghvendrasingh.com.';
     window.location.href='mailto:hello@raghvendrasingh.com?subject='+encodeURIComponent('Decision Evaluator team pilot · '+name)+'&body='+encodeURIComponent(body);
+  });
+})();
+(function(){
+  var root=document.getElementById('faq-list');if(!root)return;
+  var buttons=[].slice.call(root.querySelectorAll('.faq-q'));
+  function setOpen(btn, open){
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    var item=btn.closest('.faq-item');
+    if(item) item.classList.toggle('is-open', open);
+  }
+  buttons.forEach(function(btn, index){
+    btn.addEventListener('click', function(){ setOpen(btn, btn.getAttribute('aria-expanded')!=='true'); });
+    btn.addEventListener('keydown', function(event){
+      var next=null;
+      if(event.key==='ArrowDown') next=buttons[Math.min(buttons.length-1, index+1)];
+      else if(event.key==='ArrowUp') next=buttons[Math.max(0, index-1)];
+      else if(event.key==='Home') next=buttons[0];
+      else if(event.key==='End') next=buttons[buttons.length-1];
+      if(!next||next===btn) return;
+      event.preventDefault();
+      next.focus();
+    });
   });
 })();
 </script>
