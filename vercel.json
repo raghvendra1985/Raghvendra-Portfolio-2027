@@ -27,7 +27,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(?:css|js|mjs|woff2|ttf|svg|png|jpg|jpeg|webp|avif|gif|ico|webmanifest|mp3|mp4|webm)",
+      "source": "/(.*)\\.(css|js|mjs|woff2|ttf|svg|png|jpg|jpeg|webp|avif|gif|ico|webmanifest|mp3|mp4|webm)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
       ]
