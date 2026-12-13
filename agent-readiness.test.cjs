@@ -231,6 +231,11 @@ test('edge middleware rewrites markdown before the filesystem, and the API still
   assert.equal(vercel.rewrites[0].destination, '/decision-evaluator/index.html');
   assert.equal(vercel.headers[0].headers[0].key, 'Vary');
   assert.equal(vercel.headers[0].headers[0].value, 'Accept');
+  const stripCors = vercel.routes.find(rule =>
+    rule.transforms?.some(transform => transform.op === 'delete' && transform.target?.key === 'Access-Control-Allow-Origin')
+  );
+  assert.equal(stripCors?.continue, true);
+  assert.equal(stripCors?.src, '^/(?!api/markdown/?$).*$');
   const {markdownApiPath} = await import('./lib/negotiate.mjs');
   const browser = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
   assert.equal(markdownApiPath('/', 'text/markdown'), '/api/markdown?path=%2F');
