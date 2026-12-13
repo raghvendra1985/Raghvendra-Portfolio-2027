@@ -33,6 +33,19 @@
       ]
     }
   ],
+  "routes": [
+    {
+      "src": "^/(?!api/markdown/?$).*$",
+      "continue": true,
+      "transforms": [
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": { "key": "Access-Control-Allow-Origin" }
+        }
+      ]
+    }
+  ],
   "functions": {
     "api/enquiry.js": {
       "maxDuration": 10
