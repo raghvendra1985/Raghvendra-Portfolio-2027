@@ -29,7 +29,7 @@
     for (const el of reveals) {
       const rect = el.getBoundingClientRect();
       const entry = disabled ? 1 : Math.max(0, Math.min(1, (height - rect.top) / Math.max(1, Math.min(rect.height, height) * .6)));
-      el.style.setProperty('--reveal-opacity', String(.3 + .7 * entry));
+      el.style.setProperty('--reveal-opacity', '1');
       el.style.setProperty('--reveal-y', `${24 * (1 - entry)}px`);
     }
   }

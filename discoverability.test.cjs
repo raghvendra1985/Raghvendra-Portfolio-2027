@@ -121,7 +121,8 @@ test('llms.txt and negotiated markdown stay valid after the discoverability mark
   assert.equal(/GST/i.test(llms), false);
   const sitemap = read('sitemap.xml');
   assert.equal(sitemap.includes('github.com'), false);
-  assert.equal(sitemap.includes(`${origin}/llms.txt`), true);
+  assert.equal(sitemap.includes(`${origin}/llms.txt`), false);
+  assert.equal(sitemap.includes('_backup'), false);
   const {htmlToMarkdown} = await import('./lib/html-to-markdown.mjs');
   const landing = read('decision-evaluator/index.html');
   const markdown = htmlToMarkdown(landing, {pageUrl: `${origin}/decision-evaluator/`});

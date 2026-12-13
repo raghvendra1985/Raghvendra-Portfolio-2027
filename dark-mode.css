@@ -247,6 +247,7 @@ html[data-theme="dark"] .case-chapters {
     border-color: #2A2D34;
   }
 
+html[data-theme="dark"] .case-study dl > div,
 html[data-theme="dark"] .case-layout .case-meta > div,
 html[data-theme="dark"] .case-layout .case-frame,
 html[data-theme="dark"] .case-layout .case-glance-grid > div,
@@ -302,6 +303,13 @@ html[data-theme="dark"] .case-study a.case-chip-primary {
   }
 
 html[data-theme="dark"] .case-study a:focus-visible { outline-color: #ffe100; }
+
+html[data-theme="dark"] .classroom-evidence-card .classroom-title { color: #1D1D1F; }
+html[data-theme="dark"] .classroom-evidence-card .classroom-desc { color: #3E4A68; }
+html[data-theme="dark"] .classroom-evidence-card .classroom-pill { color: #5C4A00; }
+html[data-theme="dark"] .inner-page .founder .editorial-grid p { color: #C5CEDD; }
+html[data-theme="dark"] .services-page .engagement-card.is-open p { color: #C5CEDD; }
+html[data-theme="dark"] .lanyard-back-tag { color: #7DD3FC; background: #0F172A; }
 
 html[data-theme="dark"] body .et-pill,
 html[data-theme="dark"] body .et-next {
