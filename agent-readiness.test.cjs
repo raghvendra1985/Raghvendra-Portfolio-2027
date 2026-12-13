@@ -189,7 +189,7 @@ test('llms.txt follows the llmstxt.org shape and names the published jobs', () =
   assert.match(llms, /hello@raghvendrasingh\.com/);
   assert.match(llms, /https:\/\/www\.raghvendrasingh\.com\/cv\.pdf/);
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  assert.match(sitemap, /https:\/\/www\.raghvendrasingh\.com\/llms\.txt/);
+  assert.equal(sitemap.includes('https://www.raghvendrasingh.com/llms.txt'), false);
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
   assert.match(robots, /Sitemap: https:\/\/www\.raghvendrasingh\.com\/sitemap\.xml/);
   assert.match(robots, /https:\/\/www\.raghvendrasingh\.com\/llms\.txt/);

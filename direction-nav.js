@@ -24,7 +24,7 @@
     { href: '/work/crowley/', group: 'enterprise', role: 'Staff UX Consultant · Nagarro', title: 'Unifying freight quoting across a fragmented supply chain', dek: 'Documented a three-step freight quoting flow and its design-system patterns.', thumb: '/assets/work/crowley/cover-card.webp' },
     { href: '/work/gwk-ghostwriter/', group: 'founder', role: 'Founder / product builder', title: 'A personal AI LinkedIn studio — memory, voice, and a research-to-post workflow', dek: 'Built a runnable research-to-post prototype with persistent voice and source handling.', thumb: '/assets/work/gwk-ghostwriter/cover-card.webp' },
     { href: '/work/2886/', group: 'independent', role: 'Designer', title: 'Craft technique, modern cut', dek: 'Artisan-led fashion brand named after the founder’s ancestral weaving village — traditional craft with minimal modern design.', thumb: '/assets/work/2886/cover-card.webp' },
-    { href: '/work/bolo-buddy/', group: 'founder', role: 'Cofounder', title: 'Culturally rooted bedtime stories for Indian children', dek: 'Live product at bolobuddy.in for Indian families seeking culturally rooted, screen-free bedtime stories.', thumb: '/assets/work/bolo-buddy/cover.png' },
+    { href: '/work/bolo-buddy/', group: 'founder', role: 'Cofounder', title: 'Culturally rooted bedtime stories for Indian children', dek: 'Live product at bolobuddy.in for Indian families seeking culturally rooted, screen-free bedtime stories.', thumb: '/assets/work/bolo-buddy/cover.webp' },
     { href: '/work/eqty/', group: 'leadership', role: 'Founding Design Partner', title: 'A modular fintech operating system, from strategy to architecture', dek: 'Founding design partnership for a modular fintech OS — trust, workflows, and clarity across complex financial systems.', thumb: '/assets/work/eqty/gallery-01.svg' },
     { href: '/work/growing-with-kid/', group: 'founder', role: 'Solo founder', title: 'Small moments. Big yaadein.', dek: 'Activities, stories, rituals and keepsakes for Indian families, ages 3–9.', thumb: '/assets/work/growing-with-kid/cover-card.webp' },
     { href: '/work/hempel/', group: 'enterprise', role: 'Staff UX Consultant', title: 'Workshop insights into digitized coatings procurement', dek: 'A three-month advisory that ranked procurement friction by ROI and informed MyHempel’s core feature set.', thumb: '/assets/work/hempel/gallery-01.svg' },
@@ -823,6 +823,8 @@
       img.src = item.thumb;
       img.width = 44;
       img.height = 44;
+      img.loading = 'lazy';
+      img.decoding = 'async';
       a.appendChild(img);
     }
     var copy = doc.createElement('span');

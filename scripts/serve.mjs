@@ -14,7 +14,7 @@ const mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=ut
 async function publicFile(pathname) {
   const path = decodeURIComponent(pathname);
   const segments = path.split('/');
-  if (segments.some(segment => segment.startsWith('.') || segment === 'node_modules' || segment === 'scripts')) return null;
+  if (segments.some(segment => (segment.startsWith('.') && segment !== '.well-known') || segment === 'node_modules' || segment === 'scripts')) return null;
   let file = resolve(root, `.${path}`);
   if (relative(root, file).startsWith(`..${sep}`) || relative(root, file) === '..') return null;
   const info = await stat(file);
@@ -29,6 +29,10 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
   const pathname = new URL(req.url, 'http://localhost').pathname;
+  if (pathname === '/_vercel/insights/script.js') {
+    res.writeHead(200, {'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache'});
+    return res.end(req.method === 'HEAD' ? undefined : '/* Served by Vercel on deploy. */');
+  }
   const accept = req.headers.accept || req.headers.Accept || '';
   const result = negotiate({method: req.method, pathname, accept, manifest});
   if (!result.pass) {

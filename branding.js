@@ -1,6 +1,7 @@
 /* Brand treatment follows scroll position; originals remain in the supplied brand folder. */
 (() => {
   const header = document.querySelector('.header');
+  if (!header) return;
   const hero = document.querySelector('.hero');
   const stage = document.querySelector('.stage');
   const darkSection = document.querySelector('.founder');

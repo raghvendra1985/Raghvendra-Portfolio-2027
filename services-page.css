@@ -48,3 +48,18 @@
 @media(max-width:900px){.svc-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.services-page .services-process{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.services-page *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* The advisory band is an inline two-column grid. At phone width its columns
+   refuse to shrink, so the page (and the fixed menu) scroll sideways. */
+.advisory-checkout-section,
+.advisory-checkout-section > div,
+.advisory-checkout-section li { min-width: 0; max-width: 100%; }
+@media (max-width: 760px) {
+  .advisory-checkout-section > div {
+    grid-template-columns: 1fr !important;
+    padding: 24px 20px !important;
+    gap: 20px !important;
+  }
+  .advisory-checkout-section ul { grid-template-columns: 1fr !important; }
+  .advisory-checkout-section li { overflow-wrap: anywhere; }
+}
