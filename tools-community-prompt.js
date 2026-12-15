@@ -15,12 +15,18 @@
   if(get(JOINED))return;
   var d=Number(get(DISMISSED)||0);if(d&&Date.now()-d<SNOOZE_DAYS*864e5)return;
   var shown=false,waiting=false;
-  function leadVisible(){
-    var form=document.getElementById('practice-subscribe')||document.querySelector('main form.footer-news-form, main form.lead-capture');
-    if(!form)return false;
-    var rect=form.getBoundingClientRect();
+  function inView(el){
+    if(!el||el.hidden)return false;
+    var style=window.getComputedStyle(el);
+    if(style.display==='none'||style.visibility==='hidden')return false;
+    var rect=el.getBoundingClientRect();
     var height=window.innerHeight||document.documentElement.clientHeight||0;
     return rect.height>0&&rect.width>0&&rect.bottom>0&&rect.top<height;
+  }
+  function leadVisible(){
+    var form=document.getElementById('practice-subscribe')||document.querySelector('main form.footer-news-form, main form.lead-capture');
+    var result=document.querySelector('#studio-tool .tool-result');
+    return inView(form)||inView(result);
   }
   function armRetry(){
     if(waiting)return;
