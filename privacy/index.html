@@ -28,7 +28,9 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script src="/tracking.js" defer></script>
 <script>
 (function() {
   // Capture UTM parameters & Referrer attribution into sessionStorage
@@ -42,7 +44,6 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
     if (!sessionStorage.getItem("ht_attribution")) {
       const data = { source: utmSource, medium: utmMedium, campaign: utmCampaign, landedAt: new Date().toISOString(), page: window.location.pathname };
       sessionStorage.setItem("ht_attribution", JSON.stringify(data));
-      if (window.va) window.va("event", { name: "lead_attribution", data: data });
     }
   } catch (err) {}
 })();

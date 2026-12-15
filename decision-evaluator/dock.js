@@ -67,6 +67,8 @@
     var href=s.href,external=false;
     if(key==='buy'){var l=razorpayLink();if(l){href=l;external=true;}}
     pill.setAttribute('href',href);
+    if(key==='buy' && external) pill.setAttribute('data-track-location','dock');
+    else pill.removeAttribute('data-track-location');
     if(external){pill.target='_blank';pill.rel='noopener';}else{pill.removeAttribute('target');pill.removeAttribute('rel');}
     if(s.variant)pill.setAttribute('data-variant',s.variant);else pill.removeAttribute('data-variant');
     pill.setAttribute('data-state',key);

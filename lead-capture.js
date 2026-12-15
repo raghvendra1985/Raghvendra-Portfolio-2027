@@ -55,6 +55,16 @@
     return String(source || 'lead').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'lead';
   }
 
+  function storedCampaign(view) {
+    try {
+      const storage = view && view.sessionStorage;
+      if (!storage || typeof storage.getItem !== 'function') return 'organic';
+      const attr = JSON.parse(storage.getItem('ht_attribution') || 'null');
+      if (attr && attr.campaign) return String(attr.campaign);
+    } catch (error) {}
+    return 'organic';
+  }
+
   function track(view, name, data) {
     if (view && view.va) view.va('event', { name: name, data: data });
     if (view && view.posthog && typeof view.posthog.capture === 'function') view.posthog.capture(name, data);
@@ -120,6 +130,9 @@
       return { ok: false, error: result.error || 'failed' };
     }
     track(view, 'lead_signup', { source: source });
+    const signup = { form: 'lead_magnet', interest: 'Both', source: source, campaign: storedCampaign(view) };
+    if (view && view.etTrack) view.etTrack('newsletter_signup', signup);
+    else track(view, 'newsletter_signup', signup);
     say(SUCCESS);
     if (form.reset) form.reset();
     if (consent) consent.checked = true;

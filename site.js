@@ -59,7 +59,26 @@ if (brief) {
       form.elements.source.value = (intent ? path + '?for=' + intent : path) + attrTag;
     }
   }
+  function trackAdvisory(delivery, data) {
+    let source = '';
+    let campaign = '';
+    try {
+      const store = typeof sessionStorage !== 'undefined' ? sessionStorage : null;
+      const attr = store ? JSON.parse(store.getItem('ht_attribution') || '{}') : {};
+      source = attr.source || '';
+      campaign = attr.campaign || '';
+    } catch (error) {}
+    if (typeof window === 'undefined' || !window.etTrack) return;
+    window.etTrack('advisory_enquiry_submit', {
+      interest: data.get('interest') || '',
+      intent: data.get('intent') || '',
+      source: source,
+      campaign: campaign,
+      delivery: delivery
+    });
+  }
   function openDraft(data) {
+    trackAdvisory('mailto_fallback', data);
     const phone = String(data.get('phone') || '').trim();
     const body = `Hello Raghvendra,\n\nI'd like to discuss ${data.get('interest')}.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\n${phone ? 'Phone: ' + phone + '\n' : ''}Organisation: ${data.get('organisation') || 'Not provided'}\n\nMy challenge:\n${data.get('challenge')}\n\nThank you,\n${data.get('name')}`;
     const href = `mailto:hello@raghvendrasingh.com?subject=${encodeURIComponent('Elevate Thrive — '+data.get('interest'))}&body=${encodeURIComponent(body)}`;
@@ -91,6 +110,7 @@ if (brief) {
       if (response.ok && result.stored) {
         status.textContent = 'Enquiry received. It will be used only for the choices you ticked.';
         if (brief.reset) brief.reset();
+        trackAdvisory('stored', data);
         return;
       }
       const blocked = {
@@ -111,7 +131,7 @@ if (brief) {
   }
 }
 if (typeof document.createElement === 'function') {
-  if (document.head && !document.querySelector('script[data-analytics="vercel"]')) {
+  if (document.head && !document.querySelector('script[data-analytics="vercel"]') && !document.querySelector('script[src*="/_vercel/insights/script.js"]')) {
     const queue = document.createElement('script');
     queue.dataset.analytics = 'vercel';
     queue.textContent = 'window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };';
@@ -120,68 +140,18 @@ if (typeof document.createElement === 'function') {
     insights.src = '/_vercel/insights/script.js';
     document.head.append(queue, insights);
   }
-
-  // PostHog loads only when a real project key is set. The old placeholder key 404s on every page.
-  if (document.head && window.POSTHOG_API_KEY && !document.querySelector('script[data-analytics="posthog"]')) {
-    (function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]));
-    const posthogKey = window.POSTHOG_API_KEY;
-    const posthogHost = window.POSTHOG_HOST || 'https://us.i.posthog.com';
-    posthog.init(posthogKey, {
-      api_host: posthogHost,
-      person_profiles: 'identified_only',
-      capture_pageview: true,
-      capture_pageleave: true,
-      autocapture: true,
-      session_recording: {
-        maskAllInputs: false,
-        maskInputOptions: { password: true }
-      }
-    });
-    const phScript = document.createElement('script');
-    phScript.dataset.analytics = 'posthog';
-    document.head.appendChild(phScript);
+  if (document.head && !document.querySelector('script[src*="/_vercel/speed-insights/script.js"]')) {
+    const speed = document.createElement('script');
+    speed.defer = true;
+    speed.src = '/_vercel/speed-insights/script.js';
+    document.head.appendChild(speed);
   }
-
-  // Universal Attribution Tracking (Referrers & UTMs)
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const rawRef = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : 'direct';
-    let detectedSource = 'direct';
-    if (rawRef.includes('linkedin')) detectedSource = 'linkedin';
-    else if (rawRef.includes('instagram')) detectedSource = 'instagram';
-    else if (rawRef.includes('google')) detectedSource = 'google_search';
-    else if (rawRef.includes('twitter') || rawRef.includes('t.co') || rawRef.includes('x.com')) detectedSource = 'twitter';
-    else if (rawRef.includes('substack')) detectedSource = 'substack';
-    else if (rawRef !== 'direct' && !rawRef.includes(window.location.hostname)) detectedSource = rawRef;
-
-    const source = params.get('utm_source') || detectedSource;
-    const medium = params.get('utm_medium') || (source === 'direct' ? 'direct' : 'referral');
-    const campaign = params.get('utm_campaign') || 'organic';
-
-    if (!sessionStorage.getItem('ht_attribution') || params.get('utm_source')) {
-      const attributionData = {
-        source,
-        medium,
-        campaign,
-        landingPage: window.location.pathname,
-        referrerHost: rawRef,
-        timestamp: new Date().toISOString()
-      };
-      sessionStorage.setItem('ht_attribution', JSON.stringify(attributionData));
-      if (window.va) {
-        window.va('event', { name: 'visitor_attribution', data: attributionData });
-      }
-      if (window.posthog && typeof window.posthog.capture === 'function') {
-        window.posthog.register({
-          initial_source: source,
-          initial_medium: medium,
-          initial_campaign: campaign,
-          landing_page: window.location.pathname
-        });
-        window.posthog.capture('visitor_attribution', attributionData);
-      }
-    }
-  } catch (err) {}
+  if (document.head && !document.querySelector('script[src*="/tracking.js"]')) {
+    const tracking = document.createElement('script');
+    tracking.src = '/tracking.js';
+    tracking.defer = true;
+    document.head.appendChild(tracking);
+  }
 }
 if (typeof document.createElement === 'function' && document.head && !document.querySelector('script[src*="/intent.js"]')) {
   const intentStyle = document.createElement('link');

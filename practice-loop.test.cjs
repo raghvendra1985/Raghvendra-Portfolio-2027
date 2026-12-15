@@ -96,10 +96,23 @@ test('subscribe payload is email plus a source tag and reports lead_signup only 
   assert.equal(calls[0][1].source, 'tool:brief-me');
   assert.equal(calls[0][1].email, 'ada@example.com');
   assert.equal(Object.hasOwn(calls[0][1], 'name'), false);
-  assert.deepEqual(events, [['event', { name: 'lead_signup', data: { source: 'tool:brief-me' } }]]);
+  assert.deepEqual(events, [
+    ['event', { name: 'lead_signup', data: { source: 'tool:brief-me' } }],
+    ['event', { name: 'newsletter_signup', data: { form: 'lead_magnet', interest: 'Both', source: 'tool:brief-me', campaign: 'organic' } }]
+  ]);
   assert.match(form.status.textContent, /You’re subscribed/);
   assert.match(read('lead-capture.js'), /Practical Progress delivered every two weeks via Beehiiv/);
   assert.equal(read('lead-capture.js').includes('/api/enquiry'), false);
+  const stored = [];
+  await lead.submitLead(fakeForm('ada@example.com', true, 'tool:brief-me'), {
+    view: {
+      sessionStorage: { getItem() { return JSON.stringify({ source: 'linkedin', campaign: 'de-launch' }); } },
+      va(kind, payload) { stored.push(payload); }
+    },
+    fetch() { return Promise.resolve({ ok: true, json: async () => ({ ok: true, subscribed: true }) }); }
+  });
+  const signup = stored.find(payload => payload.name === 'newsletter_signup');
+  assert.equal(signup.data.campaign, 'de-launch');
 });
 
 test('subscribe announces invalid email and API failure without a success event', async () => {

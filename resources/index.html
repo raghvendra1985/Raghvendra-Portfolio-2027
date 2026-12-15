@@ -13,7 +13,9 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script src="/tracking.js" defer></script>
 <script>
 (function() {
   // Capture UTM parameters & Referrer attribution into sessionStorage
@@ -27,7 +29,6 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
     if (!sessionStorage.getItem("ht_attribution")) {
       const data = { source: utmSource, medium: utmMedium, campaign: utmCampaign, landedAt: new Date().toISOString(), page: window.location.pathname };
       sessionStorage.setItem("ht_attribution", JSON.stringify(data));
-      if (window.va) window.va("event", { name: "lead_attribution", data: data });
     }
   } catch (err) {}
 })();
@@ -567,12 +568,16 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
     });
   });
 
-  if (leadForm) {
+  if (leadForm && leadForm.dataset.subscribeBound !== '1') {
+    leadForm.dataset.subscribeBound = '1';
+    let subscribeInFlight = false;
     leadForm.addEventListener("submit", function(e) {
       e.preventDefault();
+      if (subscribeInFlight) return;
       const name = document.getElementById("lead-name").value;
       const email = document.getElementById("lead-email").value;
       if (!name || !email) return;
+      subscribeInFlight = true;
 
       sessionStorage.setItem("et_lead_captured", "1");
       closeLeadModal();
@@ -587,6 +592,27 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
 
       // Trigger Delight modal for instant reward
       openDelight(pendingItemTitle, pendingDownloadUrl);
+
+      let leadSource = 'direct';
+      let leadCampaign = 'organic';
+      try {
+        const attr = JSON.parse(sessionStorage.getItem('ht_attribution') || '{}');
+        if (attr.source) leadSource = attr.source;
+        if (attr.campaign) leadCampaign = attr.campaign;
+      } catch (err) {}
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ name: name, email: email, interest: 'Toolkit', source: leadSource })
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (result) {
+          if (!response.ok || result.ok === false || result.subscribed === false) {
+            subscribeInFlight = false;
+            return;
+          }
+          if (window.etTrack) window.etTrack('newsletter_signup', { form: 'lead_magnet', interest: 'Toolkit', source: leadSource, campaign: leadCampaign });
+        });
+      }).catch(function () { subscribeInFlight = false; });
 
       // Asynchronously submit lead to enquiry endpoint
       try {
