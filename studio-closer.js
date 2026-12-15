@@ -3,6 +3,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.studioCloser = api;
   const doc = typeof document !== 'undefined' ? document : null;
   const win = typeof window !== 'undefined' ? window : null;
   if (doc && win && doc.querySelector) {
@@ -82,74 +83,159 @@
     return nav;
   }
 
-  function newsForm(doc) {
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  }
+
+  function worksheetLine(doc, slug) {
+    const view = doc.defaultView;
+    const offer = view && view.leadCapture && view.leadCapture.worksheetOffer
+      ? view.leadCapture.worksheetOffer(slug)
+      : null;
+    if (!offer) return '';
+    return '<p class="footer-news-extra">The free <a href="' + escapeHtml(offer.href) + '">' + escapeHtml(offer.name) + '</a> is there if you want the longer worksheet.</p>';
+  }
+
+  function newsForm(doc, options) {
+    const opts = options || {};
+    const prefix = opts.idPrefix || 'footer-nl';
+    const emailOnly = opts.emailOnly === true;
     const form = doc.createElement('form');
     form.className = 'footer-news-form';
-    form.id = 'footer-newsletter-form';
+    form.id = opts.formId || 'footer-newsletter-form';
     form.setAttribute('action', '/api/subscribe');
     form.method = 'post';
     form.noValidate = false;
-    form.innerHTML = ''
-      + '<p class="footer-news-title">Subscribe to Practical Progress</p>'
-      + '<label>Email address <span class="nl-req">(required)</span>'
-      + '<input type="email" id="footer-nl-email" name="email" autocomplete="email" placeholder="alex@company.com" required></label>'
-      + '<label>Name (optional)'
-      + '<input id="footer-nl-name" name="name" autocomplete="given-name" placeholder="Alex Sharma"></label>'
-      + '<label>Interest <select id="footer-nl-interest" name="interest">'
-      + '<option>Business</option><option>Practice</option><option selected>Both</option>'
-      + '</select></label>'
-      + '<label class="check"><input type="checkbox" id="footer-nl-consent" name="consent" checked>'
+    form.setAttribute('data-source', opts.source || '');
+    const title = opts.title || 'Subscribe to Practical Progress';
+    const titleHtml = opts.hideTitle ? '' : '<p class="footer-news-title" id="' + prefix + '-title">' + escapeHtml(title) + '</p>';
+    if (!opts.hideTitle) form.setAttribute('aria-labelledby', prefix + '-title');
+    form.innerHTML = titleHtml
+      + worksheetLine(doc, opts.worksheet)
+      + '<label for="' + prefix + '-email">Email address <span class="nl-req">(required)</span>'
+      + '<input type="email" id="' + prefix + '-email" name="email" autocomplete="email" placeholder="alex@company.com" required aria-describedby="' + prefix + '-status"></label>'
+      + (emailOnly ? '' : '<label for="' + prefix + '-name">Name (optional)'
+        + '<input id="' + prefix + '-name" name="name" autocomplete="given-name" placeholder="Alex Sharma"></label>'
+        + '<label for="' + prefix + '-interest">Interest <select id="' + prefix + '-interest" name="interest">'
+        + '<option>Business</option><option>Practice</option><option selected>Both</option>'
+        + '</select></label>')
+      + '<label class="check" for="' + prefix + '-consent"><input type="checkbox" id="' + prefix + '-consent" name="consent" checked required>'
       + '<span>I would like Practical Progress delivered every two weeks via Beehiiv. You can unsubscribe anytime in 1 click.</span></label>'
-      + '<button class="button" type="submit" id="footer-nl-submit">Subscribe Free via Beehiiv →</button>'
-      + '<p class="footer-news-status" id="footer-nl-status" role="status" aria-live="polite"></p>';
+      + '<button class="button" type="submit" id="' + prefix + '-submit">Subscribe Free via Beehiiv →</button>'
+      + '<p class="footer-news-status" id="' + prefix + '-status" role="status" aria-live="polite"></p>';
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      const email = (doc.getElementById('footer-nl-email') || {}).value || '';
-      const name = (doc.getElementById('footer-nl-name') || {}).value || '';
-      const interest = (doc.getElementById('footer-nl-interest') || {}).value || 'Both';
-      const status = doc.getElementById('footer-nl-status');
-      const button = doc.getElementById('footer-nl-submit');
-      let source = 'direct';
-      try {
-        const stored = JSON.parse(doc.defaultView.sessionStorage.getItem('ht_attribution') || '{}');
-        if (stored.source) source = stored.source;
-      } catch (error) { source = 'direct'; }
+      const emailInput = doc.getElementById(prefix + '-email');
+      const email = (emailInput || {}).value || '';
+      const nameInput = doc.getElementById(prefix + '-name');
+      const name = nameInput ? nameInput.value || '' : '';
+      const interestInput = doc.getElementById(prefix + '-interest');
+      const interest = interestInput ? interestInput.value || 'Both' : 'Both';
+      const status = doc.getElementById(prefix + '-status');
+      const button = doc.getElementById(prefix + '-submit');
+      let source = opts.source || 'direct';
+      if (!opts.source) {
+        try {
+          const stored = JSON.parse(doc.defaultView.sessionStorage.getItem('ht_attribution') || '{}');
+          if (stored.source) source = stored.source;
+        } catch (error) { source = 'direct'; }
+      }
       const payload = subscribePayload({ email: email, name: name, interest: interest, source: source });
       if (button) button.disabled = true;
       if (status) status.textContent = 'Subscribing you to Practical Progress via Beehiiv...';
-      const send = doc.defaultView.fetch;
-      if (typeof send === 'function') {
-        send('/api/subscribe', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).catch(function () {});
-        send('/api/enquiry', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            name: name || email.split('@')[0],
-            email: email,
-            interest: 'Workflow Automation',
-            challenge: 'Newsletter Subscription (Beehiiv): ' + interest + ' track. Referrer: ' + source,
-            consent: { reply: true, updates: true, whatsapp: false }
-          })
-        }).catch(function () {});
-      }
       const view = doc.defaultView;
-      if (view.va) view.va('event', { name: 'newsletter_subscribe', data: payload });
-      if (view.posthog) view.posthog.capture('newsletter_subscribed', payload);
-      view.setTimeout(function () {
-        if (status) status.innerHTML = '🎉 <strong>You’re subscribed!</strong> Welcome to Practical Progress. Check your inbox to confirm your welcome edition.';
+      const send = view && view.fetch;
+      const finish = function (ok, message) {
         if (button) button.disabled = false;
+        if (status) status.innerHTML = message;
+        if (!ok) {
+          if (emailInput) emailInput.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        if (emailInput) emailInput.removeAttribute('aria-invalid');
+        if (view.va) {
+          view.va('event', { name: 'newsletter_subscribe', data: { source: source, interest: interest } });
+          if (opts.source) view.va('event', { name: 'lead_signup', data: { source: source } });
+        }
+        if (view.posthog && typeof view.posthog.capture === 'function') {
+          view.posthog.capture('newsletter_subscribed', { source: source, interest: interest });
+        }
+        if (typeof send === 'function') {
+          send('/api/enquiry', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              name: name || email.split('@')[0],
+              email: email,
+              interest: 'Workflow Automation',
+              challenge: 'Newsletter Subscription (Beehiiv): ' + interest + ' track. Referrer: ' + source,
+              consent: { reply: true, updates: true, whatsapp: false }
+            })
+          }).catch(function () {});
+        }
         form.reset();
-        const consent = doc.getElementById('footer-nl-consent');
+        const consent = doc.getElementById(prefix + '-consent');
         if (consent) consent.checked = true;
-        const select = doc.getElementById('footer-nl-interest');
-        if (select) select.value = 'Both';
-      }, 600);
+        if (interestInput) interestInput.value = 'Both';
+      };
+      if (typeof send !== 'function') {
+        finish(false, 'Could not subscribe just now. Try again in a moment.');
+        return;
+      }
+      send('/api/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (result) {
+          if (!response.ok || result.ok === false) {
+            finish(false, result.error === 'invalid_email'
+              ? 'Enter an email address we can use.'
+              : 'Could not subscribe just now. Try again in a moment.');
+            return;
+          }
+          finish(true, '🎉 <strong>You’re subscribed!</strong> Welcome to Practical Progress. Check your inbox to confirm your welcome edition.');
+        });
+      }).catch(function () {
+        finish(false, 'Could not subscribe just now. Try again in a moment.');
+      });
     });
+    return form;
+  }
+
+  function placeInlineForm(doc) {
+    if (doc.getElementById('practice-subscribe')) return doc.getElementById('practice-subscribe');
+    const slot = doc.querySelector('[data-lead-capture]');
+    const tool = doc.querySelector('#studio-tool');
+    if (!slot && !tool) return null;
+    let source = 'organic';
+    let worksheet = '';
+    if (slot) {
+      source = slot.getAttribute('data-lead-source') || source;
+      worksheet = slot.getAttribute('data-lead-worksheet') || '';
+    } else {
+      const slug = tool.getAttribute('data-tool') || '';
+      source = slug ? 'tool:' + slug : source;
+      let data = [];
+      try { data = typeof studioToolData !== 'undefined' ? studioToolData : []; } catch (error) { data = []; }
+      const cfg = data.filter(function (item) { return item.slug === slug; })[0];
+      worksheet = cfg && cfg.worksheet || '';
+    }
+    const form = newsForm(doc, {
+      idPrefix: 'practice-nl',
+      formId: 'practice-subscribe',
+      source: source,
+      emailOnly: true,
+      worksheet: worksheet,
+      hideTitle: !!(slot && slot.getAttribute('data-lead-heading') === 'false'),
+      title: 'Get new tools and design-decision notes by email'
+    });
+    const wrap = doc.createElement('div');
+    wrap.className = 'studio-closer practice-subscribe';
+    wrap.appendChild(form);
+    if (slot) slot.appendChild(wrap);
+    else tool.insertAdjacentElement('afterend', wrap);
     return form;
   }
 
@@ -183,8 +269,14 @@
     grouped.site.forEach(function (link) { siteCol.appendChild(link); });
     grouped.learn.forEach(function (link) { learnCol.appendChild(link); });
     grouped.newsletter.forEach(function (link) { newsCol.appendChild(link); });
+    const inline = placeInlineForm(doc);
     if (indexSignup && doc.getElementById('newsletter-form')) newsCol.appendChild(newsJump(doc));
-    else newsCol.appendChild(newsForm(doc));
+    else if (inline) {
+      const jump = newsJump(doc);
+      const link = jump.querySelector('a');
+      if (link) link.href = '#practice-subscribe';
+      newsCol.appendChild(jump);
+    } else newsCol.appendChild(newsForm(doc));
     const social = footer.querySelector('.footer-social');
     if (social) newsCol.appendChild(social);
     band.appendChild(siteCol);
@@ -348,6 +440,8 @@
     orderFacts: orderFacts,
     motionDisabled: motionDisabled,
     subscribePayload: subscribePayload,
+    newsForm: newsForm,
+    placeInlineForm: placeInlineForm,
     pathOf: pathOf
   };
 });
