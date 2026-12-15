@@ -135,12 +135,12 @@
       const status = doc.getElementById(prefix + '-status');
       const button = doc.getElementById(prefix + '-submit');
       let source = opts.source || 'direct';
-      if (!opts.source) {
-        try {
-          const stored = JSON.parse(doc.defaultView.sessionStorage.getItem('ht_attribution') || '{}');
-          if (stored.source) source = stored.source;
-        } catch (error) { source = 'direct'; }
-      }
+      let campaign = 'organic';
+      try {
+        const stored = JSON.parse(doc.defaultView.sessionStorage.getItem('ht_attribution') || '{}');
+        if (!opts.source && stored.source) source = stored.source;
+        if (stored.campaign) campaign = stored.campaign;
+      } catch (error) { source = opts.source || 'direct'; }
       const payload = subscribePayload({ email: email, name: name, interest: interest, source: source });
       if (button) button.disabled = true;
       if (status) status.textContent = 'Subscribing you to Practical Progress via Beehiiv...';
@@ -154,13 +154,18 @@
           return;
         }
         if (emailInput) emailInput.removeAttribute('aria-invalid');
-        if (view.va) {
-          view.va('event', { name: 'newsletter_subscribe', data: { source: source, interest: interest } });
-          if (opts.source) view.va('event', { name: 'lead_signup', data: { source: source } });
+        const analytics = {
+          form: opts.source ? 'lead_magnet' : 'footer',
+          interest: interest,
+          source: source,
+          campaign: campaign
+        };
+        if (view && view.etTrack) view.etTrack('newsletter_signup', analytics);
+        else if (view && view.va) view.va('event', { name: 'newsletter_signup', data: analytics });
+        if (view && !view.etTrack && view.posthog && typeof view.posthog.capture === 'function') {
+          view.posthog.capture('newsletter_signup', analytics);
         }
-        if (view.posthog && typeof view.posthog.capture === 'function') {
-          view.posthog.capture('newsletter_subscribed', { source: source, interest: interest });
-        }
+        if (opts.source && view && view.va) view.va('event', { name: 'lead_signup', data: { source: source } });
         if (typeof send === 'function') {
           send('/api/enquiry', {
             method: 'POST',

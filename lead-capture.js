@@ -120,6 +120,9 @@
       return { ok: false, error: result.error || 'failed' };
     }
     track(view, 'lead_signup', { source: source });
+    const signup = { form: 'lead_magnet', interest: 'Both', source: source, campaign: 'organic' };
+    if (view && view.etTrack) view.etTrack('newsletter_signup', signup);
+    else track(view, 'newsletter_signup', signup);
     say(SUCCESS);
     if (form.reset) form.reset();
     if (consent) consent.checked = true;

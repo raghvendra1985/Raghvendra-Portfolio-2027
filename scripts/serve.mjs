@@ -29,9 +29,17 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
   const pathname = new URL(req.url, 'http://localhost').pathname;
-  if (pathname === '/_vercel/insights/script.js') {
+  if (pathname === '/_vercel/insights/script.js' || pathname === '/_vercel/speed-insights/script.js') {
     res.writeHead(200, {'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache'});
     return res.end(req.method === 'HEAD' ? undefined : '/* Served by Vercel on deploy. */');
+  }
+  if (pathname === '/api/analytics-config') {
+    const rawKey = process.env.POSTHOG_KEY || process.env.POSTHOG_API_KEY || '';
+    const rawHost = process.env.POSTHOG_HOST || '';
+    const key = /^phx_/i.test(rawKey) ? '' : rawKey;
+    const host = rawHost.startsWith('https://') ? rawHost : '';
+    res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
+    return res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ key, host }));
   }
   const accept = req.headers.accept || req.headers.Accept || '';
   const result = negotiate({method: req.method, pathname, accept, manifest});

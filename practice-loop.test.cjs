@@ -96,7 +96,10 @@ test('subscribe payload is email plus a source tag and reports lead_signup only 
   assert.equal(calls[0][1].source, 'tool:brief-me');
   assert.equal(calls[0][1].email, 'ada@example.com');
   assert.equal(Object.hasOwn(calls[0][1], 'name'), false);
-  assert.deepEqual(events, [['event', { name: 'lead_signup', data: { source: 'tool:brief-me' } }]]);
+  assert.deepEqual(events, [
+    ['event', { name: 'lead_signup', data: { source: 'tool:brief-me' } }],
+    ['event', { name: 'newsletter_signup', data: { form: 'lead_magnet', interest: 'Both', source: 'tool:brief-me', campaign: 'organic' } }]
+  ]);
   assert.match(form.status.textContent, /You’re subscribed/);
   assert.match(read('lead-capture.js'), /Practical Progress delivered every two weeks via Beehiiv/);
   assert.equal(read('lead-capture.js').includes('/api/enquiry'), false);

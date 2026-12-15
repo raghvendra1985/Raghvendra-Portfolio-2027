@@ -53,3 +53,16 @@ Run all behavior checks: `node --test verify.cjs branding.test.cjs site.test.cjs
 - `npm test` runs the automated checks.
 
 If port 4173 is already occupied, use `npm run dev -- --port 4175`.
+
+## Analytics
+
+Vercel Web Analytics and Speed Insights use the static scripts `/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js`. Pages that do not load `site.js`, including the Decision Evaluator pages, include those tags directly. `tracking.js` records conversion events.
+
+PostHog is on by default with the public project token committed in `tracking.js` (project 819853, US cloud, `https://us.i.posthog.com`). Session replay sets `maskAllInputs` so form fields are masked. Event properties never include a name, email address, or phone number.
+
+Override the project from the deployment environment. `/api/analytics-config` reads these and the client uses them instead of the committed default:
+
+- `POSTHOG_KEY` (or `POSTHOG_API_KEY`): PostHog project API key, which starts with `phc_`. A personal key (`phx_`) is ignored.
+- `POSTHOG_HOST`: API host, for example `https://us.i.posthog.com` or `https://eu.i.posthog.com`.
+
+When those variables are unset, the committed US project token is used.

@@ -49,6 +49,12 @@ input[type=file]{font:inherit;min-height:44px;padding:8px 0}
 <link rel="stylesheet" href="visual-language.css">
 <link rel="stylesheet" href="dock.css">
 <link rel="stylesheet" href="type.css">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script src="/tracking.js" defer></script>
 </head>
 <body data-dock-default="feedback">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -228,6 +234,7 @@ function quoteBlocked(quote, quoteConsent){
       '\nConsent to tag profile if the quote is shared: '+(tagYes?'YES':'NO')+
       '\n\nA yes to sharing with a community is not consent to quote. Consent to quote is not consent to tag.\n';
     status.textContent='Opening your email app… If nothing opens, email hello@raghvendrasingh.com.';
+    if (window.etTrack) window.etTrack('de_feedback_submit', {});
     window.location.href='mailto:hello@raghvendrasingh.com?subject='+encodeURIComponent('Decision Evaluator feedback')+'&body='+encodeURIComponent(body);
     renderThanks(feedbackThanks(Number(recommend.value), repost.value==='yes'), fileName);
   });

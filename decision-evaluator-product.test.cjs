@@ -79,10 +79,11 @@ test('buy buttons use only the reusable payment page', () => {
   const sitemap = read(path.join(root, 'sitemap.xml'));
   for (const url of [
     'https://www.raghvendrasingh.com/decision-evaluator/',
-    'https://www.raghvendrasingh.com/decision-evaluator/decision-evaluator.html',
     'https://www.raghvendrasingh.com/decision-evaluator/feedback.html',
     'https://www.raghvendrasingh.com/decision-evaluator/privacy.html'
   ]) assert.ok(sitemap.includes(url), url);
+  assert.equal(sitemap.includes('https://www.raghvendrasingh.com/decision-evaluator/decision-evaluator.html'), false);
+  assert.equal(sitemap.includes('https://www.raghvendrasingh.com/resources/access/'), false);
 });
 
 test('a finished review offers a prominent feedback link', () => {

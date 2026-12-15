@@ -56,42 +56,55 @@ if (nlForm) {
     let attrData = {};
     try { attrData = JSON.parse(sessionStorage.getItem('ht_attribution') || '{}'); } catch(err) {}
 
-    // Send to /api/subscribe (Dual pipeline: Beehiiv API + backup archive)
+    const analytics = {
+      form: 'newsletter_page',
+      interest: interest,
+      source: attrData.source || 'direct',
+      campaign: attrData.campaign || 'organic'
+    };
     fetch('/api/subscribe', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({
         name: name,
         email: email,
         interest: interest,
-        source: attrData.source || 'direct'
+        source: analytics.source
       })
-    }).catch(() => {});
-
-    // Also send to /api/enquiry as secondary backup lead capture
-    fetch('/api/enquiry', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        name: name || email.split('@')[0],
-        email: email,
-        interest: 'Workflow Automation',
-        challenge: 'Newsletter Subscription (Beehiiv): ' + interest + ' track. Referrer: ' + (attrData.source || 'direct'),
-        consent: { reply: true, updates: true, whatsapp: false }
+    }).then(response => response.json().catch(() => ({})).then(result => ({ response, result })))
+      .then(({ response, result }) => {
+        const succeeded = response.ok && result.ok !== false && result.subscribed !== false;
+        if (!succeeded) {
+          if (status) status.textContent = 'Could not subscribe just now. Try again in a moment.';
+          if (btn) btn.disabled = false;
+          return;
+        }
+        if (window.etTrack) window.etTrack('newsletter_signup', analytics);
+        else {
+          if (window.va) window.va('event', { name: 'newsletter_signup', data: analytics });
+          if (window.posthog && typeof window.posthog.capture === 'function') window.posthog.capture('newsletter_signup', analytics);
+        }
+        fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            name: name || email.split('@')[0],
+            email: email,
+            interest: 'Workflow Automation',
+            challenge: 'Newsletter Subscription (Beehiiv): ' + interest + ' track. Referrer: ' + analytics.source,
+            consent: { reply: true, updates: true, whatsapp: false }
+          })
+        }).catch(() => {});
+        if (status) {
+          status.innerHTML = '🎉 <strong>You’re subscribed!</strong> Welcome to Practical Progress. Check your inbox to confirm your welcome edition.';
+          status.style.color = '#0022cb';
+        }
+        if (btn) btn.disabled = false;
+        nlForm.reset();
       })
-    }).catch(() => {});
-
-    // Track event in Vercel & PostHog
-    if (window.va) window.va('event', { name: 'newsletter_subscribe', data: { email, interest, source: attrData.source } });
-    if (window.posthog) window.posthog.capture('newsletter_subscribed', { email, interest, source: attrData.source });
-
-    setTimeout(() => {
-      if (status) {
-        status.innerHTML = '🎉 <strong>You’re subscribed!</strong> Welcome to Practical Progress. Check your inbox to confirm your welcome edition.';
-        status.style.color = '#0022cb';
-      }
-      if (btn) btn.disabled = false;
-      nlForm.reset();
-    }, 600);
+      .catch(() => {
+        if (status) status.textContent = 'Could not subscribe just now. Try again in a moment.';
+        if (btn) btn.disabled = false;
+      });
   });
 }
