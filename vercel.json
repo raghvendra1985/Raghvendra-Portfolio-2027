@@ -5,9 +5,8 @@
   "outputDirectory": "dist",
   "cleanUrls": false,
   "redirects": [
-    { "source": "/privacy", "destination": "/", "permanent": true },
-    { "source": "/privacy/", "destination": "/", "permanent": true },
-    { "source": "/privacy/index.html", "destination": "/", "permanent": true }
+    { "source": "/downloads/ai-workflow-starter-kit.pdf", "destination": "/resources/ai-workflow-starter-kit/", "permanent": false },
+    { "source": "/downloads/ai-workflow-starter-kit.html", "destination": "/resources/ai-workflow-starter-kit/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/decision-evaluator", "destination": "/decision-evaluator/index.html" }
