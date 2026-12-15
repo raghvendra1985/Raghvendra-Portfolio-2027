@@ -410,6 +410,7 @@ html[data-theme="dark"] :is(
   .tools-page .discovery-link,
   .tools-page .tp-filter,
   .tools-page .tp-grid .resource-card,
+  .tools-page .tp-affiliate .resource-card,
   .tools-page .tp-note,
   .wi-card,
   .resource-card,
