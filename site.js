@@ -226,3 +226,18 @@ if (typeof document.createElement === 'function' && document.head && !document.q
   chaptersJs.defer = true;
   document.head.append(themeCss, extra[0], extra[1], themeJs, surpriseJs, chaptersJs);
 }
+document.addEventListener('click', function (event) {
+  const node = event.target && event.target.closest ? event.target : (event.target && event.target.parentElement);
+  const link = node && node.closest ? node.closest('[data-affiliate]') : null;
+  if (!link || typeof link.getAttribute !== 'function') return;
+  const data = {
+    partner: link.getAttribute('data-affiliate') || '',
+    placement: link.getAttribute('data-affiliate-placement') || ''
+  };
+  if (typeof window !== 'undefined' && window.va) {
+    window.va('event', { name: 'affiliate_click', data: data });
+  }
+  if (typeof window !== 'undefined' && window.posthog && typeof window.posthog.capture === 'function') {
+    window.posthog.capture('affiliate_click', data);
+  }
+});
