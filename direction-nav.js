@@ -666,6 +666,7 @@
     list.appendChild(accordion(doc, 'Work', 'dn-acc-work', MENUS.work));
     list.appendChild(accordion(doc, 'Resources', 'dn-acc-knowledge', MENUS.knowledge));
     list.appendChild(accordion(doc, 'Tools', 'dn-acc-systems', MENUS.systems));
+    list.appendChild(destLink(doc, 'Learning', '/learning/'));
     list.appendChild(destLink(doc, 'About', '/about/'));
     list.appendChild(destLink(doc, 'Contact', '/#contact'));
     var cta = doc.createElement('button');
