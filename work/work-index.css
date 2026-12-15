@@ -36,6 +36,11 @@
 @media(prefers-reduced-motion:reduce){.wi-card,.wi-thumb img,.wi-arrow,.wi-preview-open{transition:none}.wi-card:hover,.wi-card:hover .wi-thumb img,.work-index .wi-item:hover .wi-preview-open{transform:none}}
 
 
+.wi-also{margin:clamp(28px,4vw,48px) 0 0;padding-top:24px;border-top:1px solid var(--wi-line);max-width:62ch;color:var(--wi-ink);font-size:1.05rem;line-height:1.55}
+.wi-also a{color:var(--wi-blue);font-weight:650}
+.wi-also a:focus-visible{outline:3px solid var(--wi-blue);outline-offset:3px}
+html[data-theme="dark"] .wi-also a{color:#ffe100}
+html[data-theme="dark"] .wi-also a:focus-visible{outline-color:#ffe100}
 .svc-work-list .wi-toolbar{border-top:0;padding-top:4px}
 .svc-work-list .wi-count{margin:0 0 8px}
 .svc-work-list h2.wi-title{font-size:clamp(1.1rem,1.5vw,1.3rem);letter-spacing:-.01em;line-height:1.25}

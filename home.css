@@ -80,6 +80,9 @@ html[data-theme="dark"] .home-page .hx-offer-inner .eyebrow{color:#ffe100}
 @media(max-width:900px){.home-service-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.home-page .entry-proof{padding:22px}.home-page .entry-portrait{max-width:180px}.home-card-link{align-self:stretch}}
 @media(prefers-reduced-motion:reduce){.home-page *{transition:none!important}.home-page .discovery-link:hover,.home-page .project-evidence-card:hover{transform:none}}
+.home-page #practice-strip{display:block;visibility:visible;opacity:1;position:relative}
+.home-page .practice-strip-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+@media(max-width:850px){.home-page .practice-strip-grid{grid-template-columns:1fr}}
 
 /* Homepage decisions: scannable process grid + no tall hero pin */
 .home-page .home-process{

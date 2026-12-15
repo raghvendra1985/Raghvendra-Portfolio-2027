@@ -98,7 +98,12 @@
   gap: 6px;
 }
 @media (min-width: 768px) {
-  .hn-nav { display: flex; }
+  .hn-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
+}
+@media (min-width: 768px) and (max-width: 980px) {
+  .hn-inner { height: auto; min-height: 70px; padding-top: 8px; padding-bottom: 8px; }
+  .hn-nav { gap: 2px; }
+  .hn-nav a { padding: 8px 8px; font-size: 12px; }
 }
 .hn-nav a {
   display: block;

@@ -1,0 +1,79 @@
+/* Inline email capture and share row. Never position:fixed — the WhatsApp
+   invite is the only overlay, and it waits while this form is on screen. */
+.lead-capture{
+  position:static;
+  z-index:auto;
+  display:grid;
+  gap:12px;
+  margin:28px 0 8px;
+  padding:24px;
+  max-width:100%;
+  box-sizing:border-box;
+  border:1px solid #e3e9f0;
+  border-radius:28px;
+  background:#fff;
+  color:#1d1d1f;
+  scroll-margin-top:88px;
+}
+.lead-capture *{box-sizing:border-box}
+.lead-capture h2{margin:0;max-width:28ch;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.25;color:#1d1d1f}
+.lead-capture .lead-extra{margin:0;font-size:15px;font-weight:400;line-height:1.5;color:#1d1d1f}
+.lead-capture .lead-extra a{color:#0022cb;font-weight:650}
+.lead-capture label{display:block;font-size:14px;font-weight:650;color:#1d1d1f}
+.lead-capture input[type="email"]{
+  display:block;width:100%;min-height:48px;margin-top:8px;padding:12px 16px;
+  border:1px solid #5c6570;border-radius:12px;background:#f5f5f7;color:#1d1d1f;
+  font:400 16px/1.5 inherit;
+}
+.lead-capture .check{
+  display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:400;line-height:1.5;color:#1d1d1f;
+}
+.lead-capture .check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0022cb}
+.lead-capture .button{justify-self:start;min-height:48px;max-width:100%}
+.lead-capture .lead-status{margin:0;min-height:1.4em;font-size:15px;line-height:1.5;color:#1d1d1f}
+.lead-capture .lead-status:empty{display:none}
+.lead-capture input:focus-visible,
+.lead-capture button:focus-visible,
+.lead-capture .check input:focus-visible{outline:3px solid #0022cb;outline-offset:3px}
+.tool-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;max-width:100%}
+.tool-share-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;
+  border:2px solid #0022cb;border-radius:999px;background:#fff;color:#0022cb;
+  font:650 15px/1.3 inherit;text-decoration:none;cursor:pointer;
+}
+.tool-share-btn:hover{background:#f0f3ff}
+.tool-share-btn:focus-visible{outline:3px solid #0022cb;outline-offset:3px}
+.tool-share-status{flex-basis:100%;margin:0;font-size:14px;color:#1d1d1f}
+.tool-share-status:empty{display:none}
+html[data-community-prompt="open"] .lead-capture,
+html[data-community-prompt="open"] #practice-subscribe{visibility:hidden}
+.practice-subscribe{position:static;max-width:100%}
+.practice-subscribe .footer-news-form{position:static}
+html[data-theme="dark"] .lead-capture{background:#1B1D22;color:#F5F7FF;border-color:#2A2D34}
+html[data-theme="dark"] .lead-capture h2,
+html[data-theme="dark"] .lead-capture label,
+html[data-theme="dark"] .lead-capture .check,
+html[data-theme="dark"] .lead-capture .lead-extra,
+html[data-theme="dark"] .lead-capture .lead-status{color:#F5F7FF}
+html[data-theme="dark"] .lead-capture .lead-extra a{color:#ffe100}
+html[data-theme="dark"] .lead-capture input[type="email"]{background:#F5F7FF;color:#1D1D1F;border-color:#8B95B3}
+html[data-theme="dark"] .lead-capture .button{background:#ffe100;color:#111214;border-color:#ffe100}
+html[data-theme="dark"] .lead-capture input:focus-visible,
+html[data-theme="dark"] .lead-capture button:focus-visible,
+html[data-theme="dark"] .lead-capture .check input:focus-visible{outline-color:#ffe100}
+html[data-theme="dark"] .tool-share-btn{background:#1B1D22;color:#ffe100;border-color:#ffe100}
+html[data-theme="dark"] .tool-share-btn:hover{background:#111214}
+html[data-theme="dark"] .tool-share-btn:focus-visible{outline-color:#ffe100}
+html[data-theme="dark"] .tool-share-status{color:#F5F7FF}
+html[data-theme="dark"] .scorecard-page .lead-capture{background:#fff;color:#1d1d1f;border-color:#dce3ef}
+html[data-theme="dark"] .scorecard-page .lead-capture h2,
+html[data-theme="dark"] .scorecard-page .lead-capture label,
+html[data-theme="dark"] .scorecard-page .lead-capture .check,
+html[data-theme="dark"] .scorecard-page .lead-capture .lead-extra,
+html[data-theme="dark"] .scorecard-page .lead-capture .lead-status{color:#1d1d1f}
+html[data-theme="dark"] .scorecard-page .lead-capture .lead-extra a{color:#0022cb}
+html[data-theme="dark"] .scorecard-page .tool-share-btn{background:#fff;color:#0022cb;border-color:#0022cb}
+@media(max-width:420px){
+  .lead-capture{padding:18px;border-radius:20px}
+  .lead-capture .button,.tool-share-btn{width:100%}
+}

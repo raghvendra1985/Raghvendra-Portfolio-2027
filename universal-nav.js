@@ -2,7 +2,32 @@
  * Universal Navigation & Executive Drawer Controller
  */
 (function () {
+  function addLearningLink() {
+    const here = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    document.querySelectorAll('nav.hn-nav').forEach(function (nav) {
+      if (nav.querySelector('a[href="/learning/"]')) return;
+      const link = document.createElement('a');
+      link.href = '/learning/';
+      link.textContent = 'Learning';
+      if (here === '/learning') link.className = 'active';
+      const about = nav.querySelector('a[href="/about/"]');
+      if (about) nav.insertBefore(link, about);
+      else nav.appendChild(link);
+    });
+    document.querySelectorAll('.hx-drawer-nav-section').forEach(function (section) {
+      if (section.querySelector('a[href="/learning/"]')) return;
+      const grid = section.querySelector('div');
+      if (!grid) return;
+      const link = document.createElement('a');
+      link.href = '/learning/';
+      link.textContent = 'Learning →';
+      link.style.cssText = 'display:block;padding:10px 14px;border-radius:8px;background:var(--cobalt-tint);color:var(--cobalt);font-size:13px;font-weight:600;text-decoration:none;';
+      grid.appendChild(link);
+    });
+  }
+
   function initNav() {
+    addLearningLink();
     const overlay = document.getElementById('hx-overlay');
     const drawer  = document.getElementById('hx-drawer');
     const openBtns = document.querySelectorAll('#open-drawer-btn, [data-open-drawer], #hero-recruiter-btn, #card-recruiter-btn');
