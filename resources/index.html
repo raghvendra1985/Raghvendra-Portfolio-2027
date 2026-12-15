@@ -568,12 +568,16 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
     });
   });
 
-  if (leadForm) {
+  if (leadForm && leadForm.dataset.subscribeBound !== '1') {
+    leadForm.dataset.subscribeBound = '1';
+    let subscribeInFlight = false;
     leadForm.addEventListener("submit", function(e) {
       e.preventDefault();
+      if (subscribeInFlight) return;
       const name = document.getElementById("lead-name").value;
       const email = document.getElementById("lead-email").value;
       if (!name || !email) return;
+      subscribeInFlight = true;
 
       sessionStorage.setItem("et_lead_captured", "1");
       closeLeadModal();
@@ -602,10 +606,13 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
         body: JSON.stringify({ name: name, email: email, interest: 'Toolkit', source: leadSource })
       }).then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (result) {
-          if (!response.ok || result.ok === false || result.subscribed === false) return;
+          if (!response.ok || result.ok === false || result.subscribed === false) {
+            subscribeInFlight = false;
+            return;
+          }
           if (window.etTrack) window.etTrack('newsletter_signup', { form: 'lead_magnet', interest: 'Toolkit', source: leadSource, campaign: leadCampaign });
         });
-      }).catch(function () {});
+      }).catch(function () { subscribeInFlight = false; });
 
       // Asynchronously submit lead to enquiry endpoint
       try {

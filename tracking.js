@@ -139,6 +139,39 @@
     return { case_study: slug };
   }
 
+  function classText(node) {
+    if (!node) return '';
+    if (typeof node.className === 'string') return node.className;
+    if (node.getAttribute) return node.getAttribute('class') || '';
+    return '';
+  }
+
+  function isDockLink(link) {
+    let node = link;
+    while (node && node.nodeType === 1) {
+      if (node.getAttribute && node.getAttribute('data-track-location') === 'dock') return true;
+      if (node.getAttribute && node.getAttribute('data-state') === 'buy') return true;
+      if (node.getAttribute && node.getAttribute('aria-label') === 'Quick actions') return true;
+      if (node.id === 'dock-menu') return true;
+      const cls = classText(node);
+      if (/(?:^|\s)(?:dock-pill|dock-root|dock-menu|dock-label|dock-long|dock-short|dock)(?:\s|$)/.test(cls)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function ancestorMatches(link, pattern) {
+    let node = link;
+    while (node && node.nodeType === 1) {
+      const cls = classText(node);
+      const id = node.id || '';
+      if (pattern.test(cls) || pattern.test(id)) return true;
+      if (node.tagName && pattern.test(String(node.tagName).toLowerCase())) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
   function classifyLink(href, hints) {
     const ctx = hints || {};
     const base = ctx.pageUrl || 'https://www.raghvendrasingh.com/';
@@ -151,7 +184,7 @@
 
     if (absolute === DE_PAY || url.href.indexOf('rzp.io/rzp/O9NhPGpb') !== -1) {
       let location = 'section';
-      if (ctx.inDock) location = 'dock';
+      if (ctx.inDock || ctx.trackLocation === 'dock') location = 'dock';
       else if (ctx.inPlans) location = 'pricing';
       else if (ctx.inPilot) location = 'pilot';
       else if (ctx.inHero || ctx.inHeader) location = 'hero';
@@ -208,8 +241,8 @@
       || path === '/resources';
     if (ctx.cta || hub) {
       const id = ctx.cta || (path.indexOf('/services') === 0 ? 'services' : path.indexOf('/decision-evaluator') === 0 ? 'decision-evaluator' : 'resources');
-      const loc = ctx.ctaLocation || (ctx.inFooter ? 'footer' : ctx.inHeader ? 'nav' : ctx.inHero ? 'hero' : 'section');
-      if (ctx.cta || ctx.inFooter || ctx.inHeader || ctx.inHero || ctx.ctaLike) {
+      const loc = ctx.ctaLocation || (ctx.inFooter ? 'footer' : ctx.inNav ? 'nav' : ctx.inHero ? 'hero' : 'section');
+      if (ctx.cta || ctx.inFooter || ctx.inNav || ctx.inHero || ctx.ctaLike) {
         return { event: 'cta_click', props: { cta_id: id, location: loc, page_path: pagePath } };
       }
     }
@@ -232,11 +265,13 @@
       subject: (card && card.getAttribute('data-subject')) || link.getAttribute('data-subject') || '',
       cta: link.getAttribute('data-cta') || '',
       ctaLocation: link.getAttribute('data-cta-location') || '',
-      ctaLike: !!(link.className && /button|btn-|cta|chip|pilot|discovery/i.test(String(link.className))),
-      inDock: !!(link.closest && link.closest('.dock, .dock-pill, .dock-root')),
-      inFooter: !!(link.closest && link.closest('footer, .centered-footer, .site-footer')),
-      inHeader: !!(link.closest && link.closest('header, .hn-bar, .hn-nav, .hx-drawer, [role="banner"]')),
-      inHero: !!(link.closest && link.closest('.hero, .hx-hero, .inner-hero, .case-hero')),
+      trackLocation: link.getAttribute('data-track-location') || '',
+      ctaLike: /button|btn-|cta|chip|pilot|discovery/i.test(classText(link)),
+      inDock: isDockLink(link),
+      inFooter: ancestorMatches(link, /(?:^|\s)(?:centered-footer|site-footer|footer)(?:\s|$)|footer/),
+      inHeader: ancestorMatches(link, /(?:^|\s)(?:site-header|hn-bar)(?:\s|$)|header/),
+      inNav: ancestorMatches(link, /(?:^|\s)(?:hn-nav|hn-bar|hx-drawer|site-nav|dn-mega|dn-drop|dn-sheet-list|dn-grow-panel|dn-compact|dn-feature|dn-acc)(?:\s|$)/),
+      inHero: ancestorMatches(link, /(?:^|\s)(?:hx-hero|hx-offer|inner-hero|case-hero|hero)(?:\s|$)/) || /(?:^|\s)hx-pilot-link(?:\s|$)/.test(classText(link)),
       inPlans: !!(link.closest && link.closest('#plans, .plans-bg')),
       inPilot: !!(link.closest && link.closest('#pilot')),
       sectionId: section && section.id ? section.id : ''
@@ -453,6 +488,7 @@
     publicPosthogHost: publicPosthogHost,
     subscribeSucceeded: subscribeSucceeded,
     classifyLink: classifyLink,
+    isDockLink: isDockLink,
     attributionFrom: attributionFrom,
     caseStudySlug: caseStudySlug,
     caseStudyReady: caseStudyReady,

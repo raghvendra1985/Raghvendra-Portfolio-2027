@@ -38,8 +38,35 @@ test('buy, intro, download, and cta clicks use the taxonomy and carry no persona
   assert.equal(buy.props.location, 'hero');
   assert.equal(buy.props.source, 'linkedin');
   assert.equal(buy.props.campaign, 'de-launch');
-  const dock = tracking.classifyLink('https://rzp.io/rzp/O9NhPGpb', Object.assign({ inDock: true }, base));
+  const dock = tracking.classifyLink('https://rzp.io/rzp/O9NhPGpb', Object.assign({ inDock: true, inHero: true, inHeader: true }, base));
   assert.equal(dock.props.location, 'dock');
+  const pill = {
+    nodeType: 1,
+    id: '',
+    className: 'dock-pill is-off',
+    parentElement: {
+      nodeType: 1,
+      id: '',
+      className: 'dock',
+      parentElement: { nodeType: 1, id: '', className: 'dock-root', parentElement: null, getAttribute() { return null; } },
+      getAttribute(name) { return name === 'aria-label' ? 'Quick actions' : null; }
+    },
+    getAttribute(name) { return name === 'data-state' ? 'buy' : null; }
+  };
+  assert.equal(tracking.isDockLink(pill), true);
+  const headerBuy = {
+    nodeType: 1,
+    id: '',
+    className: 'button sun js-razorpay',
+    parentElement: { nodeType: 1, id: '', className: 'site-header', parentElement: null, getAttribute() { return null; } },
+    getAttribute() { return null; }
+  };
+  assert.equal(tracking.isDockLink(headerBuy), false);
+  const navCta = tracking.classifyLink('/resources/', { pageUrl: 'https://www.raghvendrasingh.com/', pagePath: '/', inNav: true });
+  assert.equal(navCta.event, 'cta_click');
+  assert.equal(navCta.props.location, 'nav');
+  const heroCta = tracking.classifyLink('/decision-evaluator/', { pageUrl: 'https://www.raghvendrasingh.com/', pagePath: '/', cta: 'decision-evaluator', ctaLocation: 'hero' });
+  assert.equal(heroCta.props.location, 'hero');
   const worksheet = tracking.classifyLink('https://rzp.io/rzp/6zN91wN', {
     pageUrl: 'https://www.raghvendrasingh.com/resources/',
     pagePath: '/resources/',
