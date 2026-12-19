@@ -79,7 +79,7 @@ footer.portfolio-footer {
 }
 
 /* Do not let floating page controls cover footer links at the end of a scroll. */
-html.portfolio-footer-in-view :is(#et-tour-pill, .dn-rail-mobile, .dn-rail-desktop, .thrive):not(:focus-within):not([aria-expanded="true"]) {
+html.portfolio-footer-in-view :is(#et-tour-pill, .dn-rail-mobile, .dn-rail-desktop, .thrive, .rs-charm):not(:focus-within):not([aria-expanded="true"]) {
   visibility: hidden;
   pointer-events: none;
 }
