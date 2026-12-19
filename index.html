@@ -202,6 +202,58 @@ document.addEventListener('DOMContentLoaded', () => {
   }, true);
 });
 </script>
+<style id="editorial-path-index">
+/* Editorial path index — preserve the three-way selector and its navigation behavior. */
+.home-page .hx-hero .path-prompt{margin:0 0 12px;font-size:13px;font-weight:650;letter-spacing:.015em}
+.home-page .hx-hero .preview-paths{
+ --index-rule:#3d414a;--index-ink:#f5f5f7;--index-sub:#bfc4ce;--index-focus:#fff;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:0;max-width:710px;
+ border-block:1px solid var(--index-rule);
+}
+html[data-theme="light"] .home-page .hx-hero .preview-paths{
+ --index-rule:#c1c7d1;--index-ink:#152035;--index-sub:#526074;--index-focus:#0022cb;
+}
+.home-page .hx-hero .preview-paths [data-preview-path="hiring"]{--index-accent:#ffe100}
+.home-page .hx-hero .preview-paths [data-preview-path="build"]{--index-accent:#57e5cf}
+.home-page .hx-hero .preview-paths [data-preview-path="teaching"]{--index-accent:#c0adff}
+html[data-theme="light"] .home-page .hx-hero .preview-paths [data-preview-path="hiring"]{--index-accent:#725900}
+html[data-theme="light"] .home-page .hx-hero .preview-paths [data-preview-path="build"]{--index-accent:#006c5a}
+html[data-theme="light"] .home-page .hx-hero .preview-paths [data-preview-path="teaching"]{--index-accent:#6345a9}
+.home-page .hx-hero .preview-paths button[data-preview-path]{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) 16px;
+ grid-template-areas:"number icon" "label label" "detail detail";align-content:start;gap:5px;
+ padding:11px clamp(9px,1.45vw,21px) 13px;min-height:84px;
+ background:transparent;color:var(--index-ink);border:0;border-radius:0;
+ box-shadow:none;transition:background-color .16s ease;isolation:isolate;
+}
+.home-page .hx-hero .preview-paths button[data-preview-path]+button{border-inline-start:1px solid var(--index-rule)}
+.home-page .hx-hero .preview-paths button[data-preview-path]::after{
+ content:"";display:block;position:absolute;inset:auto 0 -1px;height:3px;margin:0;
+ background:var(--index-accent);transform:none;opacity:0;pointer-events:none;
+}
+.home-page .hx-hero .preview-paths .path-number{grid-area:number;justify-self:start;font:650 11px/18px var(--font-body);font-variant-numeric:tabular-nums;letter-spacing:.09em;color:var(--index-accent)}
+.home-page .hx-hero .preview-paths .path-title{font-family:var(--font-display);font-size:clamp(13px,1.5vw,19px);letter-spacing:-.02em;line-height:1.15}
+.home-page .hx-hero .preview-paths .path-description{color:var(--index-sub);font-size:12px;line-height:1.24}
+.home-page .hx-hero .preview-paths .path-icon{color:var(--index-sub);width:16px;height:18px}
+.home-page .hx-hero .preview-paths button[data-preview-path][aria-pressed="true"]{
+ color:var(--index-ink);background:color-mix(in srgb,var(--index-accent) 9%,transparent);border-color:var(--index-rule);
+}
+.home-page .hx-hero .preview-paths button[data-preview-path][aria-pressed="true"]::after{opacity:1}
+.home-page .hx-hero .preview-paths button[data-preview-path][aria-pressed="true"] .path-icon{color:var(--index-accent)}
+@media(hover:hover){
+ .home-page .hx-hero .preview-paths button[data-preview-path][aria-pressed="false"]:hover{
+  background:color-mix(in srgb,var(--index-accent) 6%,transparent);color:var(--index-ink);border-color:var(--index-rule)
+ }
+ .home-page .hx-hero .preview-paths button[data-preview-path][aria-pressed="false"]:hover::after{opacity:.55}
+}
+.home-page .hx-hero .preview-paths button[data-preview-path]:focus-visible{outline:2px solid var(--index-focus);outline-offset:-3px;z-index:2}
+@media(max-width:480px){
+ .home-page .hx-hero .preview-paths button[data-preview-path]{padding:8px 8px 11px;gap:4px;min-height:78px}
+ .home-page .hx-hero .preview-paths .path-description{font-size:11px}
+}
+@media(max-width:350px){.home-page .hx-hero .preview-paths button[data-preview-path]{grid-template-rows:18px 30px auto}.home-page .hx-hero .preview-paths .path-title{align-self:start}}
+@media(prefers-reduced-motion:reduce){.home-page .hx-hero .preview-paths button[data-preview-path]{transition:none}}
+</style>
 </head>
 <body id="top" class="home-page" data-preview-view="hiring" data-portfolio-version="v8">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -241,9 +293,9 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="hx-wrap">
       <p class="path-prompt" id="path-prompt">What brings you here?</p>
       <div class="preview-paths" role="group" aria-labelledby="path-prompt">
-        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="path-title">Hiring</span><span class="path-description">See work</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="path-title">Product Build</span><span class="path-description">Start a project</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="path-title">Teaching</span><span class="path-description">See workshops</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="path-number" aria-hidden="true">01</span><span class="path-title">Hiring</span><span class="path-description">See work</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="path-number" aria-hidden="true">02</span><span class="path-title">Product Build</span><span class="path-description">Start a project</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="path-number" aria-hidden="true">03</span><span class="path-title">Teaching</span><span class="path-description">See workshops</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
       </div>
       <p class="path-announcement" role="status"></p><div class="taste-opening"><p class="taste-name" data-preview-for="hiring">Raghvendra Singh</p><h1 class="hx-h1 hx-h1-intro" id="hero-title">Principal <span class="taste-role-line">Product Designer</span></h1>
 <p class="hx-lede">I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.</p>
