@@ -202,6 +202,38 @@ document.addEventListener('DOMContentLoaded', () => {
   }, true);
 });
 </script>
+<style id="selected-work-editorial">
+.home-page #work .sw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:22px}
+.home-page #work .sw-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:22px;background:#161819;color:var(--ink)}
+.home-page #work .sw-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:stretch}
+.home-page #work .sw-visual{margin:0;display:grid;place-items:center;min-width:0;overflow:hidden;background:#242326}
+.home-page #work .sw-visual img{width:100%;height:auto;display:block}
+.home-page #work .sw-feature .sw-visual{background:#202124}
+.home-page #work .sw-feature .sw-visual img{width:min(100%,900px)}
+.home-page #work .sw-support .sw-visual img{aspect-ratio:1.91;object-fit:cover;object-position:center}
+.home-page #work .sw-content{padding:clamp(21px,3.5vw,44px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1;min-width:0}
+.home-page #work .sw-kicker{color:#ffe100;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;line-height:1.5;margin:0}
+.home-page #work .sw-meta{color:#c6c7cc;font-size:.83rem;margin:6px 0 0}
+.home-page #work .sw-title{font-size:clamp(1.36rem,2.7vw,2.28rem);letter-spacing:-.045em;line-height:1.05;margin:12px 0 13px;font-weight:760;text-wrap:balance}
+.home-page #work .sw-feature .sw-title{font-size:clamp(2rem,4.2vw,4.15rem)}
+.home-page #work .sw-desc{font-size:clamp(.94rem,1.4vw,1.05rem);line-height:1.53;color:#d2d3d8;margin:0 0 14px;max-width:41ch}
+.home-page #work .sw-facts{font-size:.84rem;font-weight:700;margin:0 0 8px;padding-top:12px;line-height:1.5;border-top:1px solid var(--border)}
+.home-page #work .sw-links{display:flex;gap:7px 20px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:6px}
+.home-page #work .sw-link{min-height:44px;display:inline-flex;align-items:center;gap:6px;color:#ffe100;text-decoration:underline;text-underline-offset:4px;font-weight:700;font-size:.85rem}
+.home-page #work .sw-link.sw-secondary{color:#d2d3d8;font-weight:550}
+.home-page #work .sw-link:focus-visible{outline:2px solid #ffe100;outline-offset:4px;border-radius:2px}
+.home-page #work .sw-quote{grid-column:1/-1;margin:0;padding:2px clamp(14px,3vw,32px);border-inline-start:3px solid #ffe100;display:flex;align-items:center;justify-content:space-between;gap:10px 32px;flex-wrap:wrap}
+.home-page #work .sw-quote blockquote{margin:0;font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:620;line-height:1.45;text-wrap:balance}
+.home-page #work .sw-quote figcaption{font-size:.84rem;color:#c6c7cc}
+.home-page #work .sw-quote .sw-link{font-size:inherit;min-height:44px}
+html[data-theme="light"] .home-page #work .sw-card{background:#fff;border-color:#dce1e8}
+html[data-theme="light"] .home-page #work :is(.sw-kicker,.sw-link){color:#665100}
+html[data-theme="light"] .home-page #work :is(.sw-meta,.sw-desc,.sw-link.sw-secondary,.sw-quote figcaption){color:#394457}
+html[data-theme="light"] .home-page #work .sw-link:focus-visible{outline-color:#0022cb}
+html[data-theme="light"] .home-page #work .sw-quote{border-color:#a97b00}
+.home-page[data-preview-view="hiring"] #recommendations .sw-quote-in-work{display:none}
+@media(max-width:760px){.home-page #work .sw-grid{grid-template-columns:minmax(0,1fr)}.home-page #work .sw-feature{grid-template-columns:minmax(0,1fr)}.home-page #work .sw-feature .sw-content{grid-row:1}.home-page #work .sw-quote{gap:0 16px}.home-page #work .sw-content{padding:20px}}
+</style>
 <style id="compact-editorial-directory">
 /* Compact editorial directory. Active state uses a rule, tint, and checkmark. */
 .home-page .hx-hero .path-prompt{font-size:13px;font-weight:650;margin-bottom:10px}
@@ -331,35 +363,43 @@ document.addEventListener('DOMContentLoaded', () => {
         <h2 class="hx-work-h2" id="work-title">Selected work</h2>
         <button class="hx-persona-link" id="hero-recruiter-btn" aria-expanded="false" aria-controls="hx-drawer">Open recruiter briefing</button>
       </div>
-      <div class="hx-work-grid preview-editorial-grid">
-        <article class="hx-case-card hx-case-compact preview-flagship">
-          <a href="#case-nye-money" aria-label="Read the NYE Money case study summary">
-            <div class="preview-flagship-copy"><div class="hx-case-body">
-              <span class="preview-flagship-kicker">Fintech leadership</span><p class="hx-case-meta"><span class="hx-case-meta-co">RapiPay · NYE</span><span>· Senior Manager UX</span><span class="preview-case-date">· 2022–23</span></p>
-              <h3 class="hx-case-h3">Four squads. One design language.</h3>
-              <p class="preview-flagship-proof">NYE Money shipped across web, iOS and Android.</p><ul class="preview-flagship-scale" aria-label="Delivery scope"><li><strong>4</strong><span>squads</span></li><li><strong>3</strong><span>platforms</span></li><li><strong>14</strong><span>months</span></li></ul><dl class="preview-case-facts"><div><dt>Owned</dt><dd>Built the in-house design team and led UX across four squads.</dd></div><div><dt>Decided</dt><dd>Put designers in the squads and shared research, critique and design standards.</dd></div><div><dt>Outcome</dt><dd>NYE Money shipped on web, iOS and Android.</dd></div></dl><span class="editorial-read" aria-hidden="true">Read case study <span>→</span></span></div>
-          </div><figure class="hx-case-media"><img src="/assets/work/nye-team/cover-card.webp" alt="NYE Money fintech design system across web, iOS and Android" width="1440" height="900"><figcaption>Artwork from the published NYE Money case study.</figcaption></figure>
-            </a>
-        <a href="/work/nye-team/" class="preview-case-source" aria-label="Open published NYE Money case study">Published case ↗</a></article>
-        <article class="hx-case-card hx-case-compact">
-          <a href="#case-sagacito" aria-label="Read the Sagacito case study summary">
-            <span class="hx-case-media"><img src="/assets/work/sagacito/cover-card.webp" alt="Cover image for An AI-driven revenue suite for perishable media inventory" width="1440" height="900"></span>
-            <span class="hx-case-body">
-              <p class="hx-case-meta"><span class="hx-case-meta-co">Sagacito</span><span>· Lead UX Designer</span><span class="preview-case-date">· 2016–18</span></p>
-              <h3 class="hx-case-h3">AI suggested a price. People could override it.</h3>
-              <dl class="preview-case-facts"><div><dt>Owned</dt><dd>Led UX for pricing, proposals and approvals.</dd></div><div><dt>Decided</dt><dd>Showed confidence, kept overrides and routed discount exceptions.</dd></div><div><dt>Outcome</dt><dd>Connected recommendations and approvals in one workflow.</dd></div></dl><span class="editorial-read" aria-hidden="true">Read case study <span>→</span></span></span>
-          </a>
-        <a href="/work/sagacito/" class="preview-case-source" aria-label="Open published Sagacito case study">Published case ↗</a></article>
-      <article class="hx-case-card hx-case-compact">
-          <a href="#case-obzrv" aria-label="Read the Obzrv case study summary">
-            <span class="hx-case-media"><img src="/assets/work/obzrv/cover-card.webp" alt="Obzrv market intelligence product design" width="1440" height="900"></span>
-            <span class="hx-case-body">
-              <p class="hx-case-meta"><span class="hx-case-meta-co">Obzrv</span><span>· Design Consultant</span><span class="preview-case-date">· 2024–25</span></p>
-              <h3 class="hx-case-h3">From desktop tables to mobile comparisons.</h3>
-              <dl class="preview-case-facts"><div><dt>Owned</dt><dd>Designed the market-intelligence MVP with Obzrv’s founder.</dd></div><div><dt>Decided</dt><dd>Kept desktop tables; used comparison cards on phones.</dd></div><div><dt>Outcome</dt><dd>Delivered the MVP prototypes and handoff. Primary button contrast reached 4.9:1 in the design.</dd></div></dl><span class="editorial-read" aria-hidden="true">Read case study <span>→</span></span></span>
-          </a>
-        <a href="/work/obzrv/#table-to-card" class="preview-case-source" aria-label="Open published Obzrv case study">Published case ↗</a></article>
-        </div>
+      <div class="sw-grid">
+        <article class="sw-card sw-feature" aria-labelledby="sw-nye">
+          <figure class="sw-visual"><img src="/assets/work/nye-team/cover-card.webp" alt="Three NYE Money mobile screens: the home view, prepaid card registration and PIN setup" width="1440" height="900" loading="lazy" decoding="async"></figure>
+          <div class="sw-content">
+            <p class="sw-kicker">01 / Fintech leadership</p>
+            <p class="sw-meta">NYE Money · RapiPay · Senior Manager, UX</p>
+            <h3 class="sw-title" id="sw-nye">Four squads. One design language.</h3>
+            <p class="sw-desc">I built the in-house design team and embedded designers in four squads, with shared research, critique and design standards.</p>
+            <p class="sw-facts">Shipped on web, iOS and Android in 14 months.</p>
+            <div class="sw-links"><a class="sw-link" href="/work/nye-team/">Read the NYE Money case <span aria-hidden="true">↗</span></a><a class="sw-link sw-secondary" href="#case-nye-money">Decision summary</a></div>
+          </div>
+        </article>
+        <figure class="sw-quote">
+          <blockquote>“helped us replicate design decisions at scale.”</blockquote>
+          <figcaption><a class="sw-link" href="https://www.linkedin.com/in/sumitadlakha/" target="_blank" rel="noopener">Sumit Adlakha</a> · My direct manager at RapiPay</figcaption>
+        </figure>
+        <article class="sw-card sw-support" aria-labelledby="sw-sag">
+          <figure class="sw-visual"><img src="/assets/work/sagacito/cover-card.webp" alt="Sagacito pricing and proposal interfaces, reconstructed with sample data" width="1440" height="900" loading="lazy" decoding="async"></figure>
+          <div class="sw-content">
+            <p class="sw-kicker">02 / AI product design</p>
+            <p class="sw-meta">Sagacito · Lead UX Designer</p>
+            <h3 class="sw-title" id="sw-sag">AI suggested a price. People could override it.</h3>
+            <p class="sw-desc">I designed a pricing workflow that shows model confidence, lets people change the price and routes exceptions for approval.</p>
+            <div class="sw-links"><a class="sw-link" href="/work/sagacito/">Read the Sagacito case <span aria-hidden="true">↗</span></a><a class="sw-link sw-secondary" href="#case-sagacito">Decision summary</a></div>
+          </div>
+        </article>
+        <article class="sw-card sw-support" aria-labelledby="sw-obzrv">
+          <figure class="sw-visual"><img src="/assets/work/obzrv/cover-card.webp" alt="Obzrv Gulf market-intelligence MVP dashboard" width="1440" height="900" loading="lazy" decoding="async"></figure>
+          <div class="sw-content">
+            <p class="sw-kicker">03 / B2B SaaS MVP</p>
+            <p class="sw-meta">Obzrv · Design Consultant</p>
+            <h3 class="sw-title" id="sw-obzrv">From desktop tables to mobile comparisons.</h3>
+            <p class="sw-desc">I designed and handed off an MVP that keeps dense tables on desktop and uses comparison cards on phones.</p>
+            <div class="sw-links"><a class="sw-link" href="/work/obzrv/#table-to-card">Read the Obzrv case <span aria-hidden="true">↗</span></a><a class="sw-link sw-secondary" href="#case-obzrv">Decision summary</a></div>
+          </div>
+        </article>
+      </div>
       <p class="hx-work-cta-row"><a href="/work/" class="hx-work-more">View all 19 projects ↗</a></p>
     </div>
   </section>
@@ -492,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="hx-quote-rel">Reported to me on the NYE design team at RapiPay</p>
           </div>
         </article>
-        <article class="hx-quote-card">
+        <article class="hx-quote-card sw-quote-in-work">
           <p class="preview-quote-theme">Design systems</p><blockquote><p>“helped us replicate design decisions at scale.”</p></blockquote>
           <div class="hx-quote-by">
             <p class="hx-quote-who"><a href="https://www.linkedin.com/in/sumitadlakha/" target="_blank" rel="noopener" aria-label="Open Sumit Adlakha’s LinkedIn profile">Sumit Adlakha<span class="sr-only"> on LinkedIn</span></a></p>
