@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
 .home-page .hx-hero .path-prompt{margin:0 0 12px;font-size:13px;font-weight:650;letter-spacing:.015em}
 .home-page .hx-hero .preview-paths{
  --index-rule:#3d414a;--index-ink:#f5f5f7;--index-sub:#bfc4ce;--index-focus:#fff;
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:710px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:0;max-width:710px;
  border-block:1px solid var(--index-rule);
 }
 html[data-theme="light"] .home-page .hx-hero .preview-paths{
@@ -231,7 +231,7 @@ html[data-theme="light"] .home-page .hx-hero .preview-paths [data-preview-path="
  content:"";display:block;position:absolute;inset:auto 0 -1px;height:3px;margin:0;
  background:var(--index-accent);transform:none;opacity:0;pointer-events:none;
 }
-.home-page .hx-hero .preview-paths .path-number{grid-area:number;font:650 11px/18px var(--font-body);font-variant-numeric:tabular-nums;letter-spacing:.09em;color:var(--index-accent)}
+.home-page .hx-hero .preview-paths .path-number{grid-area:number;justify-self:start;font:650 11px/18px var(--font-body);font-variant-numeric:tabular-nums;letter-spacing:.09em;color:var(--index-accent)}
 .home-page .hx-hero .preview-paths .path-title{font-family:var(--font-display);font-size:clamp(13px,1.5vw,19px);letter-spacing:-.02em;line-height:1.15}
 .home-page .hx-hero .preview-paths .path-description{color:var(--index-sub);font-size:12px;line-height:1.24}
 .home-page .hx-hero .preview-paths .path-icon{color:var(--index-sub);width:16px;height:18px}
@@ -251,6 +251,7 @@ html[data-theme="light"] .home-page .hx-hero .preview-paths [data-preview-path="
  .home-page .hx-hero .preview-paths button[data-preview-path]{padding:8px 8px 11px;gap:4px;min-height:78px}
  .home-page .hx-hero .preview-paths .path-description{font-size:11px}
 }
+@media(max-width:350px){.home-page .hx-hero .preview-paths button[data-preview-path]{grid-template-rows:18px 30px auto}.home-page .hx-hero .preview-paths .path-title{align-self:start}}
 @media(prefers-reduced-motion:reduce){.home-page .hx-hero .preview-paths button[data-preview-path]{transition:none}}
 </style>
 </head>
