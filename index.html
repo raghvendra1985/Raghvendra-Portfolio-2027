@@ -202,6 +202,73 @@ document.addEventListener('DOMContentLoaded', () => {
   }, true);
 });
 </script>
+<style id="compact-editorial-directory">
+/* Compact editorial directory. Active state uses a rule, tint, and checkmark. */
+.home-page .hx-hero .path-prompt{font-size:13px;font-weight:650;margin-bottom:10px}
+.home-page .hx-hero .preview-paths{
+ --dir-line:#41444d;--dir-text:#f5f5f7;--dir-sub:#c1c5cd;--dir-focus:#fff;
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:0;
+ max-width:650px;border-block:1px solid var(--dir-line);margin-bottom:clamp(24px,3.1vw,44px)
+}
+html[data-theme="light"] .home-page .hx-hero .preview-paths{
+ --dir-line:#c3cad4;--dir-text:#182337;--dir-sub:#4e5d71;--dir-focus:#0022cb
+}
+.home-page .hx-hero .preview-paths button[data-preview-path="hiring"]{--dir-accent:#ffe100}
+.home-page .hx-hero .preview-paths button[data-preview-path="build"]{--dir-accent:#5eead4}
+.home-page .hx-hero .preview-paths button[data-preview-path="teaching"]{--dir-accent:#c4b5fd}
+html[data-theme="light"] .home-page .hx-hero .preview-paths button[data-preview-path="hiring"]{--dir-accent:#745900}
+html[data-theme="light"] .home-page .hx-hero .preview-paths button[data-preview-path="build"]{--dir-accent:#006c59}
+html[data-theme="light"] .home-page .hx-hero .preview-paths button[data-preview-path="teaching"]{--dir-accent:#6544a1}
+.home-page .hx-hero .preview-paths button[data-preview-path]{
+ display:grid;grid-template-columns:24px minmax(114px, .58fr) minmax(0,1fr) 16px;
+ grid-template-areas:"index label detail icon";gap:0 10px;align-content:center;align-items:center;
+ width:100%;min-height:46px;padding:6px 13px;border:0;border-inline-start:2px solid transparent;
+ border-radius:0;background:transparent;color:var(--dir-text);box-shadow:none;
+ transition:background-color .14s ease
+}
+.home-page .hx-hero .preview-paths button[data-preview-path]+button{border-top:1px solid var(--dir-line)}
+.home-page .hx-hero .preview-paths button[data-preview-path][aria-pressed="true"]{
+ color:var(--dir-text);background:color-mix(in srgb,var(--dir-accent) 9%,transparent);
+ border-inline-start-color:var(--dir-accent);border-top-color:var(--dir-line)
+}
+.home-page .hx-hero .preview-paths .directory-index{
+ grid-area:index;justify-self:start;color:var(--dir-sub);
+ font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.09em
+}
+.home-page .hx-hero .preview-paths .path-title{font-size:15px;font-family:var(--font-display);letter-spacing:-.015em}
+.home-page .hx-hero .preview-paths .path-description{color:var(--dir-sub);font-size:13px;line-height:1.25}
+.home-page .hx-hero .preview-paths .path-icon{width:16px;color:var(--dir-sub)}
+.home-page .hx-hero .preview-paths [aria-pressed="true"] :is(.directory-index,.path-icon){color:var(--dir-accent)}
+.home-page .hx-hero .preview-paths button[data-preview-path]:focus-visible{outline:2px solid var(--dir-focus);outline-offset:-3px}
+@media(hover:hover){.home-page .hx-hero .preview-paths button[data-preview-path][aria-pressed="false"]:hover{
+ background:color-mix(in srgb,var(--dir-text) 7%,transparent);border-inline-start-color:var(--dir-sub);border-top-color:var(--dir-line);color:var(--dir-text)
+}}
+@media(max-width:520px){
+ .home-page .hx-hero .preview-paths button[data-preview-path]{
+  grid-template-columns:18px minmax(0,1fr) 16px;grid-template-areas:"index label icon" ". detail icon";
+  align-content:center;gap:2px 8px;padding:6px 9px;min-height:49px
+ }
+ .home-page .hx-hero .preview-paths .path-title{font-size:14px}
+ .home-page .hx-hero .preview-paths .path-description{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){.home-page .hx-hero .preview-paths button[data-preview-path]{transition:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+ const group=document.querySelector('.preview-paths');
+ if(!group)return;
+ group.addEventListener('keydown',e=>{
+  if(!['ArrowDown','ArrowUp'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+  const buttons=[...group.querySelectorAll('button[data-preview-path]')];
+  const i=buttons.indexOf(e.target);
+  if(i<0)return;
+  e.preventDefault();
+  const next=buttons[(i+(e.key==='ArrowDown'?1:buttons.length-1))%buttons.length];
+  next.focus();
+  next.click();
+ });
+});
+</script>
 </head>
 <body id="top" class="home-page" data-preview-view="hiring" data-portfolio-version="v8">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -241,9 +308,9 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="hx-wrap">
       <p class="path-prompt" id="path-prompt">What brings you here?</p>
       <div class="preview-paths" role="group" aria-labelledby="path-prompt">
-        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="path-title">Hiring</span><span class="path-description">See work</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="path-title">Product Build</span><span class="path-description">Start a project</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="path-title">Teaching</span><span class="path-description">See workshops</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="directory-index" aria-hidden="true">01</span><span class="path-title">Hiring</span><span class="path-description">Case studies, CV and recruiter briefing</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">02</span><span class="path-title">Product Build</span><span class="path-description">Audits, prototypes and redesigns</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">03</span><span class="path-title">Teaching</span><span class="path-description">Workshops and design modules</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
       </div>
       <p class="path-announcement" role="status"></p><div class="taste-opening"><p class="taste-name" data-preview-for="hiring">Raghvendra Singh</p><h1 class="hx-h1 hx-h1-intro" id="hero-title">Principal <span class="taste-role-line">Product Designer</span></h1>
 <p class="hx-lede">I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.</p>
