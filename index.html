@@ -100,6 +100,108 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
 <script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script src="/tracking.js" defer></script>
+<style id="recruiter-header-qa">
+/* Recruiter QA: keep the primary action in flow and group secondary controls. */
+.home-page .hn-bar .hn-inner{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,1vw,16px);height:auto;min-height:72px;padding-block:8px;position:relative}
+.home-page .hn-bar .hn-identity{flex:0 1 auto;min-width:0}
+.home-page .hn-bar .hn-logo{width:clamp(96px,17vw,212px);max-width:100%;height:auto}
+.home-page .hn-bar .hn-nav{flex-wrap:nowrap;gap:2px}
+.home-page .hn-bar .hn-nav a{padding-inline:9px;white-space:nowrap}
+.home-page .hn-bar .hn-actions{display:flex;align-items:center;flex:none;gap:8px}
+.home-page .hn-bar #open-drawer-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-weight:650;white-space:nowrap;border:1px solid currentColor;border-radius:999px}
+.home-page .hn-bar .rs-head-tools{position:static;transform:none;width:auto;padding:0;gap:6px}
+.home-page .hn-bar .rs-pilot{display:none}
+.home-page .rq-menu{display:none}
+.home-page .rq-menu summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 9px;font-size:13px;font-weight:650;cursor:pointer;border:1px solid currentColor;border-radius:999px}
+.home-page .rq-menu summary::-webkit-details-marker{display:none}
+.home-page .rq-menu summary svg{width:12px;height:12px;transition:transform .18s ease}
+.home-page .rq-menu[open] summary svg{transform:rotate(180deg)}
+.home-page .rq-menu-panel{position:absolute;top:calc(100% + 4px);right:clamp(12px,2.2vw,32px);width:min(300px,calc(100vw - 24px));max-height:75dvh;overflow:auto;padding:8px;border:1px solid var(--border);border-radius:14px;background:var(--white);box-shadow:0 12px 32px #0003;z-index:8}
+.home-page .rq-menu-panel .hn-nav{display:grid;gap:0}
+.home-page .rq-menu-panel .hn-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px}
+.home-page .rq-menu-panel .rs-head-tools{display:grid;justify-content:stretch;border-top:1px solid var(--border);padding-top:6px;margin-top:4px}
+.home-page .rq-menu-panel :is(.rs-theme,.rs-zen){display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;border:0;padding-inline:12px;border-radius:8px;font:inherit;font-size:13px}
+.home-page .rq-menu-panel :is(.rs-theme,.rs-zen):hover{background:var(--cobalt-tint)}
+.home-page .hn-bar :is(#open-drawer-btn,.rq-menu summary):focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+.home-page:has(#hx-overlay.open) #et-tour-pill{visibility:hidden!important;pointer-events:none!important}
+html[data-theme="light"] .home-page .hx-hero .path-prompt{color:#384457}
+html[data-theme="light"] .home-page .preview-case-note{background:var(--white)}
+html[data-theme="light"] .home-page .nye-step::before{color:#665500}
+html[data-theme="light"] .home-page #work :is(.preview-flagship-kicker,.preview-case-source,.editorial-read,.preview-flagship-scale strong),
+html[data-theme="light"] .home-page .preview-case-jump a,
+html[data-theme="light"] .home-page #recommendations .preview-quote-theme{color:#665500}
+html[data-theme="light"] .home-page #work .hx-case-card a:focus-visible,
+html[data-theme="light"] .home-page .preview-case-notes a:focus-visible,
+html[data-theme="light"] .home-page #recommendations .hx-quote-who a:focus-visible{outline-color:#0022cb}
+@media(max-width:1119px){
+  .home-page .hn-bar.rq-ready .rq-menu{display:block}
+  .home-page .hn-bar .hn-logo{width:clamp(96px,31vw,212px)}
+}
+@media(max-width:390px){
+  .home-page .hn-bar .hn-actions{gap:5px}
+  .home-page .hn-bar #open-drawer-btn{padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){.home-page .rq-menu summary svg{transition:none}}
+
+@media(min-width:1120px){.home-page .hn-bar .rs-head-tools button>span{display:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const bar = document.querySelector('.hn-bar');
+  const inner = bar?.querySelector('.hn-inner');
+  const nav = inner?.querySelector('.hn-nav');
+  const actions = inner?.querySelector('.hn-actions');
+  const menu = inner?.querySelector('.rq-menu');
+  if (!nav || !actions || !menu) return;
+  const summary = menu.querySelector('summary');
+  const panel = menu.querySelector('.rq-menu-panel');
+  const compact = window.matchMedia('(max-width:1119px)');
+  function arrange() {
+    const tools = bar.querySelector('.rs-head-tools');
+    if (tools && !tools.dataset.rqLabeled) {
+      for (const selector of ['.rs-theme', '.rs-zen']) {
+        const button = tools.querySelector(selector);
+        if (!button) continue;
+        const text = document.createElement('span');
+        const sync = () => { text.textContent = button.getAttribute('aria-label') || ''; };
+        text.setAttribute('aria-hidden', 'true');
+        sync();
+        button.append(text);
+        new MutationObserver(sync).observe(button, {attributes:true,attributeFilter:['aria-label']});
+      }
+      tools.dataset.rqLabeled = 'true';
+    }
+    if (compact.matches) {
+      if (nav.parentElement !== panel) panel.prepend(nav);
+      if (tools && tools.parentElement !== panel) panel.append(tools);
+    } else {
+      if (nav.parentElement !== inner) inner.insertBefore(nav, actions);
+      if (tools && tools.parentElement !== actions) actions.insertBefore(tools, menu);
+    }
+    menu.open = false;
+  }
+  arrange();
+  bar.classList.add('rq-ready');
+  compact.addEventListener('change', arrange);
+  // Theme utilities are mounted by the existing shared header script.
+  if (!bar.querySelector('.rs-head-tools')) {
+    const observer = new MutationObserver(() => {
+      if (bar.querySelector('.rs-head-tools')) { observer.disconnect(); arrange(); }
+    });
+    observer.observe(bar, {childList:true,subtree:true});
+  }
+  document.addEventListener('click', event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    menu.open = false;
+    summary.focus();
+  }, true);
+});
+</script>
 </head>
 <body id="top" class="home-page" data-preview-view="hiring" data-portfolio-version="v8">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -123,7 +225,7 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
       <a href="/about/">04. About</a>
     </nav>
 
-    <div class="hn-actions"><button class="hn-cta hn-cta-quiet" id="open-drawer-btn" aria-expanded="false" aria-controls="hx-drawer" aria-label="Recruiter view (30 seconds)"><span>Recruiter view</span></button></div>
+    <div class="hn-actions"><button class="hn-cta hn-cta-quiet" id="open-drawer-btn" aria-expanded="false" aria-controls="hx-drawer" aria-label="Recruiter view (30 seconds)"><span>Recruiter view</span></button><details class="rq-menu"><summary>Menu <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="rq-menu-panel"></div></details></div>
   </div>
 </div>
 
