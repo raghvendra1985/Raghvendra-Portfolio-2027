@@ -256,7 +256,7 @@ body[data-preview-view="hiring"] #recommendations .hx-quote-card .preview-quote-
  body[data-preview-view="hiring"] .hx-hero .taste-role-line {display:block;white-space:nowrap}
 }
 
-/* Staging page uses the established dark design. */
-[data-portfolio-stage] .ch[aria-hidden="true"]{display:none}
-html:has(body[data-portfolio-stage]) {scroll-padding-top:95px}
-[data-portfolio-stage] .preview-paths button {scroll-margin-top:95px}
+/* Keep the view switcher and anchors clear of the sticky header. */
+[data-portfolio-version] .ch[aria-hidden="true"]{display:none}
+html:has(body[data-portfolio-version]) {scroll-padding-top:95px}
+[data-portfolio-version] .preview-paths button {scroll-margin-top:95px}
