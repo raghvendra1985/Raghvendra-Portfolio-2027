@@ -137,7 +137,13 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
 
   <section class="hx-hero" data-grid-pulse aria-labelledby="hero-title">
     <div class="hx-wrap">
-      <nav class="preview-paths" aria-label="Portfolio paths"><button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt">Hiring</button><button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline">Product Build</button><button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline">Teaching</button></nav><div class="taste-opening"><p class="taste-name" data-preview-for="hiring">Raghvendra Singh</p><h1 class="hx-h1 hx-h1-intro" id="hero-title">Principal <span class="taste-role-line">Product Designer</span></h1>
+      <p class="path-prompt" id="path-prompt">What brings you here?</p>
+      <div class="preview-paths" role="group" aria-labelledby="path-prompt">
+        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="path-title">Hiring</span><span class="path-description">See work</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="path-title">Product Build</span><span class="path-description">Start a project</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="path-title">Teaching</span><span class="path-description">See workshops</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+      </div>
+      <p class="path-announcement" role="status"></p><div class="taste-opening"><p class="taste-name" data-preview-for="hiring">Raghvendra Singh</p><h1 class="hx-h1 hx-h1-intro" id="hero-title">Principal <span class="taste-role-line">Product Designer</span></h1>
 <p class="hx-lede">I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.</p>
 <div class="hx-hero-eyebrow">
         <span class="hx-location">Based in India · Available for remote Lead, Staff, Principal, Associate and Head of Design roles.</span>
