@@ -53,6 +53,7 @@ const routeKeys={ 'portfolio-hiring':'hiring','portfolio-build':'build','portfol
 function set(path,write){
 if(!Object.hasOwn(copy,path))return;
 const [label,heading,detail,first,firstURL,second,secondURL]=copy[path];
+const changed=document.body.dataset.previewView!==path;
 document.body.dataset.previewView=path;
 loc.textContent=label;
  if(path==='hiring'){
@@ -62,6 +63,7 @@ loc.textContent=label;
  lede.textContent=detail;
 actions[0].textContent=first;actions[0].setAttribute('href',firstURL);actions[1].textContent=second;actions[1].setAttribute('href',secondURL);
 buttons.forEach(btn=>{const selected=btn.dataset.previewPath===path;btn.className=selected?'btn-cobalt':'btn-outline';btn.setAttribute('aria-pressed',String(selected));});
+if(changed){const status=hero.querySelector('.path-announcement');if(status)status.textContent=hero.querySelector('[data-preview-path="'+path+'"] .path-title').textContent+' selected. '+heading;}
 if(write&&location.hash!=='#portfolio-'+path)history.pushState(null,'','#portfolio-'+path);
 }
 function restore(){const path=routeKeys[location.hash.slice(1)];if(path){set(path,false);const id=location.hash.slice(1);if(id.startsWith('case-'))requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'}));}else if(!location.hash)set('hiring',false);}
