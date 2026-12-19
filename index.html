@@ -119,12 +119,14 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
 .home-page .rq-menu-panel{position:absolute;top:calc(100% + 4px);right:clamp(12px,2.2vw,32px);width:min(300px,calc(100vw - 24px));max-height:75dvh;overflow:auto;padding:8px;border:1px solid var(--border);border-radius:14px;background:var(--white);box-shadow:0 12px 32px #0003;z-index:8}
 .home-page .rq-menu-panel .hn-nav{display:grid;gap:0}
 .home-page .rq-menu-panel .hn-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px}
-.home-page .rq-menu-panel .rs-head-tools{display:grid;border-top:1px solid var(--border);padding-top:6px;margin-top:4px}
+.home-page .rq-menu-panel .rs-head-tools{display:grid;justify-content:stretch;border-top:1px solid var(--border);padding-top:6px;margin-top:4px}
 .home-page .rq-menu-panel :is(.rs-theme,.rs-zen){display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;border:0;padding-inline:12px;border-radius:8px;font:inherit;font-size:13px}
 .home-page .rq-menu-panel :is(.rs-theme,.rs-zen):hover{background:var(--cobalt-tint)}
 .home-page .hn-bar :is(#open-drawer-btn,.rq-menu summary):focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
 .home-page:has(#hx-overlay.open) #et-tour-pill{visibility:hidden!important;pointer-events:none!important}
 html[data-theme="light"] .home-page .hx-hero .path-prompt{color:#384457}
+html[data-theme="light"] .home-page .preview-case-note{background:var(--white)}
+html[data-theme="light"] .home-page .nye-step::before{color:#665500}
 html[data-theme="light"] .home-page #work :is(.preview-flagship-kicker,.preview-case-source,.editorial-read,.preview-flagship-scale strong),
 html[data-theme="light"] .home-page .preview-case-jump a,
 html[data-theme="light"] .home-page #recommendations .preview-quote-theme{color:#665500}
@@ -157,13 +159,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function arrange() {
     const tools = bar.querySelector('.rs-head-tools');
     if (tools && !tools.dataset.rqLabeled) {
-      for (const [selector, label] of [['.rs-theme', 'Appearance'], ['.rs-zen', 'Zen mode']]) {
+      for (const selector of ['.rs-theme', '.rs-zen']) {
         const button = tools.querySelector(selector);
         if (!button) continue;
         const text = document.createElement('span');
-        text.textContent = label;
+        const sync = () => { text.textContent = button.getAttribute('aria-label') || ''; };
         text.setAttribute('aria-hidden', 'true');
+        sync();
         button.append(text);
+        new MutationObserver(sync).observe(button, {attributes:true,attributeFilter:['aria-label']});
       }
       tools.dataset.rqLabeled = 'true';
     }
