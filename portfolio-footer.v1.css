@@ -1,0 +1,85 @@
+footer.portfolio-footer {
+  display: block;
+  color-scheme: dark;
+  color: #f2f3f5;
+  background: #121314;
+  border-block-start: 1px solid #35373d;
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+  text-align: start;
+  margin: 0;
+  padding: 0;
+}
+.portfolio-footer .pf-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+.portfolio-footer .pf-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(18px, 3vw, 42px);
+  padding-block: clamp(30px, 5vw, 56px);
+}
+.portfolio-footer .pf-main > * { min-width: 0; }
+.portfolio-footer .pf-brand img {
+  display: block;
+  width: min(100%, 212px);
+  height: auto;
+  margin-block-end: 10px;
+}
+.portfolio-footer p { order: 0; margin: 0; color: #bbc0cb; font: inherit; }
+.portfolio-footer .pf-label, .portfolio-footer .pf-nav p {
+  color: #bbc0cb;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-block-end: 4px;
+}
+.portfolio-footer .pf-nav { display: grid; align-content: start; justify-items: start; gap: 0; }
+.portfolio-footer a, .portfolio-footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  color: #f2f3f5;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.portfolio-footer button#motion-toggle {
+  color: #f2f3f5;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.portfolio-footer button#motion-toggle:disabled { color: #bbc0cb; cursor: default; }
+.portfolio-footer a:hover, .portfolio-footer button:not(:disabled):hover { color: #ffe100; text-decoration: underline; }
+.portfolio-footer a:focus-visible, .portfolio-footer button:focus-visible { outline: 2px solid #ffe100; outline-offset: 4px; }
+.portfolio-footer .pf-news-link { color: #ffe100; font-weight: 600; }
+.portfolio-footer .pf-bottom {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 4px 24px;
+  border-block-start: 1px solid #35373d;
+  padding-block: 8px;
+}
+.portfolio-footer .pf-bottom small { margin: 0; color: #bbc0cb; font: inherit; font-size: 12px; }
+.portfolio-footer .pf-social, .portfolio-footer .pf-utilities {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 12px;
+}
+@media (max-width: 680px) {
+  .portfolio-footer .pf-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .portfolio-footer .pf-brand, .portfolio-footer .pf-news { grid-column: 1 / -1; }
+  .portfolio-footer .pf-bottom { align-items: flex-start; flex-direction: column; padding-block-start: 14px; }
+}
+
+/* Do not let floating page controls cover footer links at the end of a scroll. */
+html.portfolio-footer-in-view :is(#et-tour-pill, .dn-rail-mobile, .dn-rail-desktop, .thrive):not(:focus-within):not([aria-expanded="true"]) {
+  visibility: hidden;
+  pointer-events: none;
+}

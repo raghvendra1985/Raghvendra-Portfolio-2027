@@ -1,0 +1,29 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const path = require('node:path');
+
+test('one stable, static footer across portfolio shells', async () => {
+  const {renderPortfolioFooter} = await import('./lib/portfolio-footer.mjs');
+  let layout;
+  for (const file of ['index.html','work/obzrv/index.html','about/index.html','learning/index.html','404.html','resources/access/index.html','newsletter/index.html']) {
+    const original = readFileSync(path.join(__dirname,file),'utf8');
+    const output = renderPortfolioFooter(original);
+    assert.match(output, /href="\/portfolio-footer\.v1\.css"/, file);
+    assert.match(output, /id="top"/, file);
+    assert.equal(output.match(/id="portfolio-footer"/g).length, 1, file);
+    assert.equal((output.match(/id="motion-toggle"/g)||[]).length, (original.match(/id="motion-toggle"/g)||[]).length, file);
+    const nav = output.match(/<div class="pf-main">[\s\S]*?<div class="pf-bottom">/)[0];
+    layout ??= nav;
+    assert.equal(nav, layout, file);
+    assert.equal(renderPortfolioFooter(output), output, file);
+  }
+});
+
+test('standalone tool and document interfaces do not get a portfolio footer', async () => {
+  const {renderPortfolioFooter} = await import('./lib/portfolio-footer.mjs');
+  for (const file of ['decision-evaluator/index.html','decision-evaluator/decision-evaluator.html','downloads/product-decision-canvas.html','about/directions/index.html']) {
+    const original = readFileSync(path.join(__dirname,file),'utf8');
+    assert.equal(renderPortfolioFooter(original), original, file);
+  }
+});

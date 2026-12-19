@@ -398,7 +398,8 @@
   function mount(doc, win) {
     const path = pathOf((win.location && win.location.pathname) || '');
     if (path.indexOf('decision-evaluator') !== -1) return;
-    mountFooter(doc, path === '/newsletter');
+    if (doc.querySelector('.portfolio-footer')) placeInlineForm(doc);
+    else mountFooter(doc, path === '/newsletter');
     mountFacts(doc);
     applyMotion(doc, win);
     const toggle = doc.getElementById('motion-toggle');
