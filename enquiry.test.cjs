@@ -77,6 +77,98 @@ test('another site cannot post an enquiry', async () => {
   assert.equal(res.statusCode, 403);
 });
 
+const sheetEnv = { GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/abc/exec' };
+const now = 1_700_000_000_000;
+
+function postEnquiry(body, fetchImpl, ip) {
+  const res = response();
+  return enquiryHandler({
+    method: 'POST',
+    headers: { host: 'www.raghvendrasingh.com', origin: 'https://www.raghvendrasingh.com', 'x-forwarded-for': ip },
+    body
+  }, res, { env: sheetEnv, fetchImpl, now }).then(() => res);
+}
+
+test('a filled honeypot is not delivered and still looks stored', async () => {
+  const logs = [];
+  const original = console.info;
+  console.info = (line) => logs.push(String(line));
+  let called = false;
+  try {
+    resetEnquiryLimits();
+    const res = await postEnquiry(Object.assign({}, lead, { company_website: 'https://spam.example', form_loaded_at: now - 10000 }), async () => { called = true; return { ok: true }; }, '203.0.113.21');
+    assert.equal(called, false);
+    assert.equal(res.statusCode, 200);
+    const body = JSON.parse(res.body);
+    assert.deepEqual(body, { ok: true, stored: true, delivery: 'sheet' });
+    assert.equal(res.body.includes('asha@example.com'), false);
+    assert.equal(res.body.includes('spam.example'), false);
+    assert.equal(logs.length, 1);
+    const entry = JSON.parse(logs[0]);
+    assert.deepEqual(Object.keys(entry).sort(), ['count', 'enquiry_dropped']);
+    assert.equal(entry.enquiry_dropped, 'honeypot');
+    assert.equal(entry.count, 1);
+    assert.equal(logs[0].includes('asha@'), false);
+    assert.equal(logs[0].includes('spam.example'), false);
+  } finally {
+    console.info = original;
+  }
+});
+
+test('a submit under 3 seconds is not delivered', async () => {
+  let called = false;
+  resetEnquiryLimits();
+  const res = await postEnquiry(Object.assign({}, lead, { company_website: '', form_loaded_at: now - 2999 }), async () => { called = true; return { ok: true }; }, '203.0.113.22');
+  assert.equal(called, false);
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(JSON.parse(res.body), { ok: true, stored: true, delivery: 'sheet' });
+  assert.equal(res.body.includes('asha@example.com'), false);
+});
+
+test('a normal submit after the form has been open is delivered', async () => {
+  let sent;
+  resetEnquiryLimits();
+  const res = await postEnquiry(Object.assign({}, lead, { company_website: '', form_loaded_at: now - 10000 }), async (url, init) => { sent = JSON.parse(init.body); return { ok: true }; }, '203.0.113.23');
+  assert.equal(res.statusCode, 200);
+  assert.equal(JSON.parse(res.body).stored, true);
+  assert.equal(sent.email, 'asha@example.com');
+  assert.equal(sent.company_website, undefined);
+  assert.equal(sent.form_loaded_at, undefined);
+});
+
+test('a missing form load time is still delivered', async () => {
+  let called = false;
+  resetEnquiryLimits();
+  const res = await postEnquiry(lead, async () => { called = true; return { ok: true }; }, '203.0.113.24');
+  assert.equal(called, true);
+  assert.equal(JSON.parse(res.body).stored, true);
+});
+
+test('the services form keeps the honeypot off screen and out of the mailto draft', () => {
+  const html = fs.readFileSync(__dirname + '/services/index.html', 'utf8');
+  const form = html.slice(html.indexOf('<form id="project-brief"'), html.indexOf('</form>', html.indexOf('<form id="project-brief"')));
+  const honeypot = form.match(/<div class="hp-field"[\s\S]*?<\/div>/)[0];
+  assert.match(honeypot, /aria-hidden="true"/);
+  assert.match(honeypot, /name="company_website"/);
+  assert.match(honeypot, /tabindex="-1"/);
+  assert.match(honeypot, /autocomplete="off"/);
+  assert.equal(/display:\s*none/.test(honeypot), false);
+  assert.match(form, /name="form_loaded_at"/);
+  const css = fs.readFileSync(__dirname + '/forms.css', 'utf8');
+  const rule = css.slice(css.indexOf('#project-brief .hp-field{'), css.indexOf('}', css.indexOf('#project-brief .hp-field{')) + 1);
+  assert.match(rule, /left:-10000px/);
+  assert.equal(/display:\s*none/.test(rule), false);
+  const site = fs.readFileSync(__dirname + '/site.js', 'utf8');
+  const draft = site.slice(site.indexOf('function openDraft'), site.indexOf('async function sendLead'));
+  assert.match(draft, /advisory_enquiry_fallback/);
+  assert.equal(draft.includes('company_website'), false);
+  assert.equal(draft.includes('advisory_enquiry_submit'), false);
+  const stored = site.slice(site.indexOf('if (response.ok && result.stored)'), site.indexOf('const blocked'));
+  assert.match(stored, /advisory_enquiry_submit/);
+  assert.match(site, /company_website: data\.get\('company_website'\)/);
+  assert.match(site, /form_loaded_at: data\.get\('form_loaded_at'\)/);
+});
+
 test('the services form has an optional phone, three unticked consents, and a privacy link', () => {
   const html = fs.readFileSync(__dirname + '/services/index.html', 'utf8');
   assert.match(html, /id="phone"[^>]*name="phone"/);

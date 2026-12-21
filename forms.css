@@ -26,3 +26,6 @@
 .demo-form [role=status]:empty{display:none}
 #project-brief>.form-field{grid-column:1/-1}
 #project-brief [role=status]:empty{display:none}
+#project-brief{position:relative}
+#project-brief .hp-field{position:fixed;left:-10000px;top:0;width:240px;height:48px;margin:0;padding:0;overflow:hidden;border:0}
+#project-brief .hp-field input{width:240px;height:40px;min-height:0;margin:0;padding:8px;border:1px solid #00000014}

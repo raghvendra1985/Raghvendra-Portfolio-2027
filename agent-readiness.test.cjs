@@ -69,7 +69,7 @@ test('homepage markdown reflects visible copy and skips hidden legacy blocks', a
   assert.equal(page.html, html);
   assert.equal(page.markdown.includes('<script'), false);
   assert.equal(page.markdown.includes('<!doctype'), false);
-  assert.match(page.markdown, /Principal Product Designer and design leader/);
+  assert.match(page.markdown, /# Principal Product Designer/);
   assert.match(page.markdown, /₹15,000/);
   assert.match(page.markdown, /one branded review, a baseline and test plan, and a follow-up readout/);
   assert.match(page.markdown, /19 projects/);
@@ -106,7 +106,7 @@ test('text/markdown and text/html negotiate without mixing bodies', async () => 
   assert.equal(markdown.headers.Vary, 'Accept');
   assert.match(markdown.headers['Cache-Control'], /s-maxage=\d+/);
   assert.equal(markdown.headers['Vercel-CDN-Cache-Control'].includes('s-maxage'), true);
-  assert.match(markdown.body, /# Principal Product Designer and design leader/);
+  assert.match(markdown.body, /# Principal Product Designer/);
   assert.equal(markdown.body.includes('<html'), false);
 
   const browser = negotiate({pathname: '/', accept: browserAccept, manifest});
@@ -257,7 +257,7 @@ test('edge middleware rewrites markdown before the filesystem, and the API still
   assert.equal(home.status, 200);
   assert.equal(home.headers['Content-Type'], 'text/markdown; charset=utf-8');
   assert.equal(home.headers.Vary, 'Accept');
-  assert.match(home.body, /# Principal Product Designer and design leader/);
+  assert.match(home.body, /# Principal Product Designer/);
   const html = await invoke(handler, {url: '/api/markdown', headers: {accept: 'text/html'}});
   assert.equal(html.status, 200);
   assert.equal(html.headers['Content-Type'], 'text/html; charset=utf-8');

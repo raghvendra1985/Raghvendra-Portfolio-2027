@@ -21,6 +21,11 @@ if (brief) {
       brief.elements.challenge && !brief.elements.challenge.value) {
     brief.elements.challenge.value = 'Workshop topic: ' + workshopTopic + '\n\n';
   }
+  function stampFormLoaded() {
+    const field = brief.elements.form_loaded_at;
+    if (field) field.value = String(Date.now());
+  }
+  stampFormLoaded();
   brief.addEventListener('submit', e => {
     e.preventDefault();
     if (!brief.reportValidity()) return;
@@ -59,7 +64,7 @@ if (brief) {
       form.elements.source.value = (intent ? path + '?for=' + intent : path) + attrTag;
     }
   }
-  function trackAdvisory(delivery, data) {
+  function trackEnquiry(name, data, delivery) {
     let source = '';
     let campaign = '';
     try {
@@ -69,7 +74,7 @@ if (brief) {
       campaign = attr.campaign || '';
     } catch (error) {}
     if (typeof window === 'undefined' || !window.etTrack) return;
-    window.etTrack('advisory_enquiry_submit', {
+    window.etTrack(name, {
       interest: data.get('interest') || '',
       intent: data.get('intent') || '',
       source: source,
@@ -78,7 +83,7 @@ if (brief) {
     });
   }
   function openDraft(data) {
-    trackAdvisory('mailto_fallback', data);
+    trackEnquiry('advisory_enquiry_fallback', data, 'mailto_fallback');
     const phone = String(data.get('phone') || '').trim();
     const body = `Hello Raghvendra,\n\nI'd like to discuss ${data.get('interest')}.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\n${phone ? 'Phone: ' + phone + '\n' : ''}Organisation: ${data.get('organisation') || 'Not provided'}\n\nMy challenge:\n${data.get('challenge')}\n\nThank you,\n${data.get('name')}`;
     const href = `mailto:hello@raghvendrasingh.com?subject=${encodeURIComponent('Elevate Thrive — '+data.get('interest'))}&body=${encodeURIComponent(body)}`;
@@ -98,6 +103,8 @@ if (brief) {
       challenge: data.get('challenge') || '',
       intent: data.get('intent') || '',
       source: data.get('source') || location.pathname || '/services/',
+      company_website: data.get('company_website') || '',
+      form_loaded_at: data.get('form_loaded_at') || '',
       consent: {
         reply: data.get('consent_reply') === 'yes',
         updates: data.get('consent_updates') === 'yes',
@@ -110,7 +117,8 @@ if (brief) {
       if (response.ok && result.stored) {
         status.textContent = 'Enquiry received. It will be used only for the choices you ticked.';
         if (brief.reset) brief.reset();
-        trackAdvisory('stored', data);
+        stampFormLoaded();
+        trackEnquiry('advisory_enquiry_submit', data, 'stored');
         return;
       }
       const blocked = {

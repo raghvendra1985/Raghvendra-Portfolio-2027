@@ -44,7 +44,7 @@
 (function(){
 const copy={
 hiring:['Based in India · Available for remote Lead, Staff, Principal, Associate and Head of Design roles.','Principal Product Designer','I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.','View case studies','#work','Download CV (PDF)','/cv.pdf'],
-build:['Elevate Thrive · For founders and product teams','Design and prototype the workflows your product depends on.','I work with product teams on B2B onboarding, complex workflows and design systems. Start with one flow and use a prototype to decide what’s worth building.','Discuss your project →','#contact','See product examples','#ai-work'],
+build:['Elevate Thrive · For founders and product teams','Design and prototype the workflows your product depends on.','I work with product teams on B2B onboarding, complex workflows and design systems. Start with one flow and use a prototype to decide what’s worth building.','See services and advisory →','/services/','See product examples','#ai-work'],
 teaching:['Visiting design educator · DTU, NIFT and NID','Learn design by making, testing and defending decisions.','I teach UX, interaction design and applied AI through studio briefs, prototypes and critique, from university modules to workshops for product teams.','Explore workshops →','/learning/','See teaching experience','#teaching']
 };
 const buttons=[...document.querySelectorAll('[data-preview-path]')], hero=document.querySelector('.hx-hero');
