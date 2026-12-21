@@ -1,6 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const vm = require('node:vm');
 const {validateLead, deliverLead, enquiryHandler, resetEnquiryLimits} = require('./lib/enquiry.cjs');
 
 const lead = {
@@ -89,7 +90,7 @@ function postEnquiry(body, fetchImpl, ip) {
   }, res, { env: sheetEnv, fetchImpl, now }).then(() => res);
 }
 
-test('a filled honeypot is not delivered and still looks stored', async () => {
+test('a filled honeypot is not delivered and still looks accepted', async () => {
   const logs = [];
   const original = console.info;
   console.info = (line) => logs.push(String(line));
@@ -98,9 +99,9 @@ test('a filled honeypot is not delivered and still looks stored', async () => {
     resetEnquiryLimits();
     const res = await postEnquiry(Object.assign({}, lead, { company_website: 'https://spam.example', form_loaded_at: now - 10000 }), async () => { called = true; return { ok: true }; }, '203.0.113.21');
     assert.equal(called, false);
-    assert.equal(res.statusCode, 200);
+    assert.equal(res.statusCode >= 200 && res.statusCode < 300, true);
     const body = JSON.parse(res.body);
-    assert.deepEqual(body, { ok: true, stored: true, delivery: 'sheet' });
+    assert.deepEqual(body, { ok: true, stored: false, dropped: true });
     assert.equal(res.body.includes('asha@example.com'), false);
     assert.equal(res.body.includes('spam.example'), false);
     assert.equal(logs.length, 1);
@@ -117,12 +118,18 @@ test('a filled honeypot is not delivered and still looks stored', async () => {
 
 test('a submit under 3 seconds is not delivered', async () => {
   let called = false;
-  resetEnquiryLimits();
-  const res = await postEnquiry(Object.assign({}, lead, { company_website: '', form_loaded_at: now - 2999 }), async () => { called = true; return { ok: true }; }, '203.0.113.22');
-  assert.equal(called, false);
-  assert.equal(res.statusCode, 200);
-  assert.deepEqual(JSON.parse(res.body), { ok: true, stored: true, delivery: 'sheet' });
-  assert.equal(res.body.includes('asha@example.com'), false);
+  const original = console.info;
+  console.info = () => {};
+  try {
+    resetEnquiryLimits();
+    const res = await postEnquiry(Object.assign({}, lead, { company_website: '', form_loaded_at: now - 2999 }), async () => { called = true; return { ok: true }; }, '203.0.113.22');
+    assert.equal(called, false);
+    assert.equal(res.statusCode >= 200 && res.statusCode < 300, true);
+    assert.deepEqual(JSON.parse(res.body), { ok: true, stored: false, dropped: true });
+    assert.equal(res.body.includes('asha@example.com'), false);
+  } finally {
+    console.info = original;
+  }
 });
 
 test('a normal submit after the form has been open is delivered', async () => {
@@ -142,6 +149,66 @@ test('a missing form load time is still delivered', async () => {
   const res = await postEnquiry(lead, async () => { called = true; return { ok: true }; }, '203.0.113.24');
   assert.equal(called, true);
   assert.equal(JSON.parse(res.body).stored, true);
+});
+
+function bootEnquiryClient(reply) {
+  const tracked = [];
+  const form = {
+    elements: { interest: { options: [{ value: 'Product Design' }], value: 'Product Design' }, form_loaded_at: { value: '' } },
+    reportValidity: () => true,
+    reset() { this.resetCalled = true; },
+    addEventListener(type, fn) { this.listeners[type] = fn; },
+    listeners: {}
+  };
+  const nodes = {
+    '.menu': { attributes: { 'aria-expanded': 'false' }, getAttribute(k) { return this.attributes[k]; }, setAttribute(k, v) { this.attributes[k] = v; }, addEventListener() {}, focus() {} },
+    '#navigation': { classList: { toggle() {}, remove() {}, contains() { return false; } }, addEventListener() {} },
+    '#project-brief': form,
+    '#email-fallback': { hidden: true },
+    '#brief-status': {}
+  };
+  const context = {
+    document: { querySelector: (selector) => nodes[selector], addEventListener() {} },
+    location: { search: '', href: '', pathname: '/services/' },
+    URLSearchParams,
+    encodeURIComponent,
+    FormData: class { get(key) { return { name: 'Asha Rao', email: 'asha@example.com', interest: 'Product Design', challenge: 'The quoting step is too long.', company_website: '', form_loaded_at: '1' }[key] || ''; } },
+    fetch: async () => ({ ok: reply.ok, status: reply.status, json: async () => reply.body }),
+    Promise,
+    Date,
+    JSON,
+    window: { etTrack(name) { tracked.push(name); } },
+    sessionStorage: { getItem: () => '{}' },
+    localStorage: { getItem: () => '' }
+  };
+  vm.runInNewContext(fs.readFileSync(__dirname + '/site.js', 'utf8'), context);
+  return { form, nodes, context, tracked };
+}
+
+async function submitEnquiry(reply) {
+  const client = bootEnquiryClient(reply);
+  client.form.listeners.submit({ preventDefault() {} });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  return client;
+}
+
+test('a dropped reply shows success without a submit event, a fallback event, or a mailto draft', async () => {
+  const client = await submitEnquiry({ ok: true, status: 200, body: { ok: true, stored: false, dropped: true } });
+  assert.deepEqual(client.tracked, []);
+  assert.equal(client.context.location.href, '');
+  assert.equal(client.nodes['#email-fallback'].hidden, true);
+  assert.equal(client.nodes['#brief-status'].textContent, 'Enquiry received. It will be used only for the choices you ticked.');
+  assert.equal(client.form.resetCalled, true);
+});
+
+test('a stored reply still records advisory_enquiry_submit and a failure still opens the draft', async () => {
+  const stored = await submitEnquiry({ ok: true, status: 200, body: { ok: true, stored: true, delivery: 'sheet' } });
+  assert.deepEqual(stored.tracked, ['advisory_enquiry_submit']);
+  assert.equal(stored.context.location.href, '');
+  const failed = await submitEnquiry({ ok: false, status: 503, body: { ok: false, stored: false, delivery: 'unconfigured' } });
+  assert.deepEqual(failed.tracked, ['advisory_enquiry_fallback']);
+  assert.match(failed.context.location.href, /^mailto:hello@raghvendrasingh\.com/);
+  assert.equal(failed.nodes['#email-fallback'].hidden, false);
 });
 
 test('the services form keeps the honeypot off screen and out of the mailto draft', () => {

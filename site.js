@@ -114,6 +114,12 @@ if (brief) {
     try {
       const response = await fetch('/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(payload) });
       const result = await response.json().catch(() => ({}));
+      if (response.ok && result.dropped === true) {
+        status.textContent = 'Enquiry received. It will be used only for the choices you ticked.';
+        if (brief.reset) brief.reset();
+        stampFormLoaded();
+        return;
+      }
       if (response.ok && result.stored) {
         status.textContent = 'Enquiry received. It will be used only for the choices you ticked.';
         if (brief.reset) brief.reset();
