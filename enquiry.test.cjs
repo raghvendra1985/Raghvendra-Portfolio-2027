@@ -60,7 +60,7 @@ test('a https sheet webhook receives the lead and an http URL is refused', async
   resetEnquiryLimits();
   await enquiryHandler({ method: 'POST', headers: { host: 'preview.vercel.app', origin: 'https://preview.vercel.app', 'x-forwarded-for': '203.0.113.11' }, body: lead }, res, {
     env: { GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/abc/exec', ENQUIRY_TO: 'hello@raghvendrasingh.com' },
-    fetchImpl: async (url, init) => { sent = { url, body: JSON.parse(init.body) }; return { ok: true }; }
+    fetchImpl: async (url, init) => { sent = { url, body: JSON.parse(init.body), init }; return { ok: true }; }
   });
   assert.equal(res.statusCode, 200);
   assert.equal(sent.url, 'https://script.google.com/macros/s/abc/exec');
@@ -69,6 +69,86 @@ test('a https sheet webhook receives the lead and an http URL is refused', async
   assert.equal(sent.body.consent.updates, false);
   const blocked = await deliverLead(lead, { GOOGLE_SHEET_WEBHOOK_URL: 'http://sheet.example/hook' }, () => { throw new Error('fetched'); });
   assert.equal(blocked.delivery, 'misconfigured');
+  assert.equal(sent.init.redirect, 'manual');
+});
+
+function webhookReply(status, location) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    headers: { get(name) { return name.toLowerCase() === 'location' ? location : null; } }
+  };
+}
+
+test('a sheet webhook 302 to the Apps Script result host is stored', async () => {
+  const logs = [];
+  const original = console.info;
+  console.info = (line) => logs.push(String(line));
+  let calls = 0;
+  try {
+    const result = await deliverLead(lead, { GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/abc/exec' }, async (url, init) => {
+      calls += 1;
+      assert.equal(init.method, 'POST');
+      assert.equal(init.redirect, 'manual');
+      assert.equal(url, 'https://script.google.com/macros/s/abc/exec');
+      return webhookReply(302, 'https://script.googleusercontent.com/macros/echo?user_content_key=example');
+    });
+    assert.equal(calls, 1);
+    assert.equal(result.stored, true);
+    assert.equal(result.status, 200);
+    assert.equal(result.delivery, 'sheet');
+    assert.deepEqual(logs.map((line) => JSON.parse(line)), [{ enquiry_upstream_status: 302 }]);
+    assert.equal(logs[0].includes('user_content_key'), false);
+    assert.equal(logs[0].includes('asha@'), false);
+    assert.equal(logs[0].includes('script.google'), false);
+  } finally {
+    console.info = original;
+  }
+});
+
+test('a sheet webhook redirect to a sign-in host is not stored', async () => {
+  const logs = [];
+  const original = console.info;
+  console.info = (line) => logs.push(String(line));
+  try {
+    const result = await deliverLead(lead, { GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/abc/exec' }, async () => webhookReply(302, 'https://accounts.google.com/ServiceLogin'));
+    assert.equal(result.stored, false);
+    assert.equal(result.status, 502);
+    assert.deepEqual(JSON.parse(logs[0]), { enquiry_upstream_status: 302 });
+    assert.equal(logs[0].includes('accounts.google.com'), false);
+    assert.equal(logs[0].includes('asha@'), false);
+  } finally {
+    console.info = original;
+  }
+});
+
+test('a sheet webhook 500 is not stored and the log is only the status', async () => {
+  const logs = [];
+  const original = console.info;
+  console.info = (line) => logs.push(String(line));
+  try {
+    const result = await deliverLead(lead, { GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/abc/exec' }, async () => webhookReply(500));
+    assert.equal(result.stored, false);
+    assert.equal(result.delivery, 'upstream');
+    assert.deepEqual(JSON.parse(logs[0]), { enquiry_upstream_status: 500 });
+  } finally {
+    console.info = original;
+  }
+});
+
+test('a sheet webhook that does not answer is not stored', async () => {
+  const logs = [];
+  const original = console.info;
+  console.info = (line) => logs.push(String(line));
+  try {
+    const result = await deliverLead(lead, { GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/abc/exec' }, async () => { throw new Error('https://script.google.com/macros/s/abc/exec refused'); });
+    assert.equal(result.stored, false);
+    assert.equal(result.status, 502);
+    assert.deepEqual(JSON.parse(logs[0]), { enquiry_upstream_status: 0 });
+    assert.equal(logs[0].includes('script.google'), false);
+  } finally {
+    console.info = original;
+  }
 });
 
 test('another site cannot post an enquiry', async () => {
