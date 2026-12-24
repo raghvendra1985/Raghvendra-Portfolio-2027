@@ -19,6 +19,8 @@
 .teaching-position{max-width:68ch;font-size:17px;line-height:1.5}
 .teaching-actions{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .teaching-actions .button{min-height:48px}
+.teaching-testimonials{margin-top:28px}
+.teaching-testimonials h3{margin:0 0 10px}
 @media(max-width:640px){.teaching-institutions{grid-template-columns:1fr 1fr}.teaching-institutions .has-pair{grid-column:1 / -1}}
 @media(max-width:900px){.teaching-groups{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.teaching-institutions li,.teaching-groups article{transition:none}}

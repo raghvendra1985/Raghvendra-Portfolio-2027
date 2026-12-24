@@ -2,17 +2,48 @@ import http from 'node:http';
 import {readFile, stat} from 'node:fs/promises';
 import {resolve, relative, extname, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
 import {htmlToMarkdown} from '../lib/html-to-markdown.mjs';
 import {negotiate} from '../lib/negotiate.mjs';
 import manifest from '../lib/agent-manifest.mjs';
 
+const require = createRequire(import.meta.url);
 const args = process.argv.slice(2), flag = args.indexOf('--port'), port = Number(flag >= 0 ? args[flag + 1] : process.env.PORT || 4173);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Choose a port between 1 and 65535.');
 const project = fileURLToPath(new URL('../', import.meta.url)), root = args.includes('--dist') ? resolve(project, 'dist') : project;
-const mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.pdf': 'application/pdf', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.ico': 'image/x-icon'};
+const mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.pdf': 'application/pdf', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime'};
+
+async function loadEnvFile() {
+  try {
+    const raw = await readFile(resolve(project, '.env'), 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eq = trimmed.indexOf('=');
+      if (eq < 1) continue;
+      const key = trimmed.slice(0, eq).trim();
+      const value = trimmed.slice(eq + 1).trim().replace(/^['"]|['"]$/g, '');
+      if (!(key in process.env)) process.env[key] = value;
+    }
+  } catch { /* optional local file */ }
+}
+
+await loadEnvFile();
+if (!process.env.TEACHING_ADMIN_TOKEN && !process.env.VERCEL) {
+  process.env.TEACHING_ADMIN_TOKEN = 'local-preview-teaching-admin';
+  console.log('Teaching admin local preview token: local-preview-teaching-admin');
+}
+
+function rewritePath(pathname) {
+  if (pathname === '/teaching') return '/teaching/';
+  if (pathname === '/teaching/feedback') return '/teaching/feedback/';
+  if (pathname === '/admin/teaching-feedback') return '/admin/teaching-feedback/';
+  if (/^\/teaching\/feedback\/[a-z0-9-]+\/?$/.test(pathname)) return '/teaching/feedback/';
+  return pathname;
+}
 
 async function publicFile(pathname) {
-  const path = decodeURIComponent(pathname);
+  const path = decodeURIComponent(rewritePath(pathname));
   const segments = path.split('/');
   if (segments.some(segment => (segment.startsWith('.') && segment !== '.well-known') || segment === 'node_modules' || segment === 'scripts')) return null;
   let file = resolve(root, `.${path}`);
@@ -22,13 +53,52 @@ async function publicFile(pathname) {
   return file;
 }
 
+async function readRaw(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  return Buffer.concat(chunks);
+}
+
+function wrapRes(res) {
+  res.status = code => { res.statusCode = code; return res; };
+  res.json = body => {
+    if (!res.headersSent) res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify(body));
+  };
+  res.send = body => res.end(body);
+  return res;
+}
+
+async function handleApi(req, res, pathname) {
+  const name = pathname.replace(/^\/api\//, '').replace(/\/$/, '');
+  if (!/^[a-z0-9-]+$/.test(name)) return false;
+  const file = resolve(project, 'api', `${name}.js`);
+  try { await stat(file); } catch { return false; }
+  const handler = require(file);
+  const raw = await readRaw(req);
+  req.rawBody = raw;
+  const type = String(req.headers['content-type'] || '');
+  if (raw.length && type.includes('application/json')) {
+    try { req.body = JSON.parse(raw.toString('utf8')); } catch { req.body = {}; }
+  } else if (raw.length && !type.includes('multipart/form-data')) {
+    req.body = raw.toString('utf8');
+  }
+  req.query = Object.fromEntries(new URL(req.url, 'http://localhost').searchParams.entries());
+  await handler(req, wrapRes(res));
+  return true;
+}
+
 const server = http.createServer(async (req, res) => {
   try {
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  if (pathname.startsWith('/api/')) {
+    const handled = await handleApi(req, res, pathname);
+    if (handled) return;
+  }
   if (!['GET', 'HEAD'].includes(req.method)) {
     res.writeHead(405, {Allow: 'GET, HEAD'});
     return res.end();
   }
-  const pathname = new URL(req.url, 'http://localhost').pathname;
   if (pathname === '/_vercel/insights/script.js' || pathname === '/_vercel/speed-insights/script.js') {
     res.writeHead(200, {'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache'});
     return res.end(req.method === 'HEAD' ? undefined : '/* Served by Vercel on deploy. */');
