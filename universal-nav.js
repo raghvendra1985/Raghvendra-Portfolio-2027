@@ -5,14 +5,25 @@
   function addLearningLink() {
     const here = (location.pathname || '/').replace(/\/+$/, '') || '/';
     document.querySelectorAll('nav.hn-nav').forEach(function (nav) {
-      if (nav.querySelector('a[href="/learning/"]')) return;
-      const link = document.createElement('a');
-      link.href = '/learning/';
-      link.textContent = 'Learning';
-      if (here === '/learning') link.className = 'active';
       const about = nav.querySelector('a[href="/about/"]');
-      if (about) nav.insertBefore(link, about);
-      else nav.appendChild(link);
+      if (!nav.querySelector('a[href="/learning/"]')) {
+        const link = document.createElement('a');
+        link.href = '/learning/';
+        link.textContent = 'Learning';
+        if (here === '/learning') link.className = 'active';
+        if (about) nav.insertBefore(link, about);
+        else nav.appendChild(link);
+      }
+      if (!nav.querySelector('a[href="/teaching/"]')) {
+        const teaching = document.createElement('a');
+        teaching.href = '/teaching/';
+        teaching.textContent = 'Teaching';
+        if (here === '/teaching' || here.indexOf('/teaching/') === 0) teaching.className = 'active';
+        const learning = nav.querySelector('a[href="/learning/"]');
+        if (learning && learning.nextSibling) nav.insertBefore(teaching, learning.nextSibling);
+        else if (about) nav.insertBefore(teaching, about);
+        else nav.appendChild(teaching);
+      }
     });
     document.querySelectorAll('.hx-drawer-nav-section').forEach(function (section) {
       if (section.querySelector('a[href="/learning/"]')) return;

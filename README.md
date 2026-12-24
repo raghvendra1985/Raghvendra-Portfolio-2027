@@ -66,3 +66,9 @@ Override the project from the deployment environment. `/api/analytics-config` re
 - `POSTHOG_HOST`: API host, for example `https://us.i.posthog.com` or `https://eu.i.posthog.com`.
 
 When those variables are unset, the committed US project token is used.
+
+## Teaching feedback
+
+Students can open `/teaching/feedback/` or a course link such as `/teaching/feedback/nift-delhi-evening-class`. Submissions stay pending until they are approved at `/admin/teaching-feedback`. Approved notes with website permission appear on `/teaching/` and the homepage Teaching section. Email and phone are never returned by public APIs.
+
+Copy `.env.example` to `.env` for local work. `TEACHING_ADMIN_TOKEN` unlocks the admin hub. If `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are unset, the local server stores data in `.data/teaching-feedback`. Run `supabase/migrations/20261224_teaching_feedback.sql` before using Supabase on Vercel.

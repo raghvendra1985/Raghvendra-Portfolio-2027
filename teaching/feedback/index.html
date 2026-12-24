@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching feedback — Elevate Thrive</title>
+<meta name="description" content="Share private teaching feedback for a current Elevate Thrive class. No login required.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111214">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/type.css">
+<link rel="stylesheet" href="/teaching-feedback.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script src="/teaching-feedback-form.js" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script src="/tracking.js" defer></script>
+</head>
+<body class="tf-page">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="tf-wrap" style="padding:20px 0 0">
+  <a href="/" aria-label="Elevate Thrive by Raghvendra Singh"><img src="/assets/logo-elevate-thrive-dark.svg" alt="Elevate Thrive by Raghvendra Singh" width="212" height="51"></a>
+</header>
+<main id="main-content" class="tf-wrap tf-hero">
+  <p class="tf-kicker">Teaching feedback</p>
+  <h1 id="tf-course-name">Loading this class…</h1>
+  <p class="tf-lead" id="tf-course-meta"></p>
+  <p class="tf-copy" id="tf-course-intro">A short form for this session. No account is required.</p>
+
+  <p class="tf-empty" id="tf-missing" hidden>This class form is not open. Ask Raghvendra for the current QR code, or visit the <a href="/teaching/">Teaching</a> page.</p>
+
+  <form class="tf-form" id="tf-feedback-form" novalidate>
+    <input type="hidden" name="course_slug" id="course_slug" value="">
+    <input type="hidden" name="rating" id="rating" value="">
+    <label>Full Name
+      <input name="name" id="name" autocomplete="name" required maxlength="120">
+    </label>
+    <label>Email ID <span class="tf-private">Private — never published</span>
+      <input name="email" id="email" type="email" autocomplete="email" required maxlength="180">
+    </label>
+    <label>Contact Number <span class="tf-private">Private — never published</span>
+      <input name="phone" id="phone" type="tel" autocomplete="tel" required maxlength="40">
+    </label>
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend style="font-weight:650;margin-bottom:8px">Overall Rating</legend>
+      <div class="tf-stars-input" id="tf-rating" role="radiogroup" aria-label="Overall rating">
+        <button class="tf-star" type="button" data-value="1" aria-checked="false" aria-label="1 star">★</button>
+        <button class="tf-star" type="button" data-value="2" aria-checked="false" aria-label="2 stars">★</button>
+        <button class="tf-star" type="button" data-value="3" aria-checked="false" aria-label="3 stars">★</button>
+        <button class="tf-star" type="button" data-value="4" aria-checked="false" aria-label="4 stars">★</button>
+        <button class="tf-star" type="button" data-value="5" aria-checked="false" aria-label="5 stars">★</button>
+      </div>
+    </fieldset>
+    <label>Comment / Teaching Feedback
+      <textarea name="comment" id="comment" required minlength="8" maxlength="2400" placeholder="What helped, what could be clearer, and what you will try next."></textarea>
+    </label>
+    <label>Picture Upload <span class="tf-private">Optional · JPG, PNG or WebP</span>
+      <input name="picture" id="picture" type="file" accept="image/jpeg,image/png,image/webp">
+    </label>
+    <div class="tf-preview" id="tf-picture-preview"></div>
+    <label>Optional Short Video Upload <span class="tf-private">MP4, MOV or WebM · keep it short</span>
+      <input name="video" id="video" type="file" accept="video/mp4,video/quicktime,video/webm">
+    </label>
+    <div class="tf-preview" id="tf-video-preview"></div>
+    <label>Optional LinkedIn / Portfolio URL
+      <input name="linkedin_url" id="linkedin_url" type="url" inputmode="url" placeholder="https://">
+    </label>
+    <label class="tf-check">
+      <input name="website_permission" id="website_permission" type="checkbox" value="true">
+      <span>I allow raghvendrasingh.com to show my Name, Course, Comment, and uploaded Picture/Video if Raghvendra approves it. Email ID and Contact Number stay private and are never published.</span>
+    </label>
+    <p class="tf-error" id="tf-form-error" hidden></p>
+    <button class="tf-btn tf-btn-primary" type="submit">Send feedback</button>
+    <p class="tf-help">Your note is saved for review. It does not appear on the Teaching section until it is approved.</p>
+  </form>
+
+  <section class="tf-thanks" id="tf-thanks" hidden tabindex="-1">
+    <p class="tf-kicker">Received</p>
+    <h1>Thank you. Your notes are with me.</h1>
+    <p class="tf-copy">I read every submission before anything is shared. If you allowed a website note, it will appear on the Teaching section only after approval.</p>
+    <div class="tf-actions">
+      <a class="tf-btn tf-btn-primary" href="/teaching/">Explore the Teaching section</a>
+      <a class="tf-btn" href="/">Visit the portfolio</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
