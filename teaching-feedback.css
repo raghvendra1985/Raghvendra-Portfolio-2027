@@ -1,0 +1,53 @@
+/* Teaching feedback, testimonials, and admin hub. Charcoal / yellow Elevate Thrive. */
+.tf-page{background:#111214;color:#F5F5F7}
+.tf-page .hn-bar{background:rgba(17,18,20,.94);border-bottom-color:#2A2D34}
+.tf-wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.tf-hero{padding:48px 0 28px}
+.tf-kicker{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffe100}
+.tf-hero h1,.tf-section h2,.tf-admin h1,.tf-admin h2{font-family:var(--font-display);letter-spacing:-.04em;line-height:1.08;margin:0 0 16px;color:#F5F5F7}
+.tf-hero h1{font-size:clamp(36px,6vw,68px);max-width:16ch}
+.tf-lead,.tf-copy{max-width:68ch;color:#A9AEB8;font-size:18px;line-height:1.55}
+.tf-section{padding:28px 0 56px}
+.tf-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tf-filters button,.tf-btn,.tf-star,.tf-chip{min-height:44px;border-radius:999px;border:1px solid #2A2D34;background:#1B1D22;color:#F5F5F7;padding:0 16px;font:600 14px/1 var(--font-body)}
+.tf-filters button[aria-pressed="true"],.tf-btn-primary,.tf-star[aria-checked="true"]{background:#ffe100;color:#111214;border-color:#ffe100}
+.tf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer}
+.tf-btn-primary{background:#ffe100;color:#111214;border-color:#ffe100}
+.tf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start}
+.tf-card{padding:20px;border:1px solid #2A2D34;border-radius:20px;background:#1B1D22;align-self:start}
+.tf-card h3{margin:0 0 8px;font-size:20px;color:#F5F5F7}
+.tf-badge{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:#111214;color:#ffe100;font-size:12px;font-weight:700;letter-spacing:.04em}
+.tf-stars{color:#ffe100;letter-spacing:.08em;margin:8px 0}
+.tf-card p{margin:0;color:#A9AEB8}
+.tf-card img,.tf-card video,.tf-preview img,.tf-preview video{display:block;width:auto;max-width:100%;height:auto;max-height:240px;object-fit:contain;border-radius:14px;margin:12px 0;background:#111214}
+.tf-empty{padding:28px;border:1px dashed #2A2D34;border-radius:20px;color:#A9AEB8;background:#1B1D22}
+.tf-form,.tf-panel{display:grid;gap:16px;padding:24px;border:1px solid #2A2D34;border-radius:24px;background:#1B1D22}
+.tf-form label,.tf-panel label,.tf-admin label{display:grid;gap:8px;font-size:13px;font-weight:650;color:#F5F5F7}
+.tf-form input,.tf-form textarea,.tf-panel input,.tf-panel textarea,.tf-panel select,.tf-admin input,.tf-admin select,.tf-admin textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #2A2D34;background:#111214;color:#F5F5F7;font:400 16px/1.45 var(--font-body)}
+.tf-form textarea,.tf-admin textarea{min-height:140px;resize:vertical}
+.tf-private{color:#A9AEB8;font-weight:500}
+.tf-help{margin:0;color:#A9AEB8;font-size:14px}
+.tf-stars-input{display:flex;gap:8px}
+.tf-star{width:48px;padding:0;font-size:22px}
+.tf-check{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:#F5F5F7}
+.tf-check input{width:20px;height:20px;min-height:20px;margin-top:3px;accent-color:#ffe100}
+.tf-thanks{padding:48px 0;text-align:left}
+.tf-thanks h1{max-width:18ch}
+.tf-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.tf-error{color:#ffe100;margin:0}
+.tf-admin{padding:32px 0 72px}
+.tf-admin-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px}
+.tf-qr-card{padding:24px;border-radius:24px;background:#111214;border:1px solid #2A2D34;text-align:center}
+.tf-qr-card img.tf-logo{width:212px;height:auto;margin:0 auto 16px}
+.tf-qr-card img.tf-qr{width:220px;height:220px;background:#fff;padding:10px;border-radius:16px}
+.tf-status{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.tf-status.pending{background:#3a3410;color:#ffe100}
+.tf-status.approved{background:#1d3320;color:#b6f0b0}
+.tf-status.archived{background:#2A2D34;color:#A9AEB8}
+.tf-inbox{display:grid;gap:16px}
+.tf-private-box{padding:12px;border-radius:12px;background:#111214;color:#A9AEB8;font-size:14px}
+.tf-login{max-width:420px}
+.teaching-testimonials{margin-top:28px}
+.teaching-testimonials h3{margin:0 0 12px;font-size:22px}
+@media(max-width:860px){.tf-admin-grid{grid-template-columns:1fr}.tf-hero{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){.tf-btn,.tf-star,.tf-filters button{transition:none}}

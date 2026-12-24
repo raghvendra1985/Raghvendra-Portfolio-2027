@@ -10,7 +10,11 @@
     { "source": "/privacy/index.html", "destination": "/", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/decision-evaluator", "destination": "/decision-evaluator/index.html" }
+    { "source": "/decision-evaluator", "destination": "/decision-evaluator/index.html" },
+    { "source": "/teaching", "destination": "/teaching/index.html" },
+    { "source": "/teaching/feedback", "destination": "/teaching/feedback/index.html" },
+    { "source": "/teaching/feedback/:slug", "destination": "/teaching/feedback/index.html" },
+    { "source": "/admin/teaching-feedback", "destination": "/admin/teaching-feedback/index.html" }
   ],
   "headers": [
     {
@@ -51,6 +55,30 @@
       "maxDuration": 10
     },
     "api/markdown.js": {
+      "maxDuration": 10,
+      "includeFiles": "lib/**"
+    },
+    "api/teaching-courses.js": {
+      "maxDuration": 10,
+      "includeFiles": "lib/**"
+    },
+    "api/teaching-feedback.js": {
+      "maxDuration": 15,
+      "includeFiles": "lib/**"
+    },
+    "api/teaching-testimonials.js": {
+      "maxDuration": 10,
+      "includeFiles": "lib/**"
+    },
+    "api/teaching-admin.js": {
+      "maxDuration": 15,
+      "includeFiles": "lib/**"
+    },
+    "api/teaching-media.js": {
+      "maxDuration": 15,
+      "includeFiles": "lib/**"
+    },
+    "api/teaching-qr.js": {
       "maxDuration": 10,
       "includeFiles": "lib/**"
     }

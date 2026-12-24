@@ -11,7 +11,7 @@
       </nav>
       <nav class="pf-nav" aria-label="Learn">
         <p>Learn</p>
-        <a href="/learning/">Teaching</a><a href="/resources/">Resources</a><a href="/tools/">Tools</a>
+        <a href="/teaching/">Teaching</a><a href="/learning/">Learning</a><a href="/resources/">Resources</a><a href="/tools/">Tools</a>
       </nav>
       <div class="pf-news">
         <p class="pf-label">Newsletter</p>
