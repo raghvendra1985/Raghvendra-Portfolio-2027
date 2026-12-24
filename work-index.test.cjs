@@ -39,10 +39,10 @@ test('curated labels map onto existing work cards and stay off other pages', () 
   assert.doesNotMatch(home, /data-view="gallery"/);
   assert.deepEqual(api.CURATED.map(item => item.label), [
     'NYE design org',
-    'Freight quoting',
-    'LinkedIn studio',
-    'Bolo Buddy',
-    'Growing With Kid'
+    'NYE product',
+    'Sagacito',
+    'Shuttl',
+    'Freight quoting'
   ]);
   api.CURATED.forEach(item => {
     assert.match(work, new RegExp('href="' + item.href + '"'));

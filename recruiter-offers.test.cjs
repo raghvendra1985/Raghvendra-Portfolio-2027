@@ -9,7 +9,7 @@ test('recruiter strip links the CV, LinkedIn, and email, and marks booking as a 
   for (const page of pages) {
     const html = fs.readFileSync(__dirname + '/' + page, 'utf8');
     const strip = html.match(/<aside class="role-strip"[\s\S]*?<\/aside>/)[0];
-    assert.match(strip, /Open to remote Staff\/Principal Product Designer roles\./);
+    assert.match(strip, /Based in India · Open to remote Lead, Staff, and Principal Product Designer roles \(relocating to Dubai from April 2027; UAE employer sponsorship required\)/);
     assert.match(strip, /href="\/cv\.pdf"/);
     assert.match(strip, /Download CV/);
     assert.match(strip, /href="https:\/\/www\.linkedin\.com\/in\/raghvendrasingh23\/"/);
@@ -19,7 +19,8 @@ test('recruiter strip links the CV, LinkedIn, and email, and marks booking as a 
     assert.match(strip, /href="https:\/\/calendly\.com\/raghvendradesign2012\/20-min-intro-call"/);
     assert.match(strip, />Book 20 min</);
     assert.equal(strip.includes('placeholder until a Calendly'), false, page);
-    assert.equal(/Dubai|can start immediately|Head of Design/.test(strip), false, page);
+    assert.equal(/can start immediately|Head of Design|Associate/.test(strip), false, page);
+    assert.match(strip, /Dubai/);
   }
 });
 

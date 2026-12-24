@@ -8,10 +8,10 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const CURATED = [
     { href: '/work/nye-team/', label: 'NYE design org' },
-    { href: '/work/crowley/', label: 'Freight quoting' },
-    { href: '/work/gwk-ghostwriter/', label: 'LinkedIn studio' },
-    { href: '/work/bolo-buddy/', label: 'Bolo Buddy' },
-    { href: '/work/growing-with-kid/', label: 'Growing With Kid' }
+    { href: '/work/nye/', label: 'NYE product' },
+    { href: '/work/sagacito/', label: 'Sagacito' },
+    { href: '/work/shuttl/', label: 'Shuttl' },
+    { href: '/work/crowley/', label: 'Freight quoting' }
   ];
 
   function canon(href) {
@@ -71,7 +71,8 @@
   }
 
   function mount(doc, win) {
-    const list = doc.querySelector('.wi-grid');
+    const lists = Array.prototype.slice.call(doc.querySelectorAll('.wi-grid'));
+    const list = lists[0];
     const buttons = Array.prototype.slice.call(doc.querySelectorAll('.wi-toggle [data-view]'));
     if (!list || !buttons.length) return;
     const page = doc.querySelector('main.work-index');
@@ -79,7 +80,7 @@
     let gallery = null;
 
     function paint(view) {
-      list.dataset.view = view;
+      lists.forEach(function (grid) { grid.dataset.view = view; });
       if (page) page.dataset.view = view;
       buttons.forEach(function (button) {
         button.setAttribute('aria-pressed', String(button.dataset.view === view));
@@ -104,7 +105,9 @@
       return;
     }
 
-    const cases = Array.prototype.slice.call(list.querySelectorAll('.wi-item')).map(function (item, index) {
+    const cases = lists.reduce(function (items, grid) {
+      return items.concat(Array.prototype.slice.call(grid.querySelectorAll('.wi-item')));
+    }, []).map(function (item, index) {
       const card = item.querySelector('.wi-card');
       const data = readCard(card);
       data.index = index;
@@ -181,7 +184,8 @@
     side.append(kicker, index, role, dek, read, status);
     film.appendChild(stack);
     gallery.append(side, film);
-    list.insertAdjacentElement('afterend', gallery);
+    const galleryAnchor = lists[lists.length - 1].closest('.wi-group') || lists[lists.length - 1];
+    galleryAnchor.insertAdjacentElement('afterend', gallery);
 
     function still() {
       gallery.classList.toggle('is-still', motionOff(doc, win));
