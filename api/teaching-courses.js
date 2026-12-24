@@ -27,6 +27,14 @@ module.exports = async function handler(req, res) {
       store: store.storeMode(process.env)
     });
   } catch (error) {
-    return json(res, 500, { ok: false, error: 'store_unavailable' });
+    const { DEFAULT_COURSE, publicCourse } = require('../lib/teaching-feedback.cjs');
+    return json(res, 200, {
+      ok: true,
+      default_slug: DEFAULT_COURSE.slug,
+      course: publicCourse(DEFAULT_COURSE),
+      courses: [publicCourse(DEFAULT_COURSE)],
+      store: 'fallback',
+      fallback: true
+    });
   }
 };

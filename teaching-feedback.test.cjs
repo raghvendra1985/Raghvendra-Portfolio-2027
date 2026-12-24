@@ -46,6 +46,17 @@ test('feedback validation requires private contact fields and a 1-5 rating', () 
   assert.equal(good.submission.website_permission, true);
 });
 
+test('supabase stays off unless SUPABASE_URL is set explicitly', () => {
+  assert.equal(store.supabaseConfig({
+    NEXT_PUBLIC_SUPABASE_URL: 'https://example.supabase.co',
+    SUPABASE_SERVICE_ROLE_KEY: 'service-role'
+  }), null);
+  assert.deepEqual(store.supabaseConfig({
+    SUPABASE_URL: 'https://example.supabase.co',
+    SUPABASE_SERVICE_ROLE_KEY: 'service-role'
+  }), { url: 'https://example.supabase.co', key: 'service-role' });
+});
+
 test('admin auth rejects missing tokens and accepts the configured secret', () => {
   assert.equal(authorizeAdmin({headers: {}}, {}).error, 'admin_unconfigured');
   assert.equal(authorizeAdmin({headers: {}}, {TEACHING_ADMIN_TOKEN: 'secret-token'}).status, 401);
