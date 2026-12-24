@@ -83,7 +83,7 @@
     const page = pageKey(path);
     if (!page || !isAudience(intent)) return null;
     if (intent === 'recruiter') {
-      return { label: 'Download CV', href: '/cv.pdf', hero: 'Based in India · Open to remote Lead, Staff, and Principal Product Designer roles (relocating to Dubai from April 2027; UAE employer sponsorship required)' };
+      return { label: 'Download CV', href: '/cv.pdf', hero: 'Based in India (IST / UTC+5:30). Open to global remote Lead, Staff & Principal Product Designer roles.' };
     }
     if (intent === 'client') {
       return {

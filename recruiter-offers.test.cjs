@@ -9,7 +9,7 @@ test('recruiter strip links the CV, LinkedIn, and email, and marks booking as a 
   for (const page of pages) {
     const html = fs.readFileSync(__dirname + '/' + page, 'utf8');
     const strip = html.match(/<aside class="role-strip"[\s\S]*?<\/aside>/)[0];
-    assert.match(strip, /Based in India · Open to remote Lead, Staff, and Principal Product Designer roles \(relocating to Dubai from April 2027; UAE employer sponsorship required\)/);
+    assert.match(strip, /Based in India \(IST \/ UTC\+5:30\)\. Open to global remote Lead, Staff & Principal Product Designer roles\./);
     assert.match(strip, /href="\/cv\.pdf"/);
     assert.match(strip, /Download CV/);
     assert.match(strip, /href="https:\/\/www\.linkedin\.com\/in\/raghvendrasingh23\/"/);
@@ -17,10 +17,10 @@ test('recruiter strip links the CV, LinkedIn, and email, and marks booking as a 
     assert.match(strip, /href="tel:\+919555909094"/);
     assert.match(strip, /\+91 95559 09094/);
     assert.match(strip, /href="https:\/\/calendly\.com\/raghvendradesign2012\/20-min-intro-call"/);
-    assert.match(strip, />Book 20 min</);
+    assert.match(strip, />Book 20 min · IST</);
     assert.equal(strip.includes('placeholder until a Calendly'), false, page);
     assert.equal(/can start immediately|Head of Design|Associate/.test(strip), false, page);
-    assert.match(strip, /Dubai/);
+    assert.equal(/sponsorship required/.test(strip), false, page);
   }
 });
 
