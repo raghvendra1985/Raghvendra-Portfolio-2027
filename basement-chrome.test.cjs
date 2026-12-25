@@ -21,7 +21,7 @@ test('shared chrome keeps the official lockup variables and hairline header', ()
   const nav = fs.readFileSync(path.join(__dirname, 'direction-nav.css'), 'utf8');
   const js = fs.readFileSync(path.join(__dirname, 'basement-chrome.js'), 'utf8');
   assert.match(nav, /--logo-name: #F5F5F7/);
-  assert.match(nav, /@import url\("\/basement-chrome.css\?v=basement-v3"\)/);
+  assert.match(nav, /@import url\("\/basement-chrome.css\?v=audit-v5"\)/);
   assert.match(css, /backdrop-filter: blur\(14px\)/);
   assert.match(css, /rgba\(17, 18, 20, 0.88\)/);
   assert.match(css, /#14161A/);
@@ -31,8 +31,8 @@ test('shared chrome keeps the official lockup variables and hairline header', ()
   assert.match(css, /\.hn-bar\.bs-bar \.bs-status \{[\s\S]*margin-bottom: 0/);
   assert.match(css, /\.hn-bar\.bs-bar \.hn-count \{[\s\S]*top: -0\.35em/);
   assert.match(css, /position: fixed/);
-  assert.match(css, /left: 50%/);
-  assert.match(js, /Open to Roles/);
+  assert.match(css, /\.home-page \.ed-paths \{[\s\S]*position: static/);
+  assert.match(js, /Open to roles/);
   assert.match(js, /WORK_COUNT = 19/);
   assert.equal(js.includes("nav.appendChild(contact)"), false);
 });

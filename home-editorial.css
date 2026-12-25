@@ -346,13 +346,13 @@ html[data-theme="light"] .home-page .ed-paths .preview-paths button[data-preview
   gap: 12px;
   padding: 12px 14px;
   border-top: 1px solid var(--ed-line);
-  color: var(--ed-muted);
+  color: #d2d3d8;
   font-size: 12px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .home-page .ed-hero-frame a {
-  color: var(--ed-ink);
+  color: #ffe100;
   text-decoration: none;
 }
 
@@ -859,7 +859,7 @@ html[data-theme="light"] .home-page .ed-row:focus-visible {
   left: 16px;
   right: auto;
   transform: none;
-  max-width: calc(100vw - 140px);
+  max-width: calc(100% - 140px);
 }
 
 .home-page .hn-more {
@@ -962,6 +962,15 @@ html[data-theme="light"] .home-page .ed-row:focus-visible {
 
 html[data-theme="light"] .home-page .ed-hero-frame {
   background: #111214;
+  color: #f5f5f7;
+}
+
+html[data-theme="light"] .home-page .ed-hero-frame figcaption {
+  color: #d2d3d8;
+}
+
+html[data-theme="light"] .home-page .ed-hero-frame a {
+  color: #ffe100;
 }
 
 @media (max-width: 720px) {

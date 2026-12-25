@@ -204,12 +204,7 @@ html[data-theme="light"] .hn-bar.bs-bar .hn-nav a {
 }
 
 .hn-bar.bs-bar .bs-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #3DDC84;
-  box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.55);
-  animation: bs-pulse 2.2s ease-out infinite;
+  display: none;
 }
 
 @keyframes bs-pulse {
@@ -414,24 +409,25 @@ html[data-theme="light"] .home-page .hx-hero::before {
 
 /* ---- Tactile 3-mode toggle -------------------------------- */
 .home-page {
-  padding-bottom: 108px;
+  padding-bottom: 0;
 }
 
 .home-page .ed-paths {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  z-index: 40;
-  width: min(560px, calc(100vw - 24px));
-  max-width: calc(100vw - 24px);
+  position: static;
+  left: auto;
+  bottom: auto;
+  z-index: auto;
+  width: min(560px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
   padding: 8px 10px 9px;
-  transform: translateX(-50%);
+  transform: none;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 22px;
   background: rgba(17, 18, 20, 0.86);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 html[data-theme="light"] .home-page .ed-paths {
@@ -441,9 +437,9 @@ html[data-theme="light"] .home-page .ed-paths {
 }
 
 html.portfolio-footer-in-view .home-page .ed-paths {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-50%) translateY(12px);
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
 }
 
 .home-page .bs-mode {

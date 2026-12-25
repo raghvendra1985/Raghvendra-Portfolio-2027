@@ -1,4 +1,4 @@
-.thrive{--s:32px;--tilt:0deg;--hop:0px;--eye:1;--glance:0px;position:fixed;z-index:58;left:0;top:84px;bottom:18px;width:var(--s);pointer-events:none;color:#111214}
+.thrive{display:none!important;--s:32px;--tilt:0deg;--hop:0px;--eye:1;--glance:0px;position:fixed;z-index:58;left:0;top:84px;bottom:18px;width:var(--s);pointer-events:none;color:#111214}
 @media(min-width:1360px){.thrive{--s:40px;left:8px}}
 .tr{position:absolute;left:calc(var(--s)/2 - 1px);top:calc(var(--s)/2);bottom:calc(var(--s)/2);width:2px;border-radius:2px;background:rgba(17,18,20,.28)}
 .mv,.hit,.svg{width:var(--s);height:var(--s)}

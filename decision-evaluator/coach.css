@@ -13,7 +13,7 @@
   position:fixed;
   z-index:72;
   pointer-events:auto;
-  width:min(22.5rem, calc(100vw - 24px));
+  width:min(22.5rem, calc(100% - 24px));
   background:#fff;
   color:#0a1a33;
   border:2px solid #0022cb;
@@ -76,7 +76,7 @@
 .coach-next:hover,.coach-next:focus-visible{background:#0a1a33;border-color:#0a1a33}
 .coach-skip:focus-visible,.coach-next:focus-visible{outline:3px solid #0022cb;outline-offset:3px}
 @media(max-width:640px){
-  .coach-tip{width:calc(100vw - 24px)}
+  .coach-tip{width:calc(100% - 24px)}
   .coach-spot{border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){

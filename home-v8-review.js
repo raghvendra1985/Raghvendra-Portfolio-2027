@@ -43,9 +43,9 @@
 
 (function(){
 const copy={
-hiring:['Based in India (IST / UTC+5:30). Open to global remote Lead, Staff & Principal Product Designer roles.','Principal Product Designer and design leader','I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.','View case studies','#work','Download CV (PDF)','/cv.pdf'],
-build:['Elevate Thrive · For founders and product teams','Design and prototype the workflows your product depends on.','I work with product teams on B2B onboarding, complex workflows and design systems. Start with one flow and use a prototype to decide what’s worth building.','Discuss your project →','#contact','See product examples','#ai-work'],
-teaching:['Visiting design educator · DTU, NIFT and NID','Learn design by making, testing and defending decisions.','I teach UX, interaction design and applied AI through studio briefs, prototypes and critique, from university modules to workshops for product teams.','Explore workshops →','/learning/','See teaching experience','#teaching']
+hiring:['Based in India (IST / UTC+5:30). Open to global remote Lead, Staff and Principal Product Designer roles.','Principal Product Designer and design leader','I design complex workflows for fintech, B2B SaaS, and AI products.','View case studies','#work','Download CV','/cv.pdf'],
+build:['Elevate Thrive, for founders and product teams','Design and prototype the workflows your product depends on.','I work with product teams on B2B onboarding, complex workflows and design systems. Start with one flow and use a prototype to decide what’s worth building.','Discuss your project','#contact','See product examples','#ai-work'],
+teaching:['Visiting design educator, DTU, NIFT and NID','Learn design by making, testing and defending decisions.','I teach UX, interaction design and applied AI through studio briefs, prototypes and critique, from university modules to workshops for product teams.','Explore workshops','/learning/','See teaching experience','#teaching']
 };
 const buttons=[...document.querySelectorAll('[data-preview-path]')], hero=document.querySelector('.hx-hero');
 const title=document.getElementById('hero-title'), loc=hero.querySelector('.hx-hero-eyebrow .hx-location'), lede=hero.querySelector('.hx-lede'), actions=hero.querySelectorAll('.hx-actions a');

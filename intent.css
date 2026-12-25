@@ -23,7 +23,7 @@
 }
 .et-card {
   position: fixed; right: 16px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 70;
-  width: min(380px, calc(100vw - 32px)); max-height: min(70vh, 420px); overflow: auto;
+  width: min(380px, calc(100% - 32px)); max-height: min(70vh, 420px); overflow: auto;
   padding: 16px 16px 12px; background: #fff; color: #0a1a33;
   border: 1px solid #ccd5e7; border-radius: 20px; box-shadow: 0 18px 50px #0a1a3326;
 }

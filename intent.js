@@ -398,6 +398,7 @@
     pill.type = 'button';
     pill.className = 'et-pill';
     pill.id = 'et-tour-pill';
+    pill.hidden = true;
     pill.textContent = '60-sec tour';
     pill.setAttribute('aria-expanded', 'false');
     pill.setAttribute('aria-controls', 'et-tour');
