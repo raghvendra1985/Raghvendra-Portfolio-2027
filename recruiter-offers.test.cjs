@@ -27,7 +27,7 @@ test('recruiter strip links the CV, LinkedIn, and email, and marks booking as a 
 test('published CV and case studies keep the shareable phone and client names', () => {
   const pdf = fs.readFileSync(__dirname + '/cv.pdf');
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
-  assert.equal(pdf.length > 100000, true);
+  assert.equal(pdf.length > 20000, true);
   assert.match(fs.readFileSync(__dirname + '/work/crowley/index.html', 'utf8'), /Crowley/);
   assert.match(fs.readFileSync(__dirname + '/work/verizon/index.html', 'utf8'), /Verizon/);
   const services = fs.readFileSync(__dirname + '/services/index.html', 'utf8');

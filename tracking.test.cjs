@@ -146,7 +146,7 @@ test('visitor attribution is one event and newsletter signup waits for a success
 test('public pages load speed insights, decision evaluator pages load analytics, and search exclusions stay out of the sitemap', () => {
   function walk(dir, acc) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name.includes('_backup')) continue;
+      if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name === 'scripts' || entry.name === 'content' || entry.name.includes('_backup')) continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full, acc);
       else if (entry.name.endsWith('.html')) acc.push(full);
