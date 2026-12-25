@@ -121,7 +121,7 @@
         kicker: 'Founder-led pilot · ₹15,000 one-time',
         title: 'Decision Evaluator',
         dek: 'One branded review, a baseline and test plan, and a follow-up readout.',
-        image: '/assets/covers/tools/decision-evaluator.png',
+        image: '/assets/covers/tools/decision-evaluator-thumb.png',
         cta: 'Open the offer',
         buy: { href: OFFER_BUY, label: 'Buy the pilot · ₹15,000' }
       }
@@ -135,7 +135,7 @@
         kicker: 'Founder-led pilot · ₹15,000 one-time',
         title: 'Decision Evaluator',
         dek: 'One branded review, a baseline and test plan, and a follow-up readout.',
-        image: '/assets/covers/tools/decision-evaluator.png',
+        image: '/assets/covers/tools/decision-evaluator-thumb.png',
         cta: 'Open the offer',
         buy: { href: OFFER_BUY, label: 'Buy the pilot · ₹15,000' }
       }
