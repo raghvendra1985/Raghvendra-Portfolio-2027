@@ -168,23 +168,21 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
       const total = Math.round(((Number(c1) + Number(c2) + Number(c3) + Number(c4)) / 8) * 100);
       let diagnosis = '';
       if (total >= 85) {
-        diagnosis = 'EXEMPLARY DECISION ARCHITECTURE (' + total + '/100)
-This flow is structured around clean operational decision boundaries rather than superficial screen decoration.
-Recommendation: Maintain your intake and recovery model. Prioritize continuous telemetry and micro-edge case testing.';
+        diagnosis = 'EXEMPLARY DECISION ARCHITECTURE (' + total + '/100)\n'
+          + 'This flow is structured around clean operational decision boundaries rather than superficial screen decoration.\n'
+          + 'Recommendation: Maintain your intake and recovery model. Prioritize continuous telemetry and micro-edge case testing.';
       } else if (total >= 60) {
-        diagnosis = 'MODERATE OPERATIONAL FRICTION (' + total + '/100)
-The interface looks refined visually, but latent risk exists in state ambiguity or manual cognitive overhead.
-Recommendation: Audit step reversibility and eliminate redundant user inputs via context inference.';
+        diagnosis = 'MODERATE OPERATIONAL FRICTION (' + total + '/100)\n'
+          + 'The interface looks refined visually, but latent risk exists in state ambiguity or manual cognitive overhead.\n'
+          + 'Recommendation: Audit step reversibility and eliminate redundant user inputs via context inference.';
       } else {
-        diagnosis = 'HIGH SYSTEMIC DEFICIT (' + total + '/100)
-Users are exposed to unrecoverable states or high cognitive fatigue.
-Recommendation: Restructure information hierarchy immediately. Replace open-ended inputs with guided guardrails and clear reversible states.';
+        diagnosis = 'HIGH SYSTEMIC DEFICIT (' + total + '/100)\n'
+          + 'Users are exposed to unrecoverable states or high cognitive fatigue.\n'
+          + 'Recommendation: Restructure information hierarchy immediately. Replace open-ended inputs with guided guardrails and clear reversible states.';
       }
 
       scoreNum.textContent = 'Score: ' + total + ' / 100';
-      diagText.textContent = 'Feature: ' + feature + '
-
-' + diagnosis;
+      diagText.textContent = 'Feature: ' + feature + '\n\n' + diagnosis;
       box.classList.add('active');
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });

@@ -5,9 +5,20 @@
   "outputDirectory": "dist",
   "cleanUrls": false,
   "redirects": [
-    { "source": "/privacy", "destination": "/", "permanent": true },
-    { "source": "/privacy/", "destination": "/", "permanent": true },
-    { "source": "/privacy/index.html", "destination": "/", "permanent": true }
+    { "source": "/downloads/ai-workflow-starter-kit.pdf", "destination": "/resources/ai-workflow-starter-kit/", "permanent": false },
+    { "source": "/downloads/ai-workflow-starter-kit.html", "destination": "/resources/ai-workflow-starter-kit/", "permanent": false },
+    { "source": "/downloads/design-process-workshop.pdf", "destination": "/resources/design-process-workshop/", "permanent": false },
+    { "source": "/downloads/design-process-workshop.html", "destination": "/resources/design-process-workshop/", "permanent": false },
+    { "source": "/downloads/concept-design-workshop.pdf", "destination": "/resources/concept-design-workshop/", "permanent": false },
+    { "source": "/downloads/concept-design-workshop.html", "destination": "/resources/concept-design-workshop/", "permanent": false },
+    { "source": "/downloads/ux-ui-design-workshop.pdf", "destination": "/resources/ux-ui-design-workshop/", "permanent": false },
+    { "source": "/downloads/ux-ui-design-workshop.html", "destination": "/resources/ux-ui-design-workshop/", "permanent": false },
+    { "source": "/downloads/design-elective-workshop.pdf", "destination": "/resources/design-elective-workshop/", "permanent": false },
+    { "source": "/downloads/design-elective-workshop.html", "destination": "/resources/design-elective-workshop/", "permanent": false },
+    { "source": "/downloads/game-design-workshop.pdf", "destination": "/resources/game-design-workshop/", "permanent": false },
+    { "source": "/downloads/game-design-workshop.html", "destination": "/resources/game-design-workshop/", "permanent": false },
+    { "source": "/downloads/data-visualisation-workshop.pdf", "destination": "/resources/data-visualisation-workshop/", "permanent": false },
+    { "source": "/downloads/data-visualisation-workshop.html", "destination": "/resources/data-visualisation-workshop/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/decision-evaluator", "destination": "/decision-evaluator/index.html" },
