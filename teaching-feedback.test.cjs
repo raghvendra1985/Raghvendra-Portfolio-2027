@@ -89,8 +89,8 @@ test('teaching pages keep private fields off public markup and document the admi
   const admin = fs.readFileSync(__dirname + '/admin/teaching-feedback/index.html', 'utf8');
   const envExample = fs.readFileSync(__dirname + '/.env.example', 'utf8');
   assert.match(teaching, /Approved student notes will appear here/);
-  assert.match(teaching, /src="\/site\.js\?v=audit-v6"/);
-  assert.match(teaching, /teaching-feedback\.css\?v=audit-v6/);
+  assert.match(teaching, /src="\/site\.js\?v=audit-v7"/);
+  assert.match(teaching, /teaching-feedback\.css\?v=audit-v7/);
   assert.match(fs.readFileSync(__dirname + '/teaching-feedback.css', 'utf8'), /html\[data-theme="light"\] \.tf-page\{background:#F7F7F8/);
   assert.equal(/fake testimonial|500\+|1,000 students/i.test(teaching), false);
   assert.match(form, /Private — never published/);

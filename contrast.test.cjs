@@ -28,7 +28,7 @@ test('dark palette text clears WCAG and the footer logo is not a white slab', ()
   assert.ok(contrast('#ffe100', '#1b1d22') >= 4.5);
   const tokens = fs.readFileSync(path.join(__dirname, 'tokens.css'), 'utf8');
   assert.match(tokens, /overflow-x:\s*clip/);
-  const audit = fs.readFileSync(path.join(__dirname, 'audit-v6.css'), 'utf8');
+  const audit = fs.readFileSync(path.join(__dirname, 'audit-v7.css'), 'utf8');
   assert.match(audit, /#ffe100/);
   assert.doesNotMatch(audit, /\.wi-grid,\s*\n\.svc-grid/);
   assert.match(audit, /repeat\(auto-fill, minmax\(min\(100%, 280px\), 1fr\)\)/);

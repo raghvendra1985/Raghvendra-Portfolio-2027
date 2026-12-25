@@ -178,18 +178,18 @@ if (typeof document.createElement === 'function' && document.head && !document.q
 if (typeof document.createElement === 'function' && document.head && !document.querySelector('link[href*="/tokens.css"]')) {
   const tokensCss = document.createElement('link');
   tokensCss.rel = 'stylesheet';
-  tokensCss.href = '/tokens.css?v=audit-v6';
+  tokensCss.href = '/tokens.css?v=audit-v7';
   document.head.insertBefore(tokensCss, document.head.firstChild);
 }
-if (typeof document.createElement === 'function' && document.head && !document.querySelector('link[href*="/audit-v6.css"]') && !document.querySelector('link[href*="/audit-v6.css"]')) {
+if (typeof document.createElement === 'function' && document.head && !document.querySelector('link[href*="/audit-v7.css"]') && !document.querySelector('link[href*="/audit-v7.css"]')) {
   const auditCss = document.createElement('link');
   auditCss.rel = 'stylesheet';
-  auditCss.href = '/audit-v6.css?v=audit-v6';
+  auditCss.href = '/audit-v7.css?v=audit-v7';
   document.head.append(auditCss);
 }
-if (typeof document.createElement === 'function' && document.head && !document.querySelector('script[src*="/audit-v6.js"]') && !document.querySelector('script[src*="/audit-v6.js"]')) {
+if (typeof document.createElement === 'function' && document.head && !document.querySelector('script[src*="/audit-v7.js"]') && !document.querySelector('script[src*="/audit-v7.js"]')) {
   const auditJs = document.createElement('script');
-  auditJs.src = '/audit-v6.js?v=audit-v6';
+  auditJs.src = '/audit-v7.js?v=audit-v7';
   auditJs.defer = true;
   document.head.append(auditJs);
 }
