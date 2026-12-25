@@ -598,7 +598,7 @@
 
     if (!doc.querySelector('script[src*="/basement-chrome.js"]')) {
       var chrome = doc.createElement('script');
-      chrome.src = '/basement-chrome.js?v=audit-v9';
+      chrome.src = '/basement-chrome.js?v=audit-v10';
       chrome.defer = true;
       doc.head.appendChild(chrome);
     }

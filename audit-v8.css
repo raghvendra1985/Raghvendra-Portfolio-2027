@@ -1195,12 +1195,17 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] :is(.eyebrow, 
   padding: clamp(20px, 3.4vw, 44px);
 }
 
+.home-page .ed-hero-frame > a {
+  display: block;
+}
 .home-page .ed-hero-frame img,
 .pb-media img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto !important;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
+  object-position: center;
 }
 
 .tg-hero,
@@ -1243,6 +1248,9 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] :is(.eyebrow, 
 }
 .tg-collage:has(figure:only-child) {
   grid-template-columns: minmax(0, 1fr);
+}
+.teaching-page .tg-collage .tg-featured {
+  grid-column: 1 / -1;
 }
 .tg-collage figure,
 .pb-collage figure,
@@ -2102,6 +2110,556 @@ html[data-theme="light"] .resources-page s,
 html[data-theme="dark"] .resources-page s {
   color: #111214 !important;
 }
+html[data-theme="dark"] .sheet footer,
+html[data-theme="dark"] .sheet footer span,
+html[data-theme="dark"] article.sheet footer,
+html[data-theme="dark"] article.sheet footer span {
+  background: #111214 !important;
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial .plans-bg,
+html[data-theme="dark"] body.editorial .plans-bg,
+html[data-theme="light"] body.editorial .plans-bg h2,
+html[data-theme="dark"] body.editorial .plans-bg h2,
+html[data-theme="light"] body.editorial .plans-bg h3,
+html[data-theme="dark"] body.editorial .plans-bg h3,
+html[data-theme="light"] body.editorial .plans-bg p,
+html[data-theme="dark"] body.editorial .plans-bg p,
+html[data-theme="light"] body.editorial .plans-bg span,
+html[data-theme="dark"] body.editorial .plans-bg span,
+html[data-theme="light"] body.editorial .plans-bg .eyebrow,
+html[data-theme="dark"] body.editorial .plans-bg .eyebrow,
+html[data-theme="light"] body.editorial .plans-bg .lede,
+html[data-theme="dark"] body.editorial .plans-bg .lede,
+html[data-theme="light"] body.editorial .plans-bg .lwi,
+html[data-theme="dark"] body.editorial .plans-bg .lwi {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial span.stage-tag,
+html[data-theme="dark"] body.editorial span.stage-tag {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
 html[data-theme="dark"] .resources-page a.rp-buy {
   background: #ffe100 !important;
+}
+
+/* Final contrast pass: beat the earlier broad color overrides. */
+html[data-theme="light"] body.editorial .hero .hero-frame span.stage-tag,
+html[data-theme="dark"] body.editorial .hero .hero-frame span.stage-tag,
+html[data-theme="light"] body.editorial .hero .example span.stage-tag,
+html[data-theme="dark"] body.editorial .hero .example span.stage-tag {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="light"] body.editorial p.cast-sticker,
+html[data-theme="dark"] body.editorial p.cast-sticker {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial p.cast-sticker-open,
+html[data-theme="dark"] body.editorial p.cast-sticker-open {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial section.metrics,
+html[data-theme="light"] body.editorial section.metrics :is(h2, h3, p, span, li, strong, a, .eyebrow, .lede, .num, .lbl, .src) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body.editorial section.cast,
+html[data-theme="dark"] body.editorial section.cast :is(h2, h3, p, span, li, strong, a, .eyebrow, .lede, .lwi) {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial section.plans-bg,
+html[data-theme="light"] body.editorial section.plans-bg .section-head,
+html[data-theme="light"] body.editorial section.plans-bg .section-head :is(h2, h3, p, span, li, strong, .eyebrow, .lede, .lwi) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial section.plans-bg article.plan-card,
+html[data-theme="light"] body.editorial section.plans-bg article.plan-card :is(h3, p, li, span, strong, small, a),
+html[data-theme="dark"] body.editorial section.plans-bg,
+html[data-theme="dark"] body.editorial section.plans-bg :is(h2, h3, p, li, span, strong, small, .eyebrow, .lede, .lwi),
+html[data-theme="dark"] body.editorial section.metrics,
+html[data-theme="dark"] body.editorial section.metrics :is(h2, h3, p, li, span, strong, small, a, .eyebrow, .lede, .lwi) {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial section.plans-bg article.plan-card a.button,
+html[data-theme="dark"] body.editorial section.plans-bg article.plan-card a.button,
+html[data-theme="light"] body.editorial section.plans-bg a.button,
+html[data-theme="dark"] body.editorial section.plans-bg a.button {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+
+html[data-theme="light"] body:has(.layout) .type-switcher-row button,
+html[data-theme="dark"] body:has(.layout) .type-switcher-row button {
+  color: #f5f5f7 !important;
+  background: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) header,
+html[data-theme="dark"] body:has(.layout) header a,
+html[data-theme="dark"] body:has(.layout) .workspace-nav,
+html[data-theme="dark"] body:has(.layout) .workspace-nav a,
+html[data-theme="dark"] body:has(.layout) .panel,
+html[data-theme="dark"] body:has(.layout) .panel :is(h2, h3, p, label, span, li, strong, summary, a, button),
+html[data-theme="dark"] body:has(.layout) .result,
+html[data-theme="dark"] body:has(.layout) .result :is(h2, h3, p, label, span, li, strong, summary, a),
+html[data-theme="dark"] body:has(.layout) details,
+html[data-theme="dark"] body:has(.layout) details :is(summary, p, strong, a, li, span) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) a.skip-link,
+html[data-theme="light"] body:has(.layout) a.skip-link,
+html[data-theme="dark"] body[data-dock-page] a.skip-link,
+html[data-theme="dark"] body[data-dock-default="feedback"] a.skip-link {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] body[data-dock-default="feedback"] label,
+html[data-theme="dark"] body[data-dock-default="feedback"] button.button {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body[data-dock-default="feedback"] button.button {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="light"] body.editorial .footer-note,
+html[data-theme="dark"] body.editorial .footer-note {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:not(.editorial) footer a {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .dock-long,
+html[data-theme="light"] .dock-short,
+html[data-theme="light"] span.dock-long,
+html[data-theme="light"] span.dock-short {
+  color: #111214 !important;
+}
+
+html[data-theme="light"] .resources-page .lanyard-face .lanyard-badge-price,
+html[data-theme="light"] .resources-page article.resource-card s,
+html[data-theme="light"] .resources-page p.rp-launch s {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .resources-page .lanyard-face .lanyard-badge-price,
+html[data-theme="dark"] .resources-page .bundle-pricing-box s,
+html[data-theme="dark"] .resources-page article.resource-card a,
+html[data-theme="dark"] .resources-page a.rp-quick-download {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .paid-gate,
+html[data-theme="dark"] .paid-gate :is(h2, p, strong, .eyebrow, .paid-gate-note) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .resources-page .guide-body li,
+html[data-theme="dark"] .resources-page .guide-body a,
+html[data-theme="dark"] .wp-demo,
+html[data-theme="dark"] .wp-demo strong,
+html[data-theme="dark"] .access-title,
+html[data-theme="dark"] .access-subtitle,
+html[data-theme="dark"] .download-title,
+html[data-theme="dark"] .download-meta {
+  color: #111214 !important;
+}
+
+html[data-theme="dark"] .case-layout .case-badge,
+html[data-theme="dark"] .case-study .case-badge,
+html[data-theme="dark"] .case-concept-label {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] .case-tabs-widget,
+html[data-theme="dark"] .case-tabs-widget :is(h3, p, strong, span, li) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .case-study a.case-chip-primary,
+html[data-theme="dark"] .case-study a.case-chip-primary span,
+html[data-theme="dark"] .case-study a.case-chip,
+html[data-theme="dark"] .case-study a.case-chip span {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .case-tab-badge {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .obz-proof span,
+html[data-theme="light"] .obz-proof figcaption,
+html[data-theme="light"] .obz-proof figcaption span {
+  color: #f5f5f7 !important;
+}
+
+html[data-theme="light"] aside.takeaway p.eyebrow,
+html[data-theme="dark"] aside.takeaway p.eyebrow {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .price-was,
+html[data-theme="dark"] .price-was {
+  color: #3d4450 !important;
+}
+html[data-theme="dark"] body:has(.main-container) .main-container .eyebrow,
+html[data-theme="dark"] body:has(.main-container) .main-container h1 {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .knowledge-article h1,
+html[data-theme="dark"] .knowledge-article h1 span {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .scorecard-card,
+html[data-theme="dark"] .scorecard-card :is(h2, span, p, label) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .nl-req,
+html[data-theme="dark"] label .nl-req,
+html[data-theme="dark"] .nl-consent span,
+html[data-theme="dark"] form label span {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .engagement-card .eyebrow,
+html[data-theme="dark"] .engagement-card span.eyebrow {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) .workspace-nav,
+html[data-theme="dark"] body:has(.layout) .workspace-nav a {
+  color: #111214 !important;
+  background: #ffffff !important;
+}
+html[data-theme="light"] .resources-page .bundle-pricing-box s,
+html[data-theme="dark"] .resources-page .bundle-pricing-box s {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .wp-meta li,
+html[data-theme="dark"] .wp-card,
+html[data-theme="dark"] .wp-card :is(a, li, p, strong, label, span) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .case-layout .case-tabs-widget,
+html[data-theme="dark"] .case-layout .case-tabs-widget :is(h3, p, strong, span, li) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .paid-gate,
+html[data-theme="dark"] .paid-gate :is(h2, p, strong, span, .eyebrow, .paid-gate-note) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body .access-title,
+html[data-theme="dark"] body .access-subtitle,
+html[data-theme="dark"] body .download-title,
+html[data-theme="dark"] body .download-meta {
+  color: #111214 !important;
+}
+
+html[data-theme="light"] body.editorial section.cta,
+html[data-theme="light"] body.editorial section.cta :is(h2, p, li, span, .eyebrow, .lede, .lwi) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body .footer-note,
+html[data-theme="dark"] body .footer-note {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body.editorial p.cast-sticker {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body.editorial .marquee-toggle,
+html[data-theme="dark"] body.editorial .marquee-toggle span,
+html[data-theme="dark"] body.editorial section.metrics .eyebrow,
+html[data-theme="dark"] body.editorial .type-switcher-kicker {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) details,
+html[data-theme="dark"] body:has(.layout) details :is(summary, p, strong, a, li, span, .hint) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body .type-switcher-row button {
+  color: #f5f5f7 !important;
+  background: #111214 !important;
+}
+html[data-theme="dark"] body[data-dock-default="feedback"] label {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .resources-page article.resource-card s,
+html[data-theme="dark"] .resources-page p.rp-launch s {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .resources-page a.rp-buy,
+html[data-theme="dark"] .resources-page a.button.rp-buy {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] a.wp-link {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] p.wp-demo,
+html[data-theme="dark"] .wp-demo,
+html[data-theme="dark"] .wp-demo strong {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .demo-form label span {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .case-study a.case-chip:not(.case-chip-primary),
+html[data-theme="dark"] .case-study a.case-chip:not(.case-chip-primary) span,
+html[data-theme="dark"] .case-tab-badge {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .case-study p.case-concept-label {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] h2.score-question {
+  color: #111214 !important;
+}
+html[data-theme="dark"] a.button {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .services-page .engagement-card span,
+html[data-theme="dark"] .services-page label span {
+  color: #111214 !important;
+}
+
+/* Specificity pass: later broad rules were still winning. */
+html[data-theme="dark"] .inner-page h2.score-question,
+html[data-theme="dark"] .inner-page p.access-subtitle,
+html[data-theme="dark"] .inner-page h1.access-title,
+html[data-theme="dark"] .inner-page h2.download-title,
+html[data-theme="dark"] .inner-page p.download-meta,
+html[data-theme="dark"] .inner-page p.wp-demo,
+html[data-theme="dark"] .inner-page .lead-modal-title,
+html[data-theme="dark"] .inner-page .lead-modal-desc,
+html[data-theme="dark"] .inner-page .lead-modal-note,
+html[data-theme="dark"] .inner-page .lead-modal-form label {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body.editorial section.cast p.cast-sticker {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body.editorial section.metrics p.eyebrow {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .case-layout span.case-tab-badge,
+html[data-theme="dark"] .case-tabs-widget span.case-tab-badge {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .services-page .engagement-card span.eyebrow {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .services-page .engagement-card span:not(.eyebrow) {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial section.cta a,
+html[data-theme="light"] body.editorial section.cta p.sub,
+html[data-theme="light"] body.editorial section.cta span.opt,
+html[data-theme="light"] body.editorial section.cta p.form-fine {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial section.cta a:not(.button) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial section.cta button.button.primary {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="light"] body .footer-note {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) details.brand-settings,
+html[data-theme="dark"] body:has(.layout) details.brand-settings :is(summary, p, span) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) label.field {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body[data-dock-default="feedback"] label.label {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .resources-page a.button {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .scorecard-wrap a.button,
+html[data-theme="dark"] .tools-page a.button {
+  color: #111214 !important;
+}
+
+html[data-theme="light"] body.editorial section.cta p.form-fine a,
+html[data-theme="light"] body.editorial footer a {
+  color: #111214 !important;
+}
+html[data-theme="light"] body:has(.footer-note) .footer-note {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body:not(.editorial) .footer-note {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body.editorial section.cast p.cast-sticker-open {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) label.field,
+html[data-theme="dark"] body:has(.layout) summary,
+html[data-theme="dark"] body:has(.layout) .panel :is(strong, p, .hint, .micro) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) button,
+html[data-theme="dark"] body:has(.layout) .result-card,
+html[data-theme="dark"] body:has(.layout) .result-card :is(h3, p, div, span),
+html[data-theme="dark"] body:has(.layout) label:not(.field),
+html[data-theme="dark"] body:has(.layout) .type-switcher-kicker {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) button.primary {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] .tools-page a.button,
+html[data-theme="dark"] .scorecard-main a.button {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] .services-page .service-number,
+html[data-theme="dark"] .services-page .engagement-card span:not(.eyebrow) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .services-page label span {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body .footer-note {
+  color: #111214 !important;
+}
+html[data-theme="light"] body:has(main) footer .footer-note {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) summary,
+html[data-theme="dark"] body:has(.layout) label.commitment,
+html[data-theme="dark"] body:has(.layout) label.field,
+html[data-theme="dark"] body:has(.layout) span.micro {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) details :is(strong, p.hint, label.field, span.micro),
+html[data-theme="dark"] body:has(.layout) .result-card,
+html[data-theme="dark"] body:has(.layout) .result-card :is(h3, p, span),
+html[data-theme="dark"] body:has(.layout) button {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) button.primary {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] .tools-page a.button[href],
+html[data-theme="dark"] a.button[href*="newsletter"],
+html[data-theme="dark"] body:not(.editorial) footer a.button {
+  color: #111214 !important;
+}
+html[data-theme="light"] body[data-dock-page] footer .footer-note,
+html[data-theme="light"] body[data-dock-default="feedback"] footer .footer-note {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.sheet footer .footer-note {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body[data-dock-default="review"]:not(.sheet) footer .footer-note {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .services-page .service-number {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .services-process span,
+html[data-theme="dark"] .choice-options span,
+html[data-theme="dark"] .choice-options label,
+html[data-theme="dark"] .services-page .choice-options label span {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) .brand-settings label.field,
+html[data-theme="dark"] body:has(.layout) .theme-fields label.field,
+html[data-theme="dark"] body:has(.layout) details summary,
+html[data-theme="dark"] body:has(.layout) button.exclude,
+html[data-theme="dark"] body:has(.layout) .type-switcher-row button {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) details:not(.brand-settings) strong,
+html[data-theme="dark"] body:has(.layout) details:not(.brand-settings) p,
+html[data-theme="dark"] body:has(.layout) details:not(.brand-settings) span.micro,
+html[data-theme="dark"] body:has(.layout) .result p,
+html[data-theme="dark"] body:has(.layout) .result h3,
+html[data-theme="dark"] body:has(.layout) .result .micro,
+html[data-theme="dark"] body:has(.layout) .result .hint {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) button[data-rated],
+html[data-theme="dark"] body:has(.layout) .rating-chips button,
+html[data-theme="dark"] body:has(.layout) button:not(.primary) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) summary {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) details strong,
+html[data-theme="dark"] body:has(.layout) details p,
+html[data-theme="dark"] body:has(.layout) details .hint,
+html[data-theme="dark"] body:has(.layout) details .micro,
+html[data-theme="dark"] body:has(.layout) .result h3,
+html[data-theme="dark"] body:has(.layout) .result p {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) .brand-settings label.field,
+html[data-theme="dark"] body:has(.layout) .theme-fields label.field,
+html[data-theme="dark"] body:has(.layout) details summary,
+html[data-theme="dark"] body:has(.layout) button.exclude,
+html[data-theme="dark"] body:has(.layout) .type-switcher-row button,
+html[data-theme="dark"] body:has(.layout) .result a.micro,
+html[data-theme="dark"] body:has(.layout) .result p.hint,
+html[data-theme="dark"] body:has(.layout) h3 {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) details:not(.brand-settings) strong,
+html[data-theme="dark"] body:has(.layout) details:not(.brand-settings) p.hint,
+html[data-theme="dark"] body:has(.layout) details:not(.brand-settings) p.micro,
+html[data-theme="dark"] body:has(.layout) .result-card p,
+html[data-theme="dark"] body:has(.layout) .reference-empty p {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) .panel details summary,
+html[data-theme="dark"] body:has(.layout) .brand-settings p.micro,
+html[data-theme="dark"] body:has(.layout) .panel label.field,
+html[data-theme="dark"] body:has(.layout) .panel h3 {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) .panel details strong,
+html[data-theme="dark"] body:has(.layout) .panel details p.hint,
+html[data-theme="dark"] body:has(.layout) .reference-empty > p {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) details,
+html[data-theme="dark"] body:has(.layout) .result-card,
+html[data-theme="dark"] body:has(.layout) .reference-empty {
+  background: #ffffff !important;
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) details :is(summary, p, strong, span, label, a, li, h3),
+html[data-theme="dark"] body:has(.layout) .result-card :is(h3, p, span, a),
+html[data-theme="dark"] body:has(.layout) .reference-empty p {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) details.brand-settings summary,
+html[data-theme="dark"] body:has(.layout) details.brand-settings label.field,
+html[data-theme="dark"] body:has(.layout) details.brand-settings p.micro,
+html[data-theme="dark"] body:has(.layout) .panel details summary,
+html[data-theme="dark"] body:has(.layout) .panel details strong,
+html[data-theme="dark"] body:has(.layout) .panel details label.field,
+html[data-theme="dark"] body:has(.layout) .panel details p.micro,
+html[data-theme="dark"] body:has(.layout) .result h3.section-title-icon,
+html[data-theme="dark"] body:has(.layout) label.commitment,
+html[data-theme="dark"] body:has(.layout) .panel strong,
+html[data-theme="dark"] body:has(.layout) .result strong,
+html[data-theme="dark"] body:has(.layout) .reference-empty p,
+html[data-theme="dark"] body:has(.layout) .source-card p {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) .assessment-panel details p.hint strong,
+html[data-theme="dark"] body:has(.layout) .assessment-panel details strong,
+html[data-theme="dark"] body:has(.layout) .source-card .reference-empty p,
+html[data-theme="dark"] body:has(.layout) .assessment-panel details ul.hint li strong {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .newsletter-page span.nl-req,
+html[data-theme="dark"] .newsletter-page form label span {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .newsletter-page .choice-options label span,
+html[data-theme="dark"] .newsletter-page .nl-paths span {
+  color: #111214 !important;
 }

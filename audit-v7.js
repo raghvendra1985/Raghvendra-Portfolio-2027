@@ -2,7 +2,7 @@
 (function () {
   if (document.querySelector('script[src*="/audit-v8.js"]')) return;
   var script = document.createElement('script');
-  script.src = '/audit-v8.js?v=audit-v9';
+  script.src = '/audit-v8.js?v=audit-v10';
   script.defer = true;
   document.head.appendChild(script);
 })();

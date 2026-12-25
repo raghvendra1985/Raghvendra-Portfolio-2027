@@ -1,7 +1,7 @@
 /* Direction nav: scroll-linked bar, section rail, grow menus, compact pills.
    Dark colours come from the charcoal tokens in dark-mode.css (--ink, --white,
    --border, --cobalt, --muted). This file only adds the menu motion tokens. */
-@import url("/basement-chrome.css?v=audit-v9");
+@import url("/basement-chrome.css?v=audit-v10");
 
 :root {
   --logo-name: #F5F5F7;
