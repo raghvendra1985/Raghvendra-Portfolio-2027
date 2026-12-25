@@ -85,7 +85,9 @@ test('the services form has an optional phone, three unticked consents, and a pr
     const field = html.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0];
     assert.equal(field.includes('checked'), false, name);
   }
-  assert.equal(html.includes('href="/privacy/"'), false);
+  assert.match(html, /href="\/privacy\/"/);
+  assert.match(html, /privacy note/);
+  assert.match(html, /not legal advice/);
 });
 
 test('privacy, robots, sitemap, and llms.txt are public drafts without invented claims', () => {
@@ -96,14 +98,15 @@ test('privacy, robots, sitemap, and llms.txt are public drafts without invented 
   const robots = fs.readFileSync(__dirname + '/robots.txt', 'utf8');
   assert.match(robots, /Sitemap: https:\/\/www\.raghvendrasingh\.com\/sitemap\.xml/);
   const sitemap = fs.readFileSync(__dirname + '/sitemap.xml', 'utf8');
-  for (const path of ['/', '/work/', '/services/', '/about/', '/learning/', '/newsletter/', '/resources/', '/tools/']) {
+  for (const path of ['/', '/work/', '/services/', '/about/', '/learning/', '/newsletter/', '/resources/', '/tools/', '/privacy/']) {
     assert.match(sitemap, new RegExp('https://www\\.raghvendrasingh\\.com' + path.replace(/[/?]/g, '\\$&')));
   }
-  assert.equal(sitemap.includes('https://www.raghvendrasingh.com/privacy/'), false);
   const llms = fs.readFileSync(__dirname + '/llms.txt', 'utf8');
   assert.match(llms, /hello@raghvendrasingh\.com/);
   assert.match(llms, /https:\/\/www\.raghvendrasingh\.com\/cv\.pdf/);
-  assert.equal(llms.includes('/privacy/'), false);
+  assert.match(llms, /\[Privacy\]\(https:\/\/www\.raghvendrasingh\.com\/privacy\/\): Draft privacy note for the enquiry form\. Not legal advice\./);
+  const vercel = JSON.parse(fs.readFileSync(__dirname + '/vercel.json', 'utf8'));
+  assert.equal(vercel.redirects.some(rule => String(rule.source).startsWith('/privacy')), false);
   const site = fs.readFileSync(__dirname + '/site.js', 'utf8');
   assert.match(site, /\/_vercel\/insights\/script\.js/);
   assert.equal(site.includes('googletagmanager'), false);

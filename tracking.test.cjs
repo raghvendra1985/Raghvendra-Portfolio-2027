@@ -88,6 +88,12 @@ test('buy, intro, download, and cta clicks use the taxonomy and carry no persona
   });
   assert.equal(download.event, 'resource_download');
   assert.equal(download.props.resource, 'ai-opportunity-audit.pdf');
+  const gated = { hasAttribute(name) { return name === 'data-lead-gate'; } };
+  const storage = { value: null, getItem() { return this.value; } };
+  assert.equal(tracking.leadGateWillIntercept(gated, { sessionStorage: storage }), true);
+  storage.value = '1';
+  assert.equal(tracking.leadGateWillIntercept(gated, { sessionStorage: storage }), false);
+  assert.equal(tracking.leadGateWillIntercept({ hasAttribute() { return false; } }, { sessionStorage: storage }), false);
   const cta = tracking.classifyLink('/services/#enquiry', {
     pageUrl: 'https://www.raghvendrasingh.com/work/verizon/',
     pagePath: '/work/verizon/',
@@ -187,4 +193,84 @@ test('public pages load speed insights, decision evaluator pages load analytics,
   assert.equal(sitemap.includes('/decision-evaluator/decision-evaluator.html'), false);
   assert.equal(sitemap.includes('/resources/access/'), false);
   assert.equal(fs.readFileSync(path.join(root, 'site.js'), 'utf8').includes('lead_attribution'), false);
+});
+
+test('a gated worksheet click does not count until the file download runs', () => {
+  const resources = fs.readFileSync(path.join(root, 'resources/index.html'), 'utf8');
+  assert.equal((resources.match(/data-lead-gate/g) || []).length, 4);
+  assert.equal((resources.match(/tempLink\.click\(\)/g) || []).length, 1);
+  const access = fs.readFileSync(path.join(root, 'resources/access/index.html'), 'utf8');
+  const paid = [
+    'ai-workflow-starter-kit',
+    'design-process-workshop',
+    'concept-design-workshop',
+    'ux-ui-design-workshop',
+    'design-elective-workshop',
+    'game-design-workshop',
+    'data-visualisation-workshop'
+  ];
+  const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  for (const slug of paid) {
+    assert.equal(access.includes('/downloads/' + slug + '.pdf'), false, slug);
+    assert.equal(access.includes('/downloads/' + slug + '.html'), false, slug);
+    assert.match(access, new RegExp("pdf: '/resources/" + slug + "/'"));
+    assert.match(access, new RegExp("html: '/resources/" + slug + "/'"));
+    for (const ext of ['pdf', 'html']) {
+      const rule = vercel.redirects.find(entry => entry.source === '/downloads/' + slug + '.' + ext);
+      assert.ok(rule, slug + '.' + ext);
+      assert.equal(rule.destination, '/resources/' + slug + '/');
+      assert.equal(rule.permanent, false);
+    }
+  }
+
+  const events = [];
+  const listeners = [];
+  const storage = {
+    getItem(key) { return Object.prototype.hasOwnProperty.call(this.data, key) ? this.data[key] : null; },
+    setItem(key, value) { this.data[key] = String(value); },
+    data: {}
+  };
+  const doc = {
+    documentElement: {},
+    visibilityState: 'hidden',
+    referrer: '',
+    body: { scrollHeight: 1 },
+    addEventListener(type, fn) { listeners.push({ type, fn }); }
+  };
+  const win = {
+    document: doc,
+    location: { pathname: '/resources/', search: '', href: 'https://www.raghvendrasingh.com/resources/', hostname: 'www.raghvendrasingh.com' },
+    sessionStorage: storage,
+    va(kind, payload) { if (kind === 'event') events.push(payload.name); },
+    fetch() { return Promise.resolve({ ok: false, json() { return Promise.resolve({}); } }); },
+    addEventListener() {},
+    setInterval() { return 0; }
+  };
+  function link(href, gated) {
+    const node = {
+      nodeType: 1,
+      id: '',
+      className: gated ? 'rp-quick-download' : '',
+      parentElement: null,
+      ownerDocument: doc,
+      getAttribute(name) {
+        if (name === 'href') return href;
+        if (name === 'class') return node.className;
+        return null;
+      },
+      hasAttribute(name) { return gated && name === 'data-lead-gate'; },
+      setAttribute() {},
+      closest(selector) {
+        if (selector === 'a[href]') return node;
+        return null;
+      }
+    };
+    return node;
+  }
+  tracking.mount(doc, win);
+  const click = listeners.find(entry => entry.type === 'click').fn;
+  click({ target: link('/downloads/ai-opportunity-audit.pdf', true) });
+  assert.equal(events.includes('resource_download'), false);
+  click({ target: link('/downloads/ai-opportunity-audit.pdf', false) });
+  assert.equal(events.filter(name => name === 'resource_download').length, 1);
 });

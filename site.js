@@ -186,7 +186,7 @@ if (typeof document.createElement === 'function' && document.head && !document.q
     return link;
   });
   const themeJs = document.createElement('script');
-  themeJs.src = '/theme.js';
+  themeJs.src = '/theme.js?v=basement-v3';
   themeJs.defer = true;
   const surpriseJs = document.createElement('script');
   surpriseJs.src = '/surprise.js';

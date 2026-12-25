@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded",function(){var dark=document.docume
   <meta name="description" content="Immediate access and download links for your Elevate Thrive masterclasses, editable worksheets, and frameworks.">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/reference-style.css?v=timeline-alignment-1">
-  <link rel="stylesheet" href="/universal-nav.css">
+  <link rel="stylesheet" href="/universal-nav.css?v=basement-v3">
   <link rel="stylesheet" href="/footer.css?v=1">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded",function(){var dark=document.docume
   <meta name="theme-color" content="#FFFFFF">
   <script src="/universal-nav.js" defer></script>
   <script src="/branding.js?v=style2" defer></script>
-  <script src="/site.js" defer></script>
+  <script src="/site.js?v=basement-v3" defer></script>
 
   <style>
     body.access-page {
@@ -151,8 +151,8 @@ document.addEventListener("DOMContentLoaded",function(){var dark=document.docume
   </style>
 <link rel="stylesheet" href="/type.css">
 <link rel="stylesheet" href="/dark-mode.css">
-<link rel="stylesheet" href="/direction-nav.css">
-<script src="/direction-nav.js" defer></script>
+<link rel="stylesheet" href="/direction-nav.css?v=basement-v3">
+<script src="/direction-nav.js?v=basement-v3" defer></script>
 <link rel="stylesheet" href="/studio-closer.css">
 <script src="/studio-closer.js" defer></script>
 <script>
@@ -198,8 +198,8 @@ document.addEventListener("DOMContentLoaded",function(){var dark=document.docume
         <p class="download-meta" id="item-meta">Includes high-resolution printable PDF, interactive editable HTML worksheet, and 5-step evaluation criteria.</p>
 
         <div class="download-actions">
-          <a href="/downloads/ai-opportunity-audit.pdf" class="btn-download-primary" id="pdf-link" download>Download Printable PDF ↓</a>
-          <a href="/downloads/ai-opportunity-audit.html" class="btn-download-secondary" id="html-link" download>Save Editable HTML ↓</a>
+          <a href="/resources/ai-workflow-starter-kit/" class="btn-download-primary" id="pdf-link">Open the worksheet</a>
+          <a href="/resources/ai-workflow-starter-kit/" class="btn-download-secondary" id="html-link">Open the worksheet page</a>
           <a href="/resources/review/?worksheet=ai-workflow-starter-kit" class="btn-download-secondary">Open Review Harness ↗</a>
         </div>
       </div>
@@ -238,50 +238,64 @@ document.addEventListener("DOMContentLoaded",function(){var dark=document.docume
         'ai-workflow-starter-kit': {
           title: 'Practical AI Workflow Starter Kit',
           meta: 'Field-tested prompt engineering protocols, evaluation checklists, and editable HTML workspace.',
-          pdf: '/downloads/ai-workflow-starter-kit.pdf',
-          html: '/downloads/ai-workflow-starter-kit.html',
+          pdf: '/resources/ai-workflow-starter-kit/',
+          html: '/resources/ai-workflow-starter-kit/',
+          pdfLabel: 'Open the worksheet',
+          htmlLabel: 'Open the worksheet page',
           review: '/resources/review/?worksheet=ai-workflow-starter-kit'
         },
         'design-process-workshop': {
           title: 'Design Process Workshop Kit',
           meta: 'Multi-squad critique rituals, design system governance, and structured sprint decision frameworks.',
-          pdf: '/downloads/design-process-workshop.pdf',
-          html: '/downloads/design-process-workshop.html',
+          pdf: '/resources/design-process-workshop/',
+          html: '/resources/design-process-workshop/',
+          pdfLabel: 'Open the worksheet',
+          htmlLabel: 'Open the worksheet page',
           review: '/resources/review/?worksheet=design-process-workshop'
         },
         'concept-design-workshop': {
           title: 'Concept Design Workshop Kit',
           meta: 'Rapid framing, thematic clustering, and divergent sketching methods tested in NID/IIAD classrooms.',
-          pdf: '/downloads/concept-design-workshop.pdf',
-          html: '/downloads/concept-design-workshop.html',
+          pdf: '/resources/concept-design-workshop/',
+          html: '/resources/concept-design-workshop/',
+          pdfLabel: 'Open the worksheet',
+          htmlLabel: 'Open the worksheet page',
           review: '/resources/review/?worksheet=concept-design-workshop'
         },
         'design-elective-workshop': {
           title: 'Design Elective Workshop Kit',
           meta: 'Specialized modular curricula and studio exercises for advanced interaction design.',
-          pdf: '/downloads/design-elective-workshop.pdf',
-          html: '/downloads/design-elective-workshop.html',
+          pdf: '/resources/design-elective-workshop/',
+          html: '/resources/design-elective-workshop/',
+          pdfLabel: 'Open the worksheet',
+          htmlLabel: 'Open the worksheet page',
           review: '/resources/review/?worksheet=design-elective-workshop'
         },
         'ux-ui-design-workshop': {
           title: 'UX/UI Design Workshop Kit',
           meta: 'Heuristic evaluation templates, interaction states, and tokenized design systems handoff.',
-          pdf: '/downloads/ux-ui-design-workshop.pdf',
-          html: '/downloads/ux-ui-design-workshop.html',
+          pdf: '/resources/ux-ui-design-workshop/',
+          html: '/resources/ux-ui-design-workshop/',
+          pdfLabel: 'Open the worksheet',
+          htmlLabel: 'Open the worksheet page',
           review: '/resources/review/?worksheet=ux-ui-design-workshop'
         },
         'game-design-workshop': {
           title: 'Game Design Workshop Kit',
           meta: 'Core loops, reward schedules, player mechanics, and systems balancing exercises.',
-          pdf: '/downloads/game-design-workshop.pdf',
-          html: '/downloads/game-design-workshop.html',
+          pdf: '/resources/game-design-workshop/',
+          html: '/resources/game-design-workshop/',
+          pdfLabel: 'Open the worksheet',
+          htmlLabel: 'Open the worksheet page',
           review: '/resources/review/?worksheet=game-design-workshop'
         },
         'data-visualisation-workshop': {
           title: 'Data Visualisation Workshop Kit',
           meta: 'Complex dataset information architecture, dashboard hierarchies, and quantitative communication.',
-          pdf: '/downloads/data-visualisation-workshop.pdf',
-          html: '/downloads/data-visualisation-workshop.html',
+          pdf: '/resources/data-visualisation-workshop/',
+          html: '/resources/data-visualisation-workshop/',
+          pdfLabel: 'Open the worksheet',
+          htmlLabel: 'Open the worksheet page',
           review: '/resources/review/?worksheet=data-visualisation-workshop'
         }
       };
@@ -302,10 +316,18 @@ document.addEventListener("DOMContentLoaded",function(){var dark=document.docume
       const htmlLink = document.getElementById('html-link');
       const reviewLink = document.querySelector('a[href*="/resources/review/"]');
 
+      function applyDownloadLink(link, href, label) {
+        if (!link || !href) return;
+        link.href = href;
+        if (/\.(pdf|html|md)$/i.test(href)) link.setAttribute('download', '');
+        else link.removeAttribute('download');
+        if (label) link.textContent = label;
+      }
+
       if (titleEl) titleEl.textContent = item.title;
       if (metaEl) metaEl.textContent = item.meta;
-      if (pdfLink && item.pdf) pdfLink.href = item.pdf;
-      if (htmlLink && item.html) htmlLink.href = item.html;
+      applyDownloadLink(pdfLink, item.pdf, item.pdfLabel || 'Download Printable PDF ↓');
+      applyDownloadLink(htmlLink, item.html, item.htmlLabel || 'Save Editable HTML ↓');
       if (reviewLink && item.review) reviewLink.href = item.review;
     })();
   </script>

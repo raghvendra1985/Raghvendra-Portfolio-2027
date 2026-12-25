@@ -172,6 +172,15 @@
     return false;
   }
 
+  function leadGateWillIntercept(link, win) {
+    if (!link || typeof link.hasAttribute !== 'function' || !link.hasAttribute('data-lead-gate')) return false;
+    try {
+      return !(win && win.sessionStorage && win.sessionStorage.getItem('et_lead_captured'));
+    } catch (error) {
+      return true;
+    }
+  }
+
   function classifyLink(href, hints) {
     const ctx = hints || {};
     const base = ctx.pageUrl || 'https://www.raghvendrasingh.com/';
@@ -364,6 +373,7 @@
       const node = event.target && event.target.closest ? event.target : (event.target && event.target.parentElement);
       const link = node && node.closest ? node.closest('a[href]') : null;
       if (!link) return;
+      if (leadGateWillIntercept(link, win)) return;
       const href = link.getAttribute('href');
       if (!href) return;
       const classified = classifyLink(href, hintsFor(link, win));
@@ -488,6 +498,7 @@
     publicPosthogHost: publicPosthogHost,
     subscribeSucceeded: subscribeSucceeded,
     classifyLink: classifyLink,
+    leadGateWillIntercept: leadGateWillIntercept,
     isDockLink: isDockLink,
     attributionFrom: attributionFrom,
     caseStudySlug: caseStudySlug,

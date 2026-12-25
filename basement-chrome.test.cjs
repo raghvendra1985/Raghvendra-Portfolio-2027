@@ -5,7 +5,7 @@ const path = require('node:path');
 
 test('homepage restores Grid Pulse and the three audience modes', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  assert.match(html, /src="\/grid-pulse\.js"/);
+  assert.match(html, /src="\/grid-pulse\.js\?v=basement-v3"/);
   assert.match(html, /data-grid-pulse/);
   assert.match(html, /data-preview-path="hiring"/);
   assert.match(html, /data-preview-path="build"/);
@@ -21,7 +21,7 @@ test('shared chrome keeps the official lockup variables and hairline header', ()
   const nav = fs.readFileSync(path.join(__dirname, 'direction-nav.css'), 'utf8');
   const js = fs.readFileSync(path.join(__dirname, 'basement-chrome.js'), 'utf8');
   assert.match(nav, /--logo-name: #F5F5F7/);
-  assert.match(nav, /@import url\("\/basement-chrome.css"\)/);
+  assert.match(nav, /@import url\("\/basement-chrome.css\?v=basement-v3"\)/);
   assert.match(css, /backdrop-filter: blur\(14px\)/);
   assert.match(css, /rgba\(17, 18, 20, 0.88\)/);
   assert.match(css, /#14161A/);
