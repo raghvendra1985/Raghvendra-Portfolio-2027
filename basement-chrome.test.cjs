@@ -26,6 +26,10 @@ test('shared chrome keeps the official lockup variables and hairline header', ()
   assert.match(css, /rgba\(17, 18, 20, 0.88\)/);
   assert.match(css, /#14161A/);
   assert.match(css, /grid-template-columns: 1fr auto 1fr/);
+  assert.match(css, /min-height: 68px/);
+  assert.match(css, /align-items: center/);
+  assert.match(css, /\.hn-bar\.bs-bar \.bs-status \{[\s\S]*margin-bottom: 0/);
+  assert.match(css, /\.hn-bar\.bs-bar \.hn-count \{[\s\S]*top: -0\.35em/);
   assert.match(css, /position: fixed/);
   assert.match(css, /left: 50%/);
   assert.match(js, /Open to Roles/);

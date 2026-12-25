@@ -47,20 +47,32 @@ html[data-theme="light"] .hn-bar.bs-bar {
   gap: 16px;
   width: 100%;
   max-width: none;
-  height: 64px;
-  min-height: 64px;
+  height: 68px;
+  min-height: 68px;
+  margin: 0;
   margin-inline: 0;
   padding: 0 clamp(16px, 3.4vw, 40px);
+  padding-top: 0;
+  padding-bottom: 0;
   padding-right: clamp(16px, 3.4vw, 40px);
   box-sizing: border-box;
 }
 
-.hn-bar.bs-bar .hn-identity {
-  justify-self: start;
-  align-self: center;
+.hn-bar.bs-bar .hn-identity,
+.hn-bar.bs-bar .hn-nav,
+.hn-bar.bs-bar .hn-actions,
+.hn-bar.bs-bar .hn-nav a,
+.hn-bar.bs-bar .hn-more,
+.hn-bar.bs-bar .hn-more summary,
+.hn-bar.bs-bar .bs-status,
+.hn-bar.bs-bar .bs-contact,
+.hn-bar.bs-bar .rs-head-tools,
+.hn-bar.bs-bar .rs-theme {
   display: inline-flex;
   align-items: center;
-  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  align-self: center;
 }
 
 .hn-bar.bs-bar .hn-logo {
@@ -68,15 +80,22 @@ html[data-theme="light"] .hn-bar.bs-bar {
   width: auto;
 }
 
+.hn-bar.bs-bar .hn-identity {
+  justify-self: start;
+  min-width: 0;
+}
+
 .hn-bar.bs-bar .hn-nav {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   justify-self: center;
   align-self: center;
   gap: 2px;
   flex-wrap: nowrap;
-  height: 64px;
+  height: 68px;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .hn-bar.bs-bar .hn-nav a,
@@ -87,6 +106,8 @@ html[data-theme="light"] .hn-bar.bs-bar .hn-nav a {
   align-items: center;
   gap: 2px;
   min-height: 44px;
+  margin-top: 0;
+  margin-bottom: 0;
   padding: 0 10px;
   border-radius: 0;
   background: transparent;
@@ -94,9 +115,11 @@ html[data-theme="light"] .hn-bar.bs-bar .hn-nav a {
   font-family: var(--font-display, "Space Grotesk", sans-serif);
   font-size: 13px;
   font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
+  align-self: center;
 }
 
 .hn-bar.bs-bar .hn-nav a:hover,
@@ -109,16 +132,23 @@ html[data-theme="light"] .hn-bar.bs-bar .hn-nav a {
 }
 
 .hn-bar.bs-bar .hn-count {
+  position: relative;
+  top: -0.35em;
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 0.04em;
-  line-height: 1;
-  transform: translateY(2px);
+  line-height: 0;
+  vertical-align: baseline;
   color: var(--bs-muted);
 }
 
 .hn-bar.bs-bar .hn-more {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0;
+  margin-bottom: 0;
+  align-self: center;
 }
 
 .hn-bar.bs-bar .hn-more summary {
@@ -146,22 +176,29 @@ html[data-theme="light"] .hn-bar.bs-bar .hn-nav a {
 }
 
 .hn-bar.bs-bar .hn-actions {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: flex-end;
   align-self: center;
   gap: 10px;
   justify-self: end;
-  height: 64px;
+  height: 68px;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .hn-bar.bs-bar .bs-status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  align-self: center;
   color: var(--bs-copy);
   font-size: 12px;
   font-weight: 550;
+  line-height: 1;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -187,6 +224,8 @@ html[data-theme="light"] .hn-bar.bs-bar .hn-nav a {
   align-items: center;
   justify-content: center;
   min-height: 36px;
+  margin-top: 0;
+  margin-bottom: 0;
   padding: 0 12px;
   border: 1px solid var(--bs-hairline);
   background: transparent;
@@ -195,6 +234,7 @@ html[data-theme="light"] .hn-bar.bs-bar .hn-nav a {
   letter-spacing: 0.04em;
   text-decoration: none;
   cursor: pointer;
+  align-self: center;
 }
 
 .hn-bar.bs-bar .bs-contact:hover,
@@ -215,18 +255,29 @@ html[data-theme="light"] .hn-bar.bs-bar .hn-nav a {
 .hn-bar.bs-bar .rs-head-tools {
   position: static;
   transform: none;
+  display: inline-flex;
+  align-items: center;
   width: auto;
+  margin-top: 0;
+  margin-bottom: 0;
   padding: 0;
   gap: 0;
+  align-self: center;
 }
 
 .hn-bar.bs-bar .rs-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
+  margin-top: 0;
+  margin-bottom: 0;
   border-radius: 0;
   border-color: var(--bs-hairline);
   background: transparent;
   color: var(--bs-ink);
+  align-self: center;
 }
 
 .hn-bar.bs-bar .rs-theme > span,
@@ -304,6 +355,10 @@ html[data-theme="light"] .hn-bar.bs-bar .rs-theme {
     grid-template-columns: minmax(0, 1fr) auto;
     height: 58px;
     min-height: 58px;
+  }
+  .hn-bar.bs-bar .hn-nav,
+  .hn-bar.bs-bar .hn-actions {
+    height: 58px;
   }
   .hn-bar.bs-bar .hn-logo { height: 31px; }
   .hn-bar.bs-bar .hn-nav,
