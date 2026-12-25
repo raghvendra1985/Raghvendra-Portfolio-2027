@@ -95,6 +95,23 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
       max-width: 640px;
       margin: 0 auto;
     }
+    .scorecard-visual {
+      margin: 24px auto 0;
+      max-width: 200px;
+      background: #111214;
+      border: 1px solid #2A2D34;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .scorecard-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      object-fit: contain;
+      object-position: center;
+      background: #111214;
+    }
 
     /* Diagnostic Card Box */
     .scorecard-card {
@@ -407,6 +424,7 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
         <span class="scorecard-badge">Diagnostic Micro-Tool</span>
         <h1 class="scorecard-title">AI &amp; Product Workflow Readiness Scorecard</h1>
         <p class="scorecard-lead">5 focused questions to diagnose your team's AI maturity, locate workflow bottlenecks, and establish clear operating systems.</p>
+        <figure class="tool-hero-visual scorecard-visual"><img src="/assets/covers/tools/ai-readiness-scorecard.png" alt="AI Readiness Scorecard poster: Most teams don’t have an AI problem. They have a workflow problem." width="1080" height="1350" decoding="async"></figure>
       </section>
 
       <!-- Interactive Multi-Step Assessment Card -->
