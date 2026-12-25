@@ -835,43 +835,20 @@ html[data-theme="light"] .home-page .ed-row:focus-visible {
 /* ---- Recruiter screening polish -------------------------- */
 .home-page .hn-bar .hn-identity {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
   justify-content: center;
-  gap: 2px;
   text-decoration: none;
   color: var(--ed-ink);
 }
 
-.home-page .hn-name-lockup {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.home-page .dn-mark .hn-name-lockup {
-  display: flex;
-}
-
-.home-page .hn-name-lockup strong {
-  color: var(--ed-ink);
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.home-page .hn-name-lockup span {
-  color: var(--ed-muted);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
+.home-page .hn-bar .hn-logo,
 .home-page .hn-inner .hn-logo,
-.home-page .hn-inner .hn-identity picture {
-  display: none !important;
+.home-page[data-preview-view] .hn-bar .hn-logo,
+.home-page .dn-mark .hn-logo {
+  height: 30px;
+  width: auto;
+  max-width: 100%;
 }
 
 .home-page .dn-mark {
@@ -879,21 +856,6 @@ html[data-theme="light"] .home-page .ed-row:focus-visible {
   right: auto;
   transform: none;
   max-width: calc(100vw - 140px);
-}
-
-.home-page .dn-mark .hn-name-lockup strong {
-  color: var(--ed-ink);
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-}
-
-.home-page .dn-mark .hn-name-lockup span {
-  color: var(--ed-muted);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .home-page .hn-more {
@@ -1019,7 +981,11 @@ html[data-theme="light"] .home-page .ed-hero-frame {
     font-size: 12px;
   }
 
-  .home-page .hn-name-lockup strong {
-    font-size: 15px;
+  .home-page .hn-bar .hn-logo,
+  .home-page .hn-inner .hn-logo,
+  .home-page[data-preview-view] .hn-bar .hn-logo,
+  .home-page .dn-mark .hn-logo {
+    height: 24px;
+    width: auto;
   }
 }

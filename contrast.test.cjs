@@ -27,4 +27,6 @@ test('dark palette text clears WCAG and the footer logo is not a white slab', ()
   assert.doesNotMatch(css, /brightness\(0\) invert/);
   const theme = fs.readFileSync(path.join(__dirname, 'theme.js'), 'utf8');
   assert.match(theme, /logo-elevate-thrive-dark\.svg/);
+  assert.match(theme, /logo-elevate-thrive-nav-dark\.svg/);
+  assert.match(theme, /logo-elevate-thrive-nav-light\.svg/);
 });

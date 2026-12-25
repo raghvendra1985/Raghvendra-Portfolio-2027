@@ -142,7 +142,7 @@ a.dn-30s { color: var(--dn-offwhite); text-decoration: none; }
 }
 .dn-mark .hn-logo {
   height: auto;
-  max-height: 34px;
+  max-height: 28px;
   width: auto;
   max-width: 100%;
 }

@@ -295,6 +295,7 @@ test('every shared header loads the direction nav and the logo svgs are untouche
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, /\/direction-nav\.css/);
     assert.match(html, /\/direction-nav\.js/);
-    assert.match(html, /logo-elevate-thrive-light\.svg/);
+    assert.match(html, /logo-elevate-thrive-nav-dark\.svg/);
+    assert.match(html, /alt="Elevate Thrive — Raghvendra Singh"/);
   });
 });
