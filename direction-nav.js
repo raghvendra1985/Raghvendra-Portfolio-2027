@@ -667,8 +667,10 @@
     list.appendChild(accordion(doc, 'Resources', 'dn-acc-knowledge', MENUS.knowledge));
     list.appendChild(accordion(doc, 'Tools', 'dn-acc-systems', MENUS.systems));
     list.appendChild(destLink(doc, 'Learning', '/learning/'));
+    list.appendChild(destLink(doc, 'Teaching', '/teaching/'));
     list.appendChild(destLink(doc, 'About', '/about/'));
-    list.appendChild(destLink(doc, 'Contact', '/#contact'));
+    list.appendChild(destLink(doc, 'CV', '/cv.pdf'));
+    list.appendChild(destLink(doc, 'Contact', doc.body.classList.contains('home-page') ? 'mailto:hello@raghvendrasingh.com?subject=Product%20design%20role' : '/#contact'));
     var cta = doc.createElement('button');
     cta.type = 'button';
     cta.className = 'dn-recruiter-cta dn-stagger';
