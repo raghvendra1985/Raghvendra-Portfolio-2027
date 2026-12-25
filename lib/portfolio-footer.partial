@@ -1,32 +1,35 @@
-<footer class="portfolio-footer" id="portfolio-footer" aria-label="Portfolio footer">
+<footer class="portfolio-footer bs-footer" id="portfolio-footer" aria-label="Portfolio footer">
+  <p class="bs-wordmark" aria-hidden="true">RAGHVENDRA.27</p>
+  <hr class="bs-rule">
   <div class="pf-inner">
     <div class="pf-main">
       <div class="pf-brand">
-        <a href="/" aria-label="Elevate Thrive home"><img src="/assets/logo-elevate-thrive-dark.svg" alt="Elevate Thrive by Raghvendra Singh" width="212" height="51" loading="lazy"></a>
-        <p>Product design, building and teaching.</p>
+        <p class="bs-callout">Hiring a Principal Product Designer? Let's talk.</p>
+        <div class="bs-brand-actions">
+          <button type="button" class="bs-copy-email" data-copy-email="hello@raghvendrasingh.com">hello@raghvendrasingh.com</button>
+          <a class="bs-cv" href="/cv.pdf">Download CV (PDF)</a>
+        </div>
+        <p class="bs-live"><span data-ist-clock>IST</span> · Delhi NCR · Global Remote · Dubai Relocation Apr 2027</p>
       </div>
-      <nav class="pf-nav" aria-label="Portfolio">
-        <p>Portfolio</p>
-        <a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about/">About</a>
-      </nav>
-      <nav class="pf-nav" aria-label="Learn">
-        <p>Learn</p>
-        <a href="/teaching/">Teaching</a><a href="/learning/">Learning</a><a href="/resources/">Resources</a><a href="/tools/">Tools</a>
+      <nav class="pf-nav bs-stack" aria-label="Portfolio">
+        <a href="/work/">Work</a>
+        <a href="/about/">About</a>
+        <a href="/cv.pdf">CV</a>
+        <a href="/services/">Product Build</a>
+        <a href="/teaching/">Teaching</a>
+        <a href="mailto:hello@raghvendrasingh.com?subject=Product%20design%20role">Contact ↗</a>
       </nav>
       <div class="pf-news">
-        <p class="pf-label">Newsletter</p>
-        <a class="pf-news-link" href="/newsletter/">Practical Progress <span aria-hidden="true">↗</span></a>
-        <p>Design decisions worth sharing.</p>
-        <a href="/newsletter/#nl-join">Subscribe</a>
+        <p class="pf-label">Connect</p>
+        <nav class="pf-social" aria-label="Social links">
+          <a href="https://www.linkedin.com/in/raghvendrasingh23/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/raghvendra1985" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/elevatethrive/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
       </div>
     </div>
     <div class="pf-bottom">
-      <small>© 2026 Raghvendra Singh · Elevate Thrive</small>
-      <nav class="pf-social" aria-label="Social links">
-        <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7104683012830769152" target="_blank" rel="noopener noreferrer">LinkedIn newsletter</a>
-        <a href="https://www.instagram.com/elevatethrive/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://github.com/raghvendra1985" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
+      <small>© Raghvendra Singh · Elevate Thrive 2027</small>
       <div class="pf-utilities">
         <!-- portfolio-motion-control -->
         <a href="#top">Back to top <span aria-hidden="true">↑</span></a>

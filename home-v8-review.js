@@ -63,7 +63,12 @@ loc.textContent=label;
  }else{title.textContent=heading;}
  lede.textContent=detail;
 actions[0].textContent=first;actions[0].setAttribute('href',firstURL);actions[1].textContent=second;actions[1].setAttribute('href',secondURL);
-buttons.forEach(btn=>{const selected=btn.dataset.previewPath===path;btn.className=selected?'btn-cobalt':'btn-outline';btn.setAttribute('aria-pressed',String(selected));});
+buttons.forEach(btn=>{const selected=btn.dataset.previewPath===path;btn.className=selected?'btn-cobalt':'btn-outline';btn.setAttribute('aria-pressed',String(selected));btn.setAttribute('aria-selected',String(selected));});
+const modeSub=document.getElementById('bs-mode-sub');
+const modeCopy={hiring:'Case studies, CV and recruiter briefing',build:'Audits, prototypes and redesigns',teaching:'Workshops and design modules'};
+if(modeSub)modeSub.textContent=modeCopy[path];
+const track=document.querySelector('.bs-mode-track');
+if(track)track.style.setProperty('--bs-mode-index', path==='build'?'1':path==='teaching'?'2':'0');
 if(changed){const status=hero.querySelector('.path-announcement');const pathTitle=document.querySelector('[data-preview-path="'+path+'"] .path-title');if(status&&pathTitle)status.textContent=pathTitle.textContent+' selected. '+heading;}
 if(write&&location.hash!=='#portfolio-'+path)history.pushState(null,'','#portfolio-'+path);
 }

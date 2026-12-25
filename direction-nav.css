@@ -1,8 +1,13 @@
 /* Direction nav: scroll-linked bar, section rail, grow menus, compact pills.
    Dark colours come from the charcoal tokens in dark-mode.css (--ink, --white,
    --border, --cobalt, --muted). This file only adds the menu motion tokens. */
+@import url("/basement-chrome.css?v=basement-v3");
 
 :root {
+  --logo-name: #F5F5F7;
+  --logo-blue: #4B83FF;
+  --logo-diamond: #FFE100;
+  --logo-thrive: #FFE100;
   --menu-ease: cubic-bezier(.2, .8, .2, 1);
   --menu-dur: 160ms;
   --menu-stagger: 35ms;
@@ -140,11 +145,30 @@ a.dn-30s { color: var(--dn-offwhite); text-decoration: none; }
   max-width: calc(100vw - 236px);
   text-decoration: none;
 }
+html[data-theme="light"] {
+  --logo-name: #111214;
+  --logo-blue: #0022CB;
+  --logo-diamond: #D4A000;
+  --logo-thrive: #9A6F00;
+}
+.hn-logo .logo-name { fill: var(--logo-name); }
+.hn-logo .logo-blue { fill: var(--logo-blue); }
+.hn-logo .logo-diamond { fill: var(--logo-diamond); }
+.hn-logo .logo-thrive { fill: var(--logo-thrive); }
+.hn-bar .hn-logo,
 .dn-mark .hn-logo {
-  height: auto;
-  max-height: 34px;
+  height: 38px;
   width: auto;
   max-width: 100%;
+  display: block;
+  flex-shrink: 0;
+}
+.dn-mark .hn-logo {
+  max-height: 38px;
+}
+@media (max-width: 720px) {
+  .hn-bar .hn-logo,
+  .dn-mark .hn-logo { height: 31px; }
 }
 
 @media (max-width: 1099px) {

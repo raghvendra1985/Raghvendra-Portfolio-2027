@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>try{document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("rs_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teaching feedback admin — Elevate Thrive</title>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111214">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/type.css">
-<link rel="stylesheet" href="/teaching-feedback.css">
+<link rel="stylesheet" href="/teaching-feedback.css?v=basement-v4">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <script src="/teaching-admin.js" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
