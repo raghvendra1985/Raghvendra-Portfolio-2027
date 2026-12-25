@@ -1,6 +1,7 @@
 .role-strip{margin-top:20px;padding:18px 18px 8px;border:1px solid #d6deec;border-radius:20px;background:#f7f9ff}
 .role-strip .eyebrow{margin-bottom:8px}
-.role-strip-title{margin:0 0 8px;font-size:20px;line-height:1.25;letter-spacing:-.03em}
+.role-strip-title{margin:0 0 8px;font-size:clamp(16px,1.6vw,20px);line-height:1.35;letter-spacing:-.03em}
+.role-strip-note,.hx-drawer-avail-note{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--muted,#536173)}
 .role-strip p{margin:0 0 12px}
 .role-strip-actions{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0 0 8px}
 .role-strip .button{min-height:44px;padding:10px 16px}

@@ -211,7 +211,7 @@ body[data-preview-view="hiring"] .taste-opening .hx-lede {
  color:var(--ink); font-size:clamp(1.15rem,1.9vw,1.63rem); line-height:1.26; letter-spacing:-.02em;
 }
 body[data-preview-view="hiring"] .taste-opening .hx-hero-eyebrow {grid-area:available;margin:0;min-width:0}
-body[data-preview-view="hiring"] .taste-opening .hx-location {font-size:14px;line-height:1.45;max-width:35ch;color:var(--muted)}
+body[data-preview-view="hiring"] .taste-opening .hx-location {font-size:14px;line-height:1.45;max-width:42ch;color:var(--muted)}
 body[data-preview-view="hiring"] .taste-opening .hx-actions {grid-area:links;margin:clamp(8px,2.8vw,36px) 0 0}
 body[data-preview-view="hiring"] .taste-opening .btn-outline {
  border-color:transparent!important; background:transparent!important; color:var(--ink)!important;
@@ -240,7 +240,7 @@ body[data-preview-view="hiring"] #recommendations .hx-quote-card .preview-quote-
  body[data-preview-view="hiring"] .taste-opening {grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "title" "lead" "available" "links";gap:10px}
  body[data-preview-view="hiring"] .hx-hero .taste-opening .hx-h1 {font-size:clamp(3rem,11vw,4.2rem);line-height:.95}
  body[data-preview-view="hiring"] .taste-opening .hx-lede {padding:0;font-size:1.12rem;max-width:30ch}
- body[data-preview-view="hiring"] .taste-opening .hx-location {font-size:.82rem;max-width:38ch}
+ body[data-preview-view="hiring"] .taste-opening .hx-location {font-size:.82rem;max-width:36ch}
  body[data-preview-view="hiring"] .taste-opening .hx-actions {margin:3px 0 0}
  body[data-preview-view="hiring"] #work .taste-work-head {display:block;gap:0}
  body[data-preview-view="hiring"] #work .taste-work-head #hero-recruiter-btn {margin-top:2px}

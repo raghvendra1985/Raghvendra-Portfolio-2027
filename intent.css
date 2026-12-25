@@ -18,6 +18,9 @@
   box-shadow: 0 12px 30px #11121422;
 }
 .et-pill:hover { background: #ffe100; color: #111214; }
+@media (max-width: 700px) {
+  .et-pill { display: none; }
+}
 .et-card {
   position: fixed; right: 16px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 70;
   width: min(380px, calc(100vw - 32px)); max-height: min(70vh, 420px); overflow: auto;

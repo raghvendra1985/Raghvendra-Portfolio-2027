@@ -43,13 +43,13 @@
 
 (function(){
 const copy={
-hiring:['Based in India · Available for remote Lead, Staff, Principal, Associate and Head of Design roles.','Principal Product Designer','I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.','View case studies','#work','Download CV (PDF)','/cv.pdf'],
+hiring:['Based in India (IST / UTC+5:30). Open to global remote Lead, Staff & Principal Product Designer roles.','Principal Product Designer','I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.','View case studies','#work','Download CV (PDF)','/cv.pdf'],
 build:['Elevate Thrive · For founders and product teams','Design and prototype the workflows your product depends on.','I work with product teams on B2B onboarding, complex workflows and design systems. Start with one flow and use a prototype to decide what’s worth building.','See services and advisory →','/services/','See product examples','#ai-work'],
 teaching:['Visiting design educator · DTU, NIFT and NID','Learn design by making, testing and defending decisions.','I teach UX, interaction design and applied AI through studio briefs, prototypes and critique, from university modules to workshops for product teams.','Explore workshops →','/learning/','See teaching experience','#teaching']
 };
 const buttons=[...document.querySelectorAll('[data-preview-path]')], hero=document.querySelector('.hx-hero');
 const title=document.getElementById('hero-title'), loc=hero.querySelector('.hx-hero-eyebrow .hx-location'), lede=hero.querySelector('.hx-lede'), actions=hero.querySelectorAll('.hx-actions a');
-const routeKeys={ 'portfolio-hiring':'hiring','portfolio-build':'build','portfolio-teaching':'teaching','work':'hiring','case-notes':'hiring','case-nye-money':'hiring','case-sagacito':'hiring','case-obzrv':'hiring','about':'hiring','how-i-lead':'hiring','contact':'build','ai-work':'build','offer':'build','teaching':'teaching','practice-strip':'teaching' };
+const routeKeys={ 'portfolio-hiring':'hiring','portfolio-build':'build','portfolio-teaching':'teaching','work':'hiring','case-notes':'hiring','case-nye-money':'hiring','case-sagacito':'hiring','case-shuttl':'hiring','about':'hiring','how-i-lead':'hiring','contact':'build','ai-work':'build','offer':'build','teaching':'teaching','practice-strip':'teaching' };
 function set(path,write){
 if(!Object.hasOwn(copy,path))return;
 const [label,heading,detail,first,firstURL,second,secondURL]=copy[path];

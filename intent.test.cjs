@@ -57,7 +57,7 @@ test('recruiter CTA downloads the published CV and client and student CTAs hit r
   const hiring = et.ctaFor('recruiter', '/work/');
   assert.equal(hiring.label, 'Download CV');
   assert.equal(hiring.href, '/cv.pdf');
-  assert.match(hiring.hero, /Open to remote Staff\/Principal Product Designer roles/);
+  assert.match(hiring.hero, /Based in India \(IST \/ UTC\+5:30\)\. Open to global remote Lead, Staff & Principal Product Designer roles\./);
   assert.equal(et.ctaFor('client', '/services/').href, '#enquiry');
   assert.equal(et.ctaFor('client', '/work/').href, '/services/#enquiry');
   assert.equal(et.ctaFor('client', '/services/').label, 'Start a project');
