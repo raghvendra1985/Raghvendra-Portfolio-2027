@@ -14,6 +14,8 @@ test('one stable, static footer across portfolio shells', async () => {
     assert.match(output, /src="\/portfolio-footer\.v1\.js\?v=basement-v3"/, file);
     assert.match(output, /RAGHVENDRA\.27/, file);
     assert.equal(output.includes('RAGHVENDRA.26'), false, file);
+    assert.match(output, /© Raghvendra Singh · Elevate Thrive 2027/, file);
+    assert.equal(output.includes('Elevate Thrive 2026'), false, file);
     assert.match(output, /hello@raghvendrasingh\.com/, file);
     assert.match(output, /Delhi NCR · Global Remote · Dubai Relocation Apr 2027/, file);
     assert.equal(output.includes('Delhi NCR · IST · Global Remote'), false, file);
