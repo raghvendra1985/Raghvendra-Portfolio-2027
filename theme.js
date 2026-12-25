@@ -25,9 +25,6 @@
     const themeBtn = tools.querySelector('.rs-theme');
     function logo(next) {
       const dark = next === 'dark';
-      const navSrc = dark
-        ? '/assets/logo-elevate-thrive-nav-dark.svg'
-        : '/assets/logo-elevate-thrive-nav-light.svg';
       const footerSrc = dark
         ? '/assets/logo-elevate-thrive-dark.svg'
         : '/assets/logo-elevate-thrive-light.svg';
@@ -40,7 +37,6 @@
           }
         });
       }
-      paint('.hn-logo', navSrc);
       paint('.centered-footer .footer-logo img', footerSrc);
     }
     function paintTheme(next, store) {

@@ -52,13 +52,13 @@
   line-height: 0;
 }
 .hn-logo {
-  height: 36px;
+  height: 38px;
   width: auto;
   display: block;
   flex-shrink: 0;
 }
 @media (max-width: 720px) {
-  .hn-logo { height: 29px; }
+  .hn-logo { height: 31px; }
 }
 .hn-avatar {
   display: flex;
