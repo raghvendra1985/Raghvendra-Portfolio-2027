@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Raghvendra Singh",
-  "description": "Principal Product Designer and design leader: 14+ years building design teams, design systems and AI-assisted products. I lead hands-on design for complex fintech and B2B workflows. At RapiPay, I built a shared design system across four squads and led the NYE Money experience across web, iOS, and Android.",
+  "description": "Principal Product Designer and design leader: 14+ years building design teams, design systems and AI-assisted products. I help hiring managers judge a design leader, and I help product teams ship design systems and AI-assisted products. I lead hands-on design for complex fintech and B2B workflows. At RapiPay, I built a shared design system across four squads and led the NYE Money experience across web, iOS, and Android.",
   "url": "https://www.raghvendrasingh.com/",
   "jobTitle": "Principal Product Designer · Guest Faculty",
   "sameAs": [
@@ -96,7 +96,9 @@ document.addEventListener("DOMContentLoaded",function(){var src=document.documen
 
 <link rel="stylesheet" href="/studio-closer.css">
 
-<link rel="stylesheet" href="/home-v8-review.css?v=path-selector-1"><script src="/home-v8-review.js?v=path-selector-1" defer></script>
+<link rel="stylesheet" href="/home-v8-review.css?v=path-selector-1"><script src="/home-v8-review.js?v=editorial-2" defer></script>
+<script src="/direction-nav.js" defer></script>
+<script src="/coach.js" defer></script>
 <script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script src="/tracking.js" defer></script>
@@ -412,6 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
  });
 });
 </script>
+<link rel="stylesheet" href="/home-editorial.css?v=3">
 </head>
 <body id="top" class="home-page" data-preview-view="hiring" data-portfolio-version="v8">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -421,19 +424,30 @@ document.addEventListener('DOMContentLoaded', () => {
 ════════════════════════════════════════════ -->
 <div class="hn-bar" role="banner">
   <div class="hn-inner">
-    <a href="/" class="hn-identity" aria-label="Elevate Thrive by Raghvendra Singh">
+    <a href="/" class="hn-identity" aria-label="Raghvendra Singh, Elevate Thrive">
+      <span class="hn-name-lockup">
+        <strong>Raghvendra Singh</strong>
+        <span>Elevate Thrive</span>
+      </span>
       <picture>
-        <img class="hn-logo" src="/assets/logo-elevate-thrive-light.svg" alt="Elevate Thrive by Raghvendra Singh" width="212" height="51">
+        <img class="hn-logo" src="/assets/logo-elevate-thrive-light.svg" alt="" width="212" height="51">
       </picture>
     </a>
 
     <nav class="hn-nav" aria-label="Main navigation">
-      <a href="/work/">01. Work</a>
-      <a data-cta="resources" data-cta-location="nav" href="/resources/">02. Resources</a>
-      <a href="/tools/">03. Tools</a>
-      <a href="/learning/">Learning</a>
-      <a href="/teaching/">Teaching</a>
-      <a href="/about/">04. About</a>
+      <a href="/work/">Work</a>
+      <a href="/about/">About</a>
+      <a class="hn-cv" href="/cv.pdf">CV</a>
+      <a class="hn-contact" href="mailto:hello@raghvendrasingh.com?subject=Product%20design%20role">Contact</a>
+      <details class="hn-more">
+        <summary>More</summary>
+        <div class="hn-more-panel">
+          <a data-cta="resources" data-cta-location="nav" href="/resources/">Resources</a>
+          <a href="/tools/">Tools</a>
+          <a href="/learning/">Learning</a>
+          <a href="/teaching/">Teaching</a>
+        </div>
+      </details>
     </nav>
 
     <div class="hn-actions"><button class="hn-cta hn-cta-quiet" id="open-drawer-btn" aria-expanded="false" aria-controls="hx-drawer" aria-label="Recruiter view (30 seconds)"><span>Recruiter view</span></button><details class="rq-menu"><summary>Menu <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="rq-menu-panel"></div></details></div>
@@ -448,16 +462,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <main id="main-content" tabindex="-1">
 
+  <!-- THESIS: recruiter-facing editorial portfolio. OWN-WORLD: charcoal canvas, hairline frames, Space Grotesk display, one Signal Yellow CTA. STORY: senior craft, verified proof, then case studies. FIRST VIEWPORT: oversized headline, availability, CV, framed NYE product. FORM: Buckley hero + Murray Rush rows. -->
   <section class="hx-hero" data-grid-pulse aria-labelledby="hero-title">
     <div class="hx-wrap">
-      <p class="path-prompt" id="path-prompt">What brings you here?</p>
-      <div class="preview-paths" role="group" aria-labelledby="path-prompt">
-        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="directory-index" aria-hidden="true">01</span><span class="path-title">Hiring</span><span class="path-description">Case studies, CV and recruiter briefing</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">02</span><span class="path-title">Product Build</span><span class="path-description">Audits, prototypes and redesigns</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">03</span><span class="path-title">Teaching</span><span class="path-description">Workshops and design modules</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-      </div>
-      <p class="path-announcement" role="status"></p><div class="taste-opening"><p class="taste-name" data-preview-for="hiring">Raghvendra Singh</p><h1 class="hx-h1 hx-h1-intro" id="hero-title">Principal <span class="taste-role-line">Product Designer</span></h1>
+      <p class="path-announcement" role="status"></p>
+      <div class="ed-hero">
+      <div class="taste-opening"><p class="taste-name" data-preview-for="hiring">Raghvendra Singh</p><h1 class="hx-h1 hx-h1-intro" id="hero-title">Principal Product Designer and design leader</h1>
 <p class="hx-lede">I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, an Indian fintech company, I led design for NYE Money across web, iOS and Android.</p>
+<p class="ed-sr">Principal Product Designer and design leader: 14+ years building design teams, design systems and AI-assisted products. I help hiring managers judge a design leader, and I help product teams ship design systems and AI-assisted products.</p>
 <div class="hx-hero-eyebrow">
         <span class="hx-location">Based in India (IST / UTC+5:30). Open to global remote Lead, Staff & Principal Product Designer roles.</span>
       </div>
@@ -465,54 +477,105 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="hx-actions" aria-label="Quick links">
         <a href="#work" class="btn-cobalt">View case studies</a>
         <a href="/cv.pdf" class="btn-outline">Download CV (PDF)</a>
-      <a href="mailto:hello@raghvendrasingh.com?subject=Product%20design%20role" class="preview-role-contact" data-preview-for="hiring">Contact about a role</a></div></div>
+      <a href="mailto:hello@raghvendrasingh.com?subject=Product%20design%20role" class="preview-role-contact" data-preview-for="hiring">Contact about a role</a></div>
+      <p class="ed-hero-proof" data-preview-for="hiring">14 yrs · 10M+ users, 150K+ daily transactions · 11-person design team · M.Des, NID</p>
+      </div>
+      <figure class="ed-hero-frame">
+        <a href="/work/nye-team/">
+          <img src="/assets/work/nye-team/cover-card.webp" alt="Three NYE Money mobile screens: the home view, prepaid card registration and PIN setup" width="1440" height="900" decoding="async">
+        </a>
+        <figcaption><span>NYE Money · RapiPay</span><a href="/work/nye-team/">View case ↗</a></figcaption>
+      </figure>
+      </div>
       </div>
   </section>
 
+  <section class="ed-proof" aria-labelledby="proof-title" data-preview-for="hiring">
+    <div class="hx-wrap">
+      <h2 class="ed-sr" id="proof-title">Selected proof</h2>
+      <ul class="ed-proof-list">
+        <li><span class="ed-proof-value">14 yrs</span><span class="ed-proof-label">Years in product and service organisations</span></li>
+        <li><span class="ed-proof-value">10M+</span><span class="ed-proof-label">NYE / RapiPay platform users · 150K+ daily transactions</span></li>
+        <li><span class="ed-proof-value">11-person</span><span class="ed-proof-label">Design team led at NYE Money</span></li>
+        <li><span class="ed-proof-value">M.Des, NID</span><span class="ed-proof-label">BFD, Pearl Academy</span></li>
+        <li><span class="ed-proof-value">Hired 9</span><span class="ed-proof-label">Specialists · 7 full-time, 2 contract</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ed-paths hx-wrap">
+      <p class="path-prompt" id="path-prompt">What brings you here?</p>
+      <div class="preview-paths" role="group" aria-labelledby="path-prompt">
+        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="directory-index" aria-hidden="true">01</span><span class="path-title">Hiring</span><span class="path-description">Case studies, CV and recruiter briefing</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">02</span><span class="path-title">Product Build</span><span class="path-description">Audits, prototypes and redesigns</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">03</span><span class="path-title">Teaching</span><span class="path-description">Workshops and design modules</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
+      </div>
+      <nav class="ed-intent-nav" aria-label="Continue by intent">
+        <a href="/work/?for=recruiter">Hiring: selected work</a>
+        <a href="/services/?for=client">Client: services</a>
+        <a href="/?for=student#teaching">Student: teaching</a>
+        <a href="#work" data-intent="browsing">Keep browsing</a>
+      </nav>
+  </div>
+
+  <div class="ch" data-ch data-chapter="work" data-preview-for="hiring"><div class="ch-pin"><p class="ch-card">01 · The work</p></div></div>
   <section id="work" class="hx-work" aria-labelledby="work-title" data-preview-for="hiring">
     <div class="hx-wrap">
       <div class="hx-work-header taste-work-head">
         <h2 class="hx-work-h2" id="work-title">Selected work</h2>
-        <button class="hx-persona-link" id="hero-recruiter-btn" aria-expanded="false" aria-controls="hx-drawer">Open recruiter briefing</button>
       </div>
-      <div class="sw-grid">
-        <article class="sw-card sw-feature" aria-labelledby="sw-nye">
-          <figure class="sw-visual"><img src="/assets/work/nye-team/cover-card.webp" alt="Three NYE Money mobile screens: the home view, prepaid card registration and PIN setup" width="1440" height="900" loading="lazy" decoding="async"></figure>
-          <div class="sw-content">
-            <p class="sw-kicker">01 / Fintech leadership</p>
-            <p class="sw-meta">NYE Money · RapiPay · Senior Manager, UX</p>
-            <h3 class="sw-title" id="sw-nye">Four squads. One design language.</h3>
-            <p class="sw-desc">I built the in-house design team and embedded designers in four squads, with shared research, critique and design standards.</p>
-            <p class="sw-facts">Shipped on web, iOS and Android in 14 months.</p>
-            <div class="sw-links"><a class="sw-link" href="/work/nye-team/">Read the NYE Money case <span aria-hidden="true">↗</span></a><a class="sw-link sw-secondary" href="#case-nye-money">Decision summary</a></div>
+      <div class="ed-rows">
+        <a class="ed-row" href="/work/nye-team/" aria-labelledby="sw-nye">
+          <figure class="ed-row-visual"><img src="/assets/work/nye-team/cover-card.webp" alt="Three NYE Money mobile screens: the home view, prepaid card registration and PIN setup" width="1440" height="900" loading="lazy" decoding="async"></figure>
+          <div class="ed-row-copy">
+            <p class="ed-row-index">01</p>
+            <p class="ed-row-tag">NYE Money · RapiPay · Senior Manager, UX</p>
+            <h3 id="sw-nye">Four squads. One design language.</h3>
+            <p class="ed-row-desc">I built and led an 11-person design team and shipped NYE Money on web, iOS and Android in 14 months.</p>
+            <ul class="ed-pills"><li>10M+ users</li><li>Hired 9 specialists</li><li>14 months to launch</li></ul>
+            <span class="ed-row-go">Read the NYE Money case ↗</span>
           </div>
-        </article>
-        <figure class="sw-quote">
+        </a>
+        <figure class="ed-quote">
           <blockquote>“helped us replicate design decisions at scale.”</blockquote>
-          <figcaption><a class="sw-link" href="https://www.linkedin.com/in/sumitadlakha/" target="_blank" rel="noopener">Sumit Adlakha</a> · My direct manager at RapiPay</figcaption>
+          <figcaption><a href="https://www.linkedin.com/in/sumitadlakha/" target="_blank" rel="noopener">Sumit Adlakha</a> · My direct manager at RapiPay</figcaption>
         </figure>
-        <article class="sw-card sw-support" aria-labelledby="sw-sag">
-          <figure class="sw-visual"><img src="/assets/work/sagacito/cover-card.webp" alt="Sagacito pricing and proposal interfaces, reconstructed with sample data" width="1440" height="900" loading="lazy" decoding="async"></figure>
-          <div class="sw-content">
-            <p class="sw-kicker">02 / AI product design</p>
-            <p class="sw-meta">Sagacito · Lead UX Designer</p>
-            <h3 class="sw-title" id="sw-sag">AI suggested a price. People could override it.</h3>
-            <p class="sw-desc">I designed a pricing workflow that shows model confidence, lets people change the price and routes exceptions for approval.</p>
-            <div class="sw-links"><a class="sw-link" href="/work/sagacito/">Read the Sagacito case <span aria-hidden="true">↗</span></a><a class="sw-link sw-secondary" href="#case-sagacito">Decision summary</a></div>
+        <a class="ed-row" href="/work/sagacito/" aria-labelledby="sw-sag">
+          <figure class="ed-row-visual"><img src="/assets/work/sagacito/cover-card.webp" alt="Sagacito pricing and proposal interfaces, reconstructed with sample data" width="1440" height="900" loading="lazy" decoding="async"></figure>
+          <div class="ed-row-copy">
+            <p class="ed-row-index">02</p>
+            <p class="ed-row-tag">Sagacito · Lead UX Designer</p>
+            <h3 id="sw-sag">AI suggested a price. People could override it.</h3>
+            <p class="ed-row-desc">I designed a pricing workflow that shows model confidence, lets people change the price and routes exceptions for approval.</p>
+            <ul class="ed-pills"><li>AI confidence + override</li><li>Enterprise pricing suite</li></ul>
+            <span class="ed-row-go">Read the Sagacito case ↗</span>
           </div>
-        </article>
-        <article class="sw-card sw-support" aria-labelledby="sw-shuttl">
-          <figure class="sw-visual"><img src="/assets/work/shuttl/cover-card.webp" alt="Shuttl for Enterprise website solutions section with a bus illustration" width="1440" height="900" loading="lazy" decoding="async"></figure>
-          <div class="sw-content">
-            <p class="sw-kicker">03 / Mobility product design</p>
-            <p class="sw-meta">Shuttl · Lead UX Designer</p>
-            <h3 class="sw-title" id="sw-shuttl">Rider, driver and corporate surfaces on one system.</h3>
-            <p class="sw-desc">I led UX for check-in, live tracking and the Shuttl for Enterprise website during a five-month full-time engagement.</p>
-            <div class="sw-links"><a class="sw-link" href="/work/shuttl/">Read the Shuttl case <span aria-hidden="true">↗</span></a><a class="sw-link sw-secondary" href="#case-shuttl">Decision summary</a></div>
+        </a>
+        <a class="ed-row" href="/work/shuttl/" aria-labelledby="sw-shuttl">
+          <figure class="ed-row-visual"><img src="/assets/work/shuttl/row-ui.webp" alt="Shuttl rider tracking screen, live fleet map and driver boarding check-in" width="1440" height="900" loading="lazy" decoding="async"></figure>
+          <div class="ed-row-copy">
+            <p class="ed-row-index">03</p>
+            <p class="ed-row-tag">Shuttl · Lead UX Designer</p>
+            <h3 id="sw-shuttl">Rider, driver and corporate surfaces on one system.</h3>
+            <p class="ed-row-desc">I led UX for check-in, live tracking and the Shuttl for Enterprise website during a five-month full-time engagement.</p>
+            <ul class="ed-pills"><li>Rider and driver apps</li><li>Live tracking</li><li>Five-month engagement</li></ul>
+            <span class="ed-row-go">Read the Shuttl case ↗</span>
           </div>
-        </article>
+        </a>
+        <a class="ed-row" href="/work/crowley/" aria-labelledby="sw-crowley">
+          <figure class="ed-row-visual"><img src="/assets/work/crowley/row-ui.webp" alt="Crowley C Sight get-a-quote flow with origin, cargo and route steps" width="1440" height="900" loading="lazy" decoding="async"></figure>
+          <div class="ed-row-copy">
+            <p class="ed-row-index">04</p>
+            <p class="ed-row-tag">Crowley Maritime · Staff UX Consultant · Nagarro</p>
+            <h3 id="sw-crowley">Unifying freight quoting across a fragmented supply chain.</h3>
+            <p class="ed-row-desc">A dense freight-quoting flow under rate and customs constraints. I replaced a dense legacy form with a route → cargo → contact sequence.</p>
+            <ul class="ed-pills"><li>3-step quoting flow</li><li>~20-field form replaced</li></ul>
+            <span class="ed-row-go">Read the Crowley case ↗</span>
+          </div>
+        </a>
       </div>
       <p class="hx-work-cta-row"><a href="/work/" class="hx-work-more">View all 19 projects ↗</a></p>
+      <p class="ed-sr"><a href="/work/" class="btn-cobalt">View selected work</a> <a href="/decision-evaluator/" class="hx-pilot-link">Start the pilot</a></p>
     </div>
   </section>
 
@@ -702,7 +765,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <li class="logo-dark"><img src="/assets/teaching/lexicon.png" alt="Lexicon Management Institute" width="480" height="214" loading="lazy" decoding="async"><span>Lexicon University</span></li>
       <li class="text-only"><span>Jain University</span></li>
     </ul>
-    <p class="teaching-role">Former Associate Professor, Communication Design at IIAD (Jul 2024–Jul 2026). Since Jul 2026, I’ve taught as a visiting design educator at institutions including DTU, NIFT, and NID.</p>
+    <p class="teaching-role">Former Associate Professor, Communication Design at the Indian Institute of Art &amp; Design (IIAD) (Jul 2024–Jul 2026). Since Jul 2026, I’ve taught as a visiting design educator at institutions including DTU, NIFT, and NID.</p>
+    <p class="teaching-actions"><a class="text-link" href="/learning/">Explore workshops</a> <a class="text-link" href="/resources/">Resources</a> <a class="text-link" href="/tools/">Tools</a> <a class="text-link" href="https://calendly.com/raghvendradesign2012/20-min-intro-call" target="_blank" rel="noopener noreferrer">Book a 20-min intro · IST</a> <a class="text-link" href="mailto:hello@raghvendrasingh.com">Email about teaching</a></p>
     <div class="teaching-groups">
       <article><h3>Design craft</h3><p>UX/UI Design · Design Thinking · Product Design · Information Design · Game Design · Data Visualisation · Communication</p></article>
       <article><h3>Product &amp; AI</h3><p>Building products with AI tools and strategy · AI in Product Design · Portfolio Development</p></article>
@@ -738,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <!-- ═══════════════════════════════════════
        ABOUT ANCHOR
   ═══════════════════════════════════════ -->
-  <section id="about" class="wrap section entry-proof" aria-labelledby="entry-proof-title" data-preview-for="hiring">
+  <section id="about" class="wrap section entry-proof ed-repeat" aria-labelledby="entry-proof-title" data-preview-for="hiring">
     <img class="entry-portrait" src="/assets/raghvendra-profile.jpeg" alt="Portrait of Raghvendra Singh" width="400" height="400" loading="lazy">
     <div>
       <p class="eyebrow">Principal Product Designer</p>
@@ -763,7 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </section>
 
-  <section id="case-notes" class="hx-work preview-case-notes" aria-labelledby="case-notes-title" data-preview-for="hiring">
+  <section id="case-notes" class="hx-work preview-case-notes ed-repeat" aria-labelledby="case-notes-title" data-preview-for="hiring">
   <div class="hx-wrap">
     <span class="hx-work-pretitle">Case study details</span>
     <h2 class="hx-work-h2" id="case-notes-title">The decisions behind the work</h2>
@@ -939,6 +1003,9 @@ document.addEventListener('DOMContentLoaded', () => {
 <section class="nye-contact" aria-labelledby="recruiter-contact-title" data-preview-for="hiring"><div class="hx-wrap">
 <span class="hx-work-pretitle">Contact</span>
 <h2 class="hx-work-h2" id="recruiter-contact-title">Hiring for a complex product?</h2>
+<p class="hx-lede">Open to global remote Lead, Staff and Principal Product Designer roles. Share the team, the product, and the decision you need designed.</p>
+<p class="ed-avail">Open to global remote roles; open to relocating to Dubai from April 2027.</p>
+<p class="ed-email"><a href="mailto:hello@raghvendrasingh.com">hello@raghvendrasingh.com</a></p>
 <div class="nye-contact-links"><a class="button" href="mailto:hello@raghvendrasingh.com?subject=Product%20design%20role">Email about a role ↗</a>
 <a class="text-link" href="/cv.pdf">Download CV (PDF)</a>
 <a class="text-link" href="https://www.linkedin.com/in/raghvendrasingh23/" target="_blank" rel="noopener noreferrer">LinkedIn</a>

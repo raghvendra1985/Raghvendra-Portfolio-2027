@@ -43,7 +43,7 @@
 
 (function(){
 const copy={
-hiring:['Based in India (IST / UTC+5:30). Open to global remote Lead, Staff & Principal Product Designer roles.','Principal Product Designer','I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.','View case studies','#work','Download CV (PDF)','/cv.pdf'],
+hiring:['Based in India (IST / UTC+5:30). Open to global remote Lead, Staff & Principal Product Designer roles.','Principal Product Designer and design leader','I design complex workflows for AI products, B2B SaaS and fintech. At RapiPay, I led design for NYE Money across web, iOS and Android.','View case studies','#work','Download CV (PDF)','/cv.pdf'],
 build:['Elevate Thrive · For founders and product teams','Design and prototype the workflows your product depends on.','I work with product teams on B2B onboarding, complex workflows and design systems. Start with one flow and use a prototype to decide what’s worth building.','Discuss your project →','#contact','See product examples','#ai-work'],
 teaching:['Visiting design educator · DTU, NIFT and NID','Learn design by making, testing and defending decisions.','I teach UX, interaction design and applied AI through studio briefs, prototypes and critique, from university modules to workshops for product teams.','Explore workshops →','/learning/','See teaching experience','#teaching']
 };
@@ -57,13 +57,14 @@ const changed=document.body.dataset.previewView!==path;
 document.body.dataset.previewView=path;
 loc.textContent=label;
  if(path==='hiring'){
-   const line=document.createElement('span');line.className='taste-role-line';line.textContent='Product Designer';
-   title.replaceChildren('Principal ',line);
+   const line=document.createElement('span');line.className='taste-role-line';line.textContent='Principal Product Designer';
+   const sub=document.createElement('span');sub.className='taste-role-sub';sub.textContent='and design leader';
+   title.replaceChildren(line,sub);
  }else{title.textContent=heading;}
  lede.textContent=detail;
 actions[0].textContent=first;actions[0].setAttribute('href',firstURL);actions[1].textContent=second;actions[1].setAttribute('href',secondURL);
 buttons.forEach(btn=>{const selected=btn.dataset.previewPath===path;btn.className=selected?'btn-cobalt':'btn-outline';btn.setAttribute('aria-pressed',String(selected));});
-if(changed){const status=hero.querySelector('.path-announcement');if(status)status.textContent=hero.querySelector('[data-preview-path="'+path+'"] .path-title').textContent+' selected. '+heading;}
+if(changed){const status=hero.querySelector('.path-announcement');const pathTitle=document.querySelector('[data-preview-path="'+path+'"] .path-title');if(status&&pathTitle)status.textContent=pathTitle.textContent+' selected. '+heading;}
 if(write&&location.hash!=='#portfolio-'+path)history.pushState(null,'','#portfolio-'+path);
 }
 function restore(){const path=routeKeys[location.hash.slice(1)];if(path){set(path,false);const id=location.hash.slice(1);if(id.startsWith('case-'))requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'}));}else if(!location.hash)set('hiring',false);}

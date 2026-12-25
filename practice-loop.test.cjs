@@ -160,9 +160,9 @@ test('share link uses LinkedIn and the email form stays in normal flow', () => {
   assert.match(prompt, /footer-news-form/);
   assert.match(prompt, /#studio-tool \.tool-result/);
   const homeNav = read('index.html').match(/<nav class="hn-nav"[\s\S]*?<\/nav>/)[0];
-  assert.match(homeNav, /href="\/tools\/"[\s\S]*href="\/learning\/"[\s\S]*href="\/about\/"/);
+  assert.match(homeNav, /href="\/work\/"[\s\S]*href="\/about\/"[\s\S]*href="\/cv\.pdf"[\s\S]*href="\/tools\/"[\s\S]*href="\/learning\/"/);
   const menu = read('direction-nav.js');
-  assert.match(menu, /accordion\(doc, 'Tools'[\s\S]*destLink\(doc, 'Learning', '\/learning\/'\)[\s\S]*destLink\(doc, 'About'/);
+  assert.match(menu, /accordion\(doc, 'Work'[\s\S]*destLink\(doc, 'About', '\/about\/'\)[\s\S]*destLink\(doc, 'CV', '\/cv\.pdf'\)[\s\S]*accordion\(doc, 'Tools'[\s\S]*destLink\(doc, 'Learning', '\/learning\/'\)/);
 });
 
 test('tool and learning pages have unique titles, canonical, OG and valid JSON-LD', () => {

@@ -638,8 +638,11 @@
     mark.href = (identity && identity.getAttribute('href')) || '/';
     mark.setAttribute('aria-label', (identity && identity.getAttribute('aria-label')) || 'Home');
     var wordmark = identity && identity.querySelector('.hn-wordmark');
+    var lockup = identity && identity.querySelector('.hn-name-lockup');
     var picture = identity && identity.querySelector('picture');
-    if (wordmark) {
+    if (lockup) {
+      mark.appendChild(lockup.cloneNode(true));
+    } else if (wordmark) {
       mark.appendChild(wordmark.cloneNode(true));
     } else if (picture) {
       var clone = picture.cloneNode(true);
@@ -662,13 +665,15 @@
     panel.id = 'dn-panel-sheet';
     var list = doc.createElement('div');
     list.className = 'dn-sheet-list';
-    list.appendChild(destLink(doc, 'Decision Evaluator', '/decision-evaluator/'));
     list.appendChild(accordion(doc, 'Work', 'dn-acc-work', MENUS.work));
+    list.appendChild(destLink(doc, 'About', '/about/'));
+    list.appendChild(destLink(doc, 'CV', '/cv.pdf'));
+    list.appendChild(destLink(doc, 'Contact', doc.body.classList.contains('home-page') ? 'mailto:hello@raghvendrasingh.com?subject=Product%20design%20role' : '/#contact'));
     list.appendChild(accordion(doc, 'Resources', 'dn-acc-knowledge', MENUS.knowledge));
     list.appendChild(accordion(doc, 'Tools', 'dn-acc-systems', MENUS.systems));
     list.appendChild(destLink(doc, 'Learning', '/learning/'));
-    list.appendChild(destLink(doc, 'About', '/about/'));
-    list.appendChild(destLink(doc, 'Contact', '/#contact'));
+    list.appendChild(destLink(doc, 'Teaching', '/teaching/'));
+    list.appendChild(destLink(doc, 'Decision Evaluator', '/decision-evaluator/'));
     var cta = doc.createElement('button');
     cta.type = 'button';
     cta.className = 'dn-recruiter-cta dn-stagger';
