@@ -10,8 +10,11 @@ test('one stable, static footer across portfolio shells', async () => {
     const original = readFileSync(path.join(__dirname,file),'utf8');
     const output = renderPortfolioFooter(original);
     assert.match(output, /href="\/portfolio-footer\.v1\.css"/, file);
-    assert.match(output, /RAGHVENDRA\.26/, file);
+    assert.match(output, /RAGHVENDRA\.27/, file);
+    assert.equal(output.includes('RAGHVENDRA.26'), false, file);
     assert.match(output, /hello@raghvendrasingh\.com/, file);
+    assert.match(output, /Delhi NCR · Global Remote · Dubai Relocation Apr 2027/, file);
+    assert.equal(output.includes('Delhi NCR · IST · Global Remote'), false, file);
     assert.match(output, /id="top"/, file);
     assert.equal(output.match(/id="portfolio-footer"/g).length, 1, file);
     assert.equal((output.match(/id="motion-toggle"/g)||[]).length, (original.match(/id="motion-toggle"/g)||[]).length, file);

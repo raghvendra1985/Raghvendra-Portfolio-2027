@@ -1,13 +1,15 @@
 <footer class="portfolio-footer bs-footer" id="portfolio-footer" aria-label="Portfolio footer">
-  <p class="bs-wordmark" aria-hidden="true">RAGHVENDRA.26</p>
+  <p class="bs-wordmark" aria-hidden="true">RAGHVENDRA.27</p>
   <hr class="bs-rule">
   <div class="pf-inner">
     <div class="pf-main">
       <div class="pf-brand">
         <p class="bs-callout">Hiring a Principal Product Designer? Let's talk.</p>
-        <button type="button" class="bs-copy-email" data-copy-email="hello@raghvendrasingh.com">hello@raghvendrasingh.com</button>
-        <a class="bs-cv" href="/cv.pdf">Download CV (PDF)</a>
-        <p class="bs-live"><span data-ist-clock>IST</span> · Delhi NCR · IST · Global Remote · Dubai Relocation Apr 2027</p>
+        <div class="bs-brand-actions">
+          <button type="button" class="bs-copy-email" data-copy-email="hello@raghvendrasingh.com">hello@raghvendrasingh.com</button>
+          <a class="bs-cv" href="/cv.pdf">Download CV (PDF)</a>
+        </div>
+        <p class="bs-live"><span data-ist-clock>IST</span> · Delhi NCR · Global Remote · Dubai Relocation Apr 2027</p>
       </div>
       <nav class="pf-nav bs-stack" aria-label="Portfolio">
         <a href="/work/">Work</a>

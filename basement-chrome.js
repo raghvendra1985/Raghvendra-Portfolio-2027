@@ -46,9 +46,6 @@
     var cv = link('/cv.pdf', 'CV');
     cv.className = (cv.className ? cv.className + ' ' : '') + 'hn-cv';
     nav.appendChild(cv);
-    var contact = link(CONTACT, 'Contact');
-    contact.className = (contact.className ? contact.className + ' ' : '') + 'hn-contact';
-    nav.appendChild(contact);
     var more = document.createElement('details');
     more.className = 'hn-more';
     var summary = document.createElement('summary');
@@ -205,6 +202,8 @@
   }
 
   function mountMode() {
+    var dock = document.querySelector('.home-page .ed-paths');
+    if (dock && dock.parentElement !== document.body) document.body.appendChild(dock);
     var track = document.querySelector('.preview-paths');
     if (!track) return;
     track.classList.add('bs-mode-track');

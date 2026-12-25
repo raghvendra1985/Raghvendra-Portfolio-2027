@@ -25,8 +25,12 @@ test('shared chrome keeps the official lockup variables and hairline header', ()
   assert.match(css, /backdrop-filter: blur\(14px\)/);
   assert.match(css, /rgba\(17, 18, 20, 0.88\)/);
   assert.match(css, /#14161A/);
+  assert.match(css, /grid-template-columns: 1fr auto 1fr/);
+  assert.match(css, /position: fixed/);
+  assert.match(css, /left: 50%/);
   assert.match(js, /Open to Roles/);
   assert.match(js, /WORK_COUNT = 19/);
+  assert.equal(js.includes("nav.appendChild(contact)"), false);
 });
 
 test('homepage editorial canvas does not cover the Grid Pulse layer', () => {
