@@ -1704,7 +1704,7 @@ html[data-theme="dark"] body:has(.layout) :is(button, a.button) {
 }
 
 /* Tool forms and leftover white cards. */
-html[data-theme="dark"] .inner-page :is(label, legend, h2, h3, p, .tool-label, .tool-back-link) {
+html[data-theme="dark"] .inner-page :is(label, legend, h2, h3, p, .tool-label) {
   color: #f5f5f7 !important;
 }
 html[data-theme="dark"] .tool-upgrade,
@@ -1851,7 +1851,7 @@ html[data-theme="dark"] body[data-dock-default="feedback"] button {
 }
 
 /* Resource prices and yellow banners. */
-html[data-theme="dark"] .resources-page :is(.price, .rp-price, .bundle-price, strong, .resource-card *) {
+html[data-theme="dark"] .resources-page :is(.price, .rp-price, .bundle-price, strong) {
   color: #f5f5f7 !important;
 }
 html[data-theme="light"] .resources-page a[href*="ai-readiness"],
@@ -1891,10 +1891,10 @@ html[data-theme="dark"] .case-study li {
 }
 
 /* Paper sections on the evaluator landing stay ink; dark bands stay light. */
-html[data-theme="light"] body.editorial .section,
-html[data-theme="light"] body.editorial .section *,
-html[data-theme="dark"] body.editorial .section,
-html[data-theme="dark"] body.editorial .section * {
+html[data-theme="light"] body.editorial .section:not(.metrics),
+html[data-theme="light"] body.editorial .section:not(.metrics) *,
+html[data-theme="dark"] body.editorial .section:not(.metrics),
+html[data-theme="dark"] body.editorial .section:not(.metrics) * {
   color: #111214 !important;
 }
 html[data-theme="light"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link),
@@ -1950,4 +1950,158 @@ html[data-theme="dark"] body[data-dock-default="feedback"] :is(.fb-form, header,
 }
 html[data-theme="light"] body[data-dock-default="feedback"] :is(h1, h2, h3, p, a, li, label, span, legend) {
   color: #111214 !important;
+}
+
+/* Remaining contrast clusters from the full-site sweep. */
+html[data-theme="dark"] .rp-buy,
+html[data-theme="dark"] a.rp-buy,
+html[data-theme="dark"] .button.sun,
+html[data-theme="light"] .button.sun,
+html[data-theme="dark"] .js-razorpay,
+html[data-theme="light"] .js-razorpay {
+  background: #ffe100 !important;
+  color: #111214 !important;
+}
+html[data-theme="dark"] .rp-access,
+html[data-theme="light"] .rp-access,
+html[data-theme="dark"] .rp-paid,
+html[data-theme="dark"] .rp-free,
+.rp-paid,
+.rp-free {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .tool-back-link,
+html[data-theme="dark"] a.tool-back-link {
+  background: #ffffff !important;
+  color: #111214 !important;
+}
+.case-device,
+.case-device figcaption,
+.case-device a,
+.case-device-links,
+.case-device-links a {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial .metrics,
+html[data-theme="dark"] body.editorial .metrics,
+html[data-theme="light"] body.editorial .metrics *,
+html[data-theme="dark"] body.editorial .metrics * {
+  color: #f5f5f7 !important;
+}
+.case-cta-band a.case-chip-primary,
+.case-cta-band a.case-chip-primary span,
+html[data-theme="light"] .case-cta-band a.case-chip-primary,
+html[data-theme="light"] .case-cta-band a.case-chip-primary span,
+html[data-theme="dark"] .case-cta-band a.case-chip-primary,
+html[data-theme="dark"] .case-cta-band a.case-chip-primary span {
+  background: #ffe100 !important;
+  color: #111214 !important;
+}
+html[data-theme="dark"] .sheet,
+html[data-theme="dark"] article.sheet {
+  background: #ffffff !important;
+  color: #111214 !important;
+}
+html[data-theme="dark"] .sheet *,
+html[data-theme="dark"] article.sheet * {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .resources-page a.rp-buy,
+html[data-theme="dark"] .resources-page p.rp-paid,
+html[data-theme="dark"] .resources-page p.rp-free,
+html[data-theme="dark"] .resources-page p.rp-access,
+html[data-theme="dark"] .resources-page .guide-body p.rp-paid,
+html[data-theme="dark"] .resources-page .guide-body p.rp-free {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial section.metrics p.eyebrow,
+html[data-theme="dark"] body.editorial section.metrics p.eyebrow,
+html[data-theme="light"] body.editorial section.metrics h2,
+html[data-theme="dark"] body.editorial section.metrics h2,
+html[data-theme="light"] body.editorial section.metrics p,
+html[data-theme="dark"] body.editorial section.metrics p,
+html[data-theme="light"] body.editorial section.metrics span,
+html[data-theme="dark"] body.editorial section.metrics span,
+html[data-theme="light"] body.editorial section.metrics strong,
+html[data-theme="dark"] body.editorial section.metrics strong {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial a.button.sun,
+html[data-theme="dark"] body.editorial a.button.sun,
+html[data-theme="light"] body.editorial a.button.ghost-dark,
+html[data-theme="dark"] body.editorial a.button.ghost-dark,
+html[data-theme="light"] body.editorial a.js-razorpay,
+html[data-theme="dark"] body.editorial a.js-razorpay,
+html[data-theme="light"] body.editorial .stage-tag,
+html[data-theme="dark"] body.editorial .stage-tag {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] .sheet h2 span,
+html[data-theme="light"] .sheet h2 span {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .resources-page .lanyard-badge-price,
+html[data-theme="light"] .resources-page .lanyard-badge-price,
+html[data-theme="dark"] .resources-page .bundle-price-main,
+html[data-theme="light"] .resources-page .bundle-price-main,
+html[data-theme="dark"] .resources-page .bundle-price-sub,
+html[data-theme="light"] .resources-page .bundle-price-sub,
+html[data-theme="dark"] .resources-page s,
+html[data-theme="light"] .resources-page s {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .case-study figcaption,
+html[data-theme="light"] .case-layout figcaption {
+  color: #3d4450 !important;
+}
+html[data-theme="dark"] .case-layout h3,
+html[data-theme="dark"] .case-layout p,
+html[data-theme="dark"] .case-layout strong {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .case-badge,
+html[data-theme="dark"] .case-chip span {
+  color: #111214 !important;
+}
+html[data-theme="light"] body:has(.layout) button.primary,
+html[data-theme="dark"] body:has(.layout) button.primary {
+  background: #ffe100 !important;
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) :is(h2, label, a, span.micro) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial .hero a.button.sun,
+html[data-theme="dark"] body.editorial .hero a.button.sun,
+html[data-theme="light"] body.editorial .hero a.button.ghost-dark,
+html[data-theme="dark"] body.editorial .hero a.button.ghost-dark,
+html[data-theme="light"] body.editorial .hero .stage-tag,
+html[data-theme="dark"] body.editorial .hero .stage-tag,
+html[data-theme="light"] body.editorial .plans-bg a.button,
+html[data-theme="dark"] body.editorial .plans-bg a.button {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="light"] body.editorial .hero .example,
+html[data-theme="dark"] body.editorial .hero .example,
+html[data-theme="light"] body.editorial .hero .example *,
+html[data-theme="dark"] body.editorial .hero .example * {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .sheet span,
+html[data-theme="light"] .sheet span {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .sheet h2 span {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .resources-page .lanyard-badge-price,
+html[data-theme="dark"] .resources-page .lanyard-badge-price,
+html[data-theme="light"] .resources-page s,
+html[data-theme="dark"] .resources-page s {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .resources-page a.rp-buy {
+  background: #ffe100 !important;
 }
