@@ -571,7 +571,7 @@ html[data-theme="dark"] .home-page .home-contact-band .button {
 }
 html[data-theme="dark"] .home-card-link,
 html[data-theme="dark"] .svc-link {
-  background: #0022cb;
+  background: #111214;
   color: #fff;
 }
 
@@ -618,7 +618,7 @@ html[data-theme="dark"] .wi-toggle button {
   color: #F5F7FF;
 }
 html[data-theme="dark"] .wi-toggle button[aria-pressed="true"] {
-  background: #0022cb;
+  background: #111214;
   color: #fff;
 }
 html[data-theme="dark"] .audience-stats a,
@@ -645,7 +645,7 @@ html[data-theme="dark"] .lead-modal-form input {
   border-color: #8B95B3;
 }
 html[data-theme="dark"] .lead-modal-form input::placeholder { color: #3E4A68; opacity: 1; }
-html[data-theme="dark"] .lead-modal-btn { background: #0022cb; color: #fff; }
+html[data-theme="dark"] .lead-modal-btn { background: #111214; color: #fff; }
 html[data-theme="dark"] .wi-count {
   background: #1B1D22;
   color: #E4E9FA;

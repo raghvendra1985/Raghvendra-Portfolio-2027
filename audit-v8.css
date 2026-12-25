@@ -485,6 +485,14 @@ html[data-theme="dark"] .wi-card:hover {
 .case-cta-band :is(h2, h3, p, li, div, span) {
   color: #f5f5f7 !important;
 }
+.case-cta-band .case-chip-primary,
+.case-cta-band .case-chip-primary span,
+html[data-theme="dark"] .case-cta-band .case-chip-primary,
+html[data-theme="dark"] .case-cta-band .case-chip-primary span,
+html[data-theme="light"] .case-cta-band .case-chip-primary,
+html[data-theme="light"] .case-cta-band .case-chip-primary span {
+  color: #111214 !important;
+}
 
 .rs-eval-banner svg text {
   fill: #f5f5f7 !important;
@@ -958,30 +966,30 @@ html[data-theme="dark"] .newsletter-page .choice-options input:checked + span {
   border-color: #ffe100 !important;
 }
 
-[style*="#0022cb"],
-[style*="#0022CB"],
-[style*="#0022cb"],
+[style*="#111214"],
+[style*="#111214"],
+[style*="#111214"],
 a[style*="0022cb"],
 a[style*="0022CB"] {
   border-color: #111214 !important;
 }
 
-html[data-theme="light"] a[style*="background:#0022cb"],
-html[data-theme="light"] a[style*="background:#0022CB"],
+html[data-theme="light"] a[style*="background:#111214"],
+html[data-theme="light"] a[style*="background:#111214"],
 html[data-theme="light"] .button[style*="0022cb"] {
   background: #111214 !important;
   color: #ffffff !important;
 }
 
-html[data-theme="dark"] a[style*="background:#0022cb"],
-html[data-theme="dark"] a[style*="background:#0022CB"] {
+html[data-theme="dark"] a[style*="background:#111214"],
+html[data-theme="dark"] a[style*="background:#111214"] {
   background: #ffe100 !important;
   color: #111214 !important;
 }
 
 .tool-upgrade,
-div[style*="border:1.5px solid #0022cb"],
-div[style*="border:1.5px solid #0022CB"] {
+div[style*="border:1.5px solid #111214"],
+div[style*="border:1.5px solid #111214"] {
   border-color: #d5d8de !important;
   border-radius: 2px !important;
   box-shadow: none !important;
@@ -1160,6 +1168,11 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] {
   --offer-copy: #3D4450;
   --offer-on: #111214;
 }
+html[data-theme="light"] .home-page[data-preview-view="build"] :is(.eyebrow, .hx-work-pretitle, .tone-line, .teaching-kicker),
+html[data-theme="light"] .home-page[data-preview-view="teaching"] :is(.eyebrow, .hx-work-pretitle, .tone-line, .teaching-kicker) {
+  color: #4A4D55 !important;
+  -webkit-text-fill-color: currentColor;
+}
 
 .home-page[data-preview-view="build"] .ch,
 .home-page[data-preview-view="teaching"] .ch {
@@ -1222,9 +1235,14 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] {
 .tg-collage,
 .pb-collage {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   align-items: start;
+  align-self: start;
+  height: auto;
+}
+.tg-collage:has(figure:only-child) {
+  grid-template-columns: minmax(0, 1fr);
 }
 .tg-collage figure,
 .pb-collage figure,
@@ -1256,7 +1274,8 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] {
 .pb-hero-visual img {
   display: block;
   width: 100%;
-  height: auto;
+  height: auto !important;
+  max-height: none;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center;
@@ -1340,8 +1359,7 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] {
 }
 .tg-course-grid article,
 .pb-card,
-.teaching-groups article,
-.teaching-institutions li {
+.teaching-groups article {
   border: 1px solid var(--offer-edge, #2A2D34) !important;
   border-radius: 2px !important;
   background: var(--offer-card, #1B1D22) !important;
@@ -1419,9 +1437,24 @@ html[data-theme="light"] .teaching-groups h3 {
 .teaching-institutions {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
-.teaching-institutions li {
+.teaching-institutions li,
+html[data-theme="dark"] .teaching-institutions li,
+html[data-theme="light"] .teaching-institutions li {
   min-height: 128px;
+  background: #FFFFFF !important;
+  color: #111214 !important;
+  border: 1px solid #E5E7EB !important;
   border-bottom-width: 1px !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .teaching-institutions li {
+  border-color: #2A2D34 !important;
+}
+.teaching-institutions span,
+html[data-theme="dark"] .teaching-institutions span,
+html[data-theme="light"] .teaching-institutions span {
+  color: #111214 !important;
 }
 
 .pb-card a {
@@ -1495,14 +1528,16 @@ html[data-theme="light"] .teaching-page .tg-metrics {
   .tg-metrics,
   .pb-metrics,
   .tg-photos,
-  .pb-photos,
-  .tg-collage,
-  .pb-collage {
+  .pb-photos {
     grid-template-columns: minmax(0, 1fr);
   }
   .tg-collage,
   .pb-collage {
     order: -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tg-collage:has(figure:only-child) {
+    grid-template-columns: minmax(0, 1fr);
   }
   .pb-hero h2,
   .tg-hero h2 {
@@ -1519,13 +1554,49 @@ html[data-theme="light"] .teaching-page .tg-metrics {
   }
 }
 
-/* Light Mode: keep Product Build labels and links on ink, not Signal Yellow on white. */
-html[data-theme="light"] .home-page[data-preview-view="build"] [data-preview-for="build"] :is(.eyebrow, .hx-work-pretitle) {
-  color: #111214 !important;
+/* Light Mode: Signal Yellow is never text on a light surface. */
+html[data-theme="light"] :is(
+  .eyebrow,
+  .hx-work-pretitle,
+  .teaching-kicker,
+  .hx-work-more,
+  .text-link,
+  .email,
+  .hx-practice-note a,
+  .teaching-groups h3,
+  .tg-tag,
+  .pb-tag
+) {
+  color: #4A4D55 !important;
   -webkit-text-fill-color: currentColor;
 }
-html[data-theme="light"] .home-page[data-preview-view="build"] [data-preview-for="build"] a:not(.button):not(.btn-cobalt):not(.btn-outline) {
+html[data-theme="light"] :is(.hx-work-more, .text-link, .email, .hx-practice-note a) {
   color: #111214 !important;
+  text-decoration-color: #111214;
+}
+html[data-theme="light"] main a:not(.button):not(.btn-cobalt):not(.btn-outline):not(.case-chip-primary):not(.wi-card):not(.hn-identity):not(.lanyard-cta-btn):not(.tf-btn):not(.tf-btn-primary):not(.engagement-cta):not(.tp-badge-btn):not(.tp-badge-primary):not(.wi-preview-open):not(.rs-pilot) {
+  color: #111214;
+}
+html[data-theme="light"] :is(.btn-outline, #offer .btn-outline, #contact .email) {
+  color: #111214 !important;
+  border-color: #111214 !important;
+}
+html[data-theme="light"] .home-page[data-preview-view="build"] [data-preview-for="build"] :is(.eyebrow, .hx-work-pretitle),
+html[data-theme="light"] .home-page[data-preview-view="teaching"] [data-preview-for="teaching"] :is(.eyebrow, .hx-work-pretitle, .teaching-kicker) {
+  color: #4A4D55 !important;
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme="light"] .home-page[data-preview-view="build"] [data-preview-for="build"] a:not(.button):not(.btn-cobalt),
+html[data-theme="light"] .home-page[data-preview-view="teaching"] [data-preview-for="teaching"] a:not(.button):not(.btn-cobalt) {
+  color: #111214 !important;
+}
+html[data-theme="light"] .home-page[data-preview-view="hiring"] .ed-hero-frame a:not(.button):not(.btn-cobalt),
+html[data-theme="light"] .home-page[data-preview-view="build"] .ed-hero-frame a:not(.button):not(.btn-cobalt),
+html[data-theme="light"] .home-page[data-preview-view="teaching"] .ed-hero-frame a:not(.button):not(.btn-cobalt),
+html[data-theme="light"] body.home-page main .ed-hero-frame a[href],
+html[data-theme="light"] body.home-page main .ed-hero-frame figcaption a[href] {
+  color: #ffe100 !important;
+  -webkit-text-fill-color: #ffe100 !important;
 }
 html[data-theme="light"] .home-page[data-preview-view="build"] #contact .email,
 html[data-theme="light"] .home-page[data-preview-view="build"] #offer .btn-outline {
@@ -1535,4 +1606,348 @@ html[data-theme="light"] .home-page[data-preview-view="build"] #offer .btn-outli
 html[data-theme="light"] .home-page[data-preview-view="build"] .hx-practice-grid li::before,
 html[data-theme="light"] .home-page[data-preview-view="build"] .hx-practice-grid li > span {
   color: #111214;
+}
+
+/* Dark hero frames stay charcoal, so their links and captions stay light. */
+html[data-theme="light"] .home-page .ed-hero-frame,
+html[data-theme="light"] .home-page .ed-hero-frame figcaption,
+html[data-theme="light"] .home-page .ed-hero-frame figcaption span {
+  color: #d2d3d8 !important;
+}
+html[data-theme="light"] .home-page .ed-hero-frame a,
+html[data-theme="light"] .home-page .ed-hero-frame figcaption a,
+html[data-theme="light"] main .ed-hero-frame a,
+html[data-theme="light"] .home-page[data-preview-view="build"] .ed-hero-frame a,
+html[data-theme="light"] .home-page[data-preview-view="teaching"] .ed-hero-frame a,
+html[data-theme="light"] .home-page[data-preview-view="hiring"] .ed-hero-frame a {
+  color: #ffe100 !important;
+}
+html[data-theme="light"] .rs-eval-banner a,
+html[data-theme="light"] .all-access-bundle-banner a,
+html[data-theme="light"] .advisory-checkout-section a {
+  color: #ffe100 !important;
+}
+
+/* Yellow controls always use ink text. */
+html[data-theme="dark"] :is(.button, .btn-cobalt, .tf-btn-primary, .case-chip-primary, .wi-preview-open, .js-razorpay, a.button),
+.case-cta-band .case-chip-primary,
+.case-cta-band .case-chip-primary span,
+.case-cta-band a,
+.case-cta-band a span {
+  color: #111214 !important;
+}
+html[data-theme="dark"] :is(.button, .btn-cobalt, .tf-btn-primary, .case-chip-primary, .wi-preview-open, .js-razorpay, a.button),
+.case-cta-band .case-chip-primary,
+.case-cta-band a {
+  background: #ffe100 !important;
+  border-color: #ffe100 !important;
+}
+
+/* Case result panels stay charcoal; keep their labels readable. */
+.case-layout .case-result,
+.case-layout .case-result p {
+  color: #f5f5f7 !important;
+}
+.case-layout .case-result .case-kicker {
+  color: #ffe100 !important;
+}
+
+/* Worksheets stay paper-white; keep ink on the sheet in both themes. */
+.sheet,
+.sheet :is(h1, h2, h3, p, li, label, span, td, th, strong) {
+  color: #111214 !important;
+}
+.sheet h2 span {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.sheet) {
+  background: #111214 !important;
+}
+html[data-theme="dark"] .sheet,
+html[data-theme="dark"] .sheet header {
+  background: #ffffff !important;
+}
+html[data-theme="dark"] .sheet :is(h1, h2, h3, p, li, label, td, th, strong) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .sheet a {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .toolbar {
+  background: #1b1d22 !important;
+  color: #f5f5f7 !important;
+}
+
+/* Decision Evaluator app surfaces. */
+html[data-theme="light"] body:has(#site-frame),
+html[data-theme="light"] body:has(.layout) {
+  background: #f7f7f8 !important;
+  color: #111214 !important;
+}
+html[data-theme="light"] body:has(.layout) :is(h1, h2, h3, p, label, button, a, summary, span, li, strong, .hint, .micro, .muted) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) {
+  background: #111214 !important;
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) :is(.panel, .result, header) {
+  background: #1b1d22 !important;
+  color: #f5f5f7 !important;
+  border-color: #2a2d34 !important;
+}
+html[data-theme="dark"] body:has(.layout) :is(h1, h2, h3, p, label, summary, span, li, strong, .hint, .micro, .muted) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body:has(.layout) :is(button, a.button) {
+  color: #111214 !important;
+}
+
+/* Tool forms and leftover white cards. */
+html[data-theme="dark"] .inner-page :is(label, legend, h2, h3, p, .tool-label, .tool-back-link) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .tool-upgrade,
+html[data-theme="dark"] .tool-upgrade :is(h3, p, span) {
+  background: #1b1d22 !important;
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .inner-page :is(input, textarea, select) {
+  background: #111214 !important;
+  color: #f5f5f7 !important;
+  border-color: #2a2d34 !important;
+}
+html[data-theme="light"] .inner-page :is(label, legend, .tool-label, .tool-back-link) {
+  color: #111214 !important;
+}
+html[data-theme="light"] .teaching-page .tg-tag,
+html[data-theme="light"] .tg-tag {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .tg-collage figcaption,
+html[data-theme="light"] .tg-page-visual figcaption {
+  color: #3d4450 !important;
+}
+.skip,
+a.skip,
+.skip-link,
+a.skip-link {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] .skip,
+html[data-theme="dark"] a.skip {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+.all-access-bundle-banner,
+.all-access-bundle-banner :is(h2, h3, p, span, strong) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .resources-page :is(.resource-card, .rp-card) :is(h2, h3, p, span, strong) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .resources-page :is(.resource-card, .rp-card, article) :is(h2, h3, p, span, strong, a) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .resources-page .all-access-bundle-banner,
+html[data-theme="dark"] .resources-page .all-access-bundle-banner,
+html[data-theme="light"] .all-access-bundle-banner *,
+html[data-theme="dark"] .all-access-bundle-banner *,
+html[data-theme="light"] .resources-page .all-access-bundle-banner *,
+html[data-theme="dark"] .resources-page .all-access-bundle-banner * {
+  color: #111214 !important;
+}
+html[data-theme="light"] .all-access-bundle-banner,
+html[data-theme="dark"] .all-access-bundle-banner {
+  background: #ffe100 !important;
+}
+
+/* Decision Evaluator landing: dark bands keep light text; paper bands keep ink. */
+html[data-theme="light"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link),
+html[data-theme="dark"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link),
+html[data-theme="light"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link) *,
+html[data-theme="dark"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link) * {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial :is(h2, h3, p, span, li, strong) {
+  color: #111214;
+}
+html[data-theme="light"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link) :is(h1, h2, h3, p, a, span, li, strong, small) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer) {
+  background: #111214 !important;
+}
+html[data-theme="light"] body.editorial .button.sun,
+html[data-theme="dark"] body.editorial .button.sun,
+html[data-theme="light"] body.editorial .button.sun *,
+html[data-theme="dark"] body.editorial .button.sun * {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body.editorial {
+  background: #111214 !important;
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body.editorial :is(.section, .site-header, main) {
+  background: #111214 !important;
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body.editorial :is(h1, h2, h3, p, a, span, li, strong, small, .lede, .eyebrow) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body.editorial .button.sun,
+html[data-theme="light"] body.editorial .button.sun,
+html[data-theme="dark"] body.editorial .button.ghost-dark,
+html[data-theme="light"] body.editorial a.button {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial a.button,
+html[data-theme="dark"] body.editorial a.button {
+  background: #ffe100 !important;
+}
+html[data-theme="light"] body.editorial .section :is(h2, h3, p, li, strong) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body.editorial .section {
+  background: #f6f4ee !important;
+}
+html[data-theme="dark"] body.editorial .section :is(h2, h3, p, li, strong, span) {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial .section :is(h2, h3, p, li, strong, span, small),
+html[data-theme="dark"] body.editorial .section :is(h2, h3, p, li, strong, span, small) {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial .stage-tag,
+html[data-theme="dark"] body.editorial .stage-tag,
+html[data-theme="light"] body.editorial .stage-tag *,
+html[data-theme="dark"] body.editorial .stage-tag * {
+  color: #111214 !important;
+}
+body.editorial .skip-link,
+body.editorial a.skip-link,
+html[data-theme="dark"] body.editorial .skip-link {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+
+/* Evaluator app controls on dark fills. */
+html[data-theme="light"] body:has(.layout) button,
+html[data-theme="dark"] body:has(.layout) button,
+html[data-theme="light"] body:has(.layout) a,
+html[data-theme="dark"] body:has(.layout) a {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body:has(.layout) :is(.steps, .rating-chips, .panel, .result) :is(button, a, span, p, label, h2, h3) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body[data-dock-default="feedback"] :is(label, span, p, a, button) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] body[data-dock-default="feedback"] button {
+  background: #ffe100 !important;
+  color: #111214 !important;
+}
+
+/* Resource prices and yellow banners. */
+html[data-theme="dark"] .resources-page :is(.price, .rp-price, .bundle-price, strong, .resource-card *) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .resources-page a[href*="ai-readiness"],
+html[data-theme="dark"] .resources-page a[href*="ai-readiness"] {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+
+/* Final contrast pass for leftover case, resource, and evaluator surfaces. */
+.case-cta-band .case-chip-primary,
+.case-cta-band a.case-chip-primary,
+.case-cta-band .case-chip-primary span {
+  background: #ffe100 !important;
+  color: #111214 !important;
+}
+html[data-theme="dark"] .case-layout :is(.case-gallery, .case-seq, .case-result, article, figure, li) {
+  background: #1b1d22 !important;
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .case-layout :is(h2, h3, p, li, figcaption, span, strong) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] .case-layout .case-tab-btn,
+html[data-theme="dark"] .case-layout .case-tab-btn.active {
+  color: #111214 !important;
+  background: #ffe100 !important;
+}
+html[data-theme="dark"] .resources-page :is(.paid, .free, .badge, .price, .rp-price) ,
+html[data-theme="dark"] .resources-page :is(.resource-card, article) :is(span, strong, p, h2, h3) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] .resources-page :is(.resource-card, article) :is(span, strong, p) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .case-study li {
+  color: #f5f5f7 !important;
+}
+
+/* Paper sections on the evaluator landing stay ink; dark bands stay light. */
+html[data-theme="light"] body.editorial .section,
+html[data-theme="light"] body.editorial .section *,
+html[data-theme="dark"] body.editorial .section,
+html[data-theme="dark"] body.editorial .section * {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link),
+html[data-theme="dark"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link),
+html[data-theme="light"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link) *,
+html[data-theme="dark"] body.editorial :is(.hero, .proof, .metrics, .plans-bg, .cta, .site-footer, .next-link) * {
+  color: #f5f5f7 !important;
+}
+html[data-theme="light"] body.editorial :is(.button.sun, .stage-tag, .stage-tag *),
+html[data-theme="dark"] body.editorial :is(.button.sun, .stage-tag, .stage-tag *) {
+  color: #111214 !important;
+}
+html[data-theme="dark"] .sheet h1,
+html[data-theme="dark"] .sheet p,
+html[data-theme="dark"] .sheet header,
+html[data-theme="dark"] .sheet header * {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial .hero .example,
+html[data-theme="dark"] body.editorial .hero .example,
+html[data-theme="light"] body.editorial .hero .example *,
+html[data-theme="dark"] body.editorial .hero .example *,
+html[data-theme="light"] body.editorial .hero-frame .example,
+html[data-theme="dark"] body.editorial .hero-frame .example,
+html[data-theme="light"] body.editorial .hero-frame .example *,
+html[data-theme="dark"] body.editorial .hero-frame .example * {
+  color: #111214 !important;
+}
+html[data-theme="light"] body.editorial .hero .example,
+html[data-theme="dark"] body.editorial .hero .example {
+  background: #ffffff !important;
+}
+html[data-theme="light"] body.editorial .hero :not(.example):not(.example *),
+html[data-theme="dark"] body.editorial .hero :not(.example):not(.example *),
+html[data-theme="light"] body.editorial :is(.proof, .metrics, .plans-bg, .cta, .site-footer) *,
+html[data-theme="dark"] body.editorial :is(.proof, .metrics, .plans-bg, .cta, .site-footer) * {
+  color: #f5f5f7 !important;
+}
+
+/* Feedback and other light evaluator documents. */
+html[data-theme="dark"] body[data-dock-default="feedback"],
+html[data-theme="dark"] body[data-dock-page] {
+  background: #111214 !important;
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body[data-dock-default="feedback"] :is(h1, h2, h3, p, a, li, label, span, legend, button) {
+  color: #f5f5f7 !important;
+}
+html[data-theme="dark"] body[data-dock-default="feedback"] :is(.fb-form, header, .table-wrap) {
+  background: #1b1d22 !important;
+  color: #f5f5f7 !important;
+  border-color: #2a2d34 !important;
+}
+html[data-theme="light"] body[data-dock-default="feedback"] :is(h1, h2, h3, p, a, li, label, span, legend) {
+  color: #111214 !important;
 }

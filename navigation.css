@@ -1,7 +1,7 @@
 .panel-navigation .header{justify-content:space-between;gap:20px}
 .panel-navigation .header>.button{margin-left:auto;display:inline-flex}
-.panel-navigation .header .menu{display:inline-flex;align-items:center;justify-content:center;min-width:104px;min-height:44px;padding:10px 24px;background:#0022cb;color:white;border-radius:99px;border:0;font-size:14px;font-weight:600}
-.side-panel{position:fixed;inset:16px 16px 16px auto;margin:0;width:min(460px,calc(100% - 32px));height:calc(100dvh - 32px);max-height:none;max-width:none;padding:32px;border:0;border-radius:28px;background:#0022cb;color:#fff;overflow:auto;box-shadow:0 24px 70px #0a1a3330;z-index:200}
+.panel-navigation .header .menu{display:inline-flex;align-items:center;justify-content:center;min-width:104px;min-height:44px;padding:10px 24px;background:#111214;color:white;border-radius:99px;border:0;font-size:14px;font-weight:600}
+.side-panel{position:fixed;inset:16px 16px 16px auto;margin:0;width:min(460px,calc(100% - 32px));height:calc(100dvh - 32px);max-height:none;max-width:none;padding:32px;border:0;border-radius:28px;background:#111214;color:#fff;overflow:auto;box-shadow:0 24px 70px #0a1a3330;z-index:200}
 .side-panel::backdrop{background:#0a1a3324;backdrop-filter:blur(3px)}
 .side-panel[open]{display:flex;flex-direction:column;animation:panel-expand .48s cubic-bezier(.22,1,.36,1) both}
 .panel-close{align-self:flex-end;background:#0a1a33;color:#fff;border:0;border-radius:99px;min-height:44px;padding:10px 22px;font-size:13px;cursor:pointer}
@@ -17,7 +17,7 @@
 @media(prefers-reduced-motion:reduce){.side-panel[open],.side-panel nav a{animation:none}.side-panel nav a{transition:none}}
 
 .header .inline-navigation { display:none; }
-.panel-navigation .header .menu { background:#fff; color:#0022cb; border:1px solid #a4afca; }
+.panel-navigation .header .menu { background:#fff; color:#111214; border:1px solid #a4afca; }
 @media (min-width:850px) {
   .panel-navigation .header .menu { display:none; }
   .header .inline-navigation { display:flex; align-items:center; gap:clamp(12px,2vw,28px); }

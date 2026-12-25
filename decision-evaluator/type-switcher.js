@@ -12,7 +12,7 @@
     try{
       var q=new URLSearchParams(location.search).get('type');
       if(q&&OK.test(q)) return q;
-      var s=localStorage.getItem(KEY);
+      var s=null; try{s=localStorage.getItem(KEY)}catch(e){}
       if(s&&OK.test(s)) return s;
     }catch(e){}
     return 'a';

@@ -61,7 +61,7 @@ test('new work UI keeps studio type, tokens, cursor, and reduced motion', () => 
   assert.match(css, /border-radius:\s*14px/);
   assert.match(css, /#536173/);
   assert.match(css, /#A9AEB8/);
-  assert.match(css, /#0022cb/);
+  assert.match(css, /#111214/);
   assert.match(css, /#0a1a33/);
   assert.doesNotMatch(bundle, /cursor:\s*none/);
   assert.doesNotMatch(bundle, /Fragment Mono/);

@@ -13,8 +13,8 @@
 .case-study figcaption { margin-top:8px; }
 .case-study img { display:block; width:auto; max-width:100%; height:auto; border-radius:12px; }
 .case-image { display:block; max-width:100%; margin-block:12px; }
-.case-study a { color:#0022cb; text-decoration:underline; text-underline-offset:3px; }
-.case-study a:focus-visible { outline:3px solid #0022cb; outline-offset:4px; }
+.case-study a { color:#111214; text-decoration:underline; text-underline-offset:3px; }
+.case-study a:focus-visible { outline:3px solid #111214; outline-offset:4px; }
 .case-index { display:grid; gap:16px; list-style:none; padding:0; }
 .case-study video { display:block; width:100%; max-width:100%; height:auto; border-radius:12px; }
 
@@ -29,8 +29,8 @@
   user-select:none; pointer-events:none;
 }
 .case-arc-controls { display:flex; gap:14px; justify-content:center; align-items:center; }
-.case-arc-controls button { width:44px; min-height:44px; border-radius:50%; border:1px solid #aebce0; background:white; color:#0022cb; font:inherit; cursor:pointer; }
-.case-arc-controls button:focus-visible { outline:3px solid #0022cb; outline-offset:3px; }
+.case-arc-controls button { width:44px; min-height:44px; border-radius:50%; border:1px solid #aebce0; background:white; color:#111214; font:inherit; cursor:pointer; }
+.case-arc-controls button:focus-visible { outline:3px solid #111214; outline-offset:3px; }
 .case-arc-caption { margin:12px auto; }
 @media(prefers-reduced-motion:reduce) { .case-arc-stage img { transition:none; } }
 html:has(#motion-toggle[aria-pressed="true"]) .case-arc-stage img { transition:none; }
@@ -63,12 +63,12 @@ html:has(#motion-toggle[aria-pressed="true"]) .case-arc-stage img { transition:n
   transition: all 0.2s ease;
 }
 .case-tab-btn:hover {
-  color: #0022cb;
+  color: #111214;
 }
 .case-tab-btn.active {
-  color: #0022cb;
+  color: #111214;
   background: #ffffff;
-  border-bottom-color: #0022cb;
+  border-bottom-color: #111214;
   font-weight: 700;
 }
 .case-tab-pane {
@@ -108,7 +108,7 @@ html:has(#motion-toggle[aria-pressed="true"]) .case-arc-stage img { transition:n
   display: inline-block;
   padding: 4px 10px;
   background: #eef2ff;
-  color: #0022cb;
+  color: #111214;
   border-radius: 6px;
   font-size: 11px;
   font-weight: 700;

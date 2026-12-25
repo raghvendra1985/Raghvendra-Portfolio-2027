@@ -1,6 +1,6 @@
 /* Corner dock: fixed bottom-right quick actions + menu (Realevate-style).
    Shared by index, feedback, privacy and ten-heuristic-evaluation. Markup is injected by dock.js. */
-:root{--dock-ease:cubic-bezier(.4,.3,0,.99);--dock-r:16px;--dock-b:28px;--dock-navy:#101633;--dock-blue:#0022cb;--dock-sun:#eed200}
+:root{--dock-ease:cubic-bezier(.4,.3,0,.99);--dock-r:16px;--dock-b:28px;--dock-navy:#101633;--dock-blue:#111214;--dock-sun:#eed200}
 @media(min-width:768px){:root{--dock-r:24px}}
 .dock-scrolled{--dock-b:16px}
 

@@ -1,7 +1,7 @@
 /* Direction nav: scroll-linked bar, section rail, grow menus, compact pills.
    Dark colours come from the charcoal tokens in dark-mode.css (--ink, --white,
    --border, --cobalt, --muted). This file only adds the menu motion tokens. */
-@import url("/basement-chrome.css?v=audit-v8");
+@import url("/basement-chrome.css?v=audit-v9");
 
 :root {
   --logo-name: #F5F5F7;
@@ -61,7 +61,7 @@ body.is-menu-open .hn-bar.dn-bar {
 .hn-nav .dn-drop-btn:hover,
 .hn-nav .dn-drop-btn[aria-expanded="true"],
 .hn-nav .dn-drop-btn.active {
-  color: var(--cobalt, #0022cb);
+  color: var(--cobalt, #111214);
   background: var(--cobalt-tint, #f4f6fc);
 }
 .hn-nav .dn-drop-btn[aria-expanded="true"] {
@@ -147,7 +147,7 @@ a.dn-30s { color: var(--dn-offwhite); text-decoration: none; }
 }
 html[data-theme="light"] {
   --logo-name: #111214;
-  --logo-blue: #0022CB;
+  --logo-blue: #111214;
   --logo-diamond: #D4A000;
   --logo-thrive: #9A6F00;
 }
@@ -372,8 +372,8 @@ html[data-theme="light"] {
 .dn-chooser a.dn-pick:hover,
 .dn-chooser a.dn-pick:focus-visible,
 .dn-chooser a.dn-pick.is-preview {
-  border-color: var(--cobalt, #0022cb);
-  background: color-mix(in srgb, var(--cobalt, #0022cb) 14%, transparent);
+  border-color: var(--cobalt, #111214);
+  background: color-mix(in srgb, var(--cobalt, #111214) 14%, transparent);
   box-shadow: inset 0 -3px #eed200;
 }
 @media (max-width: 520px) {
@@ -429,7 +429,7 @@ html[data-theme="light"] {
 }
 .dn-grow-list a:hover,
 .dn-acc-panel a:hover {
-  background: color-mix(in srgb, var(--cobalt, #0022cb) 14%, transparent);
+  background: color-mix(in srgb, var(--cobalt, #111214) 14%, transparent);
 }
 .dn-all {
   font-family: var(--font-display, "Space Grotesk", sans-serif) !important;
@@ -464,7 +464,7 @@ html[data-theme="light"] {
   cursor: pointer;
 }
 .dn-row:hover,
-.dn-acc-btn:hover { border-color: var(--cobalt, #0022cb); }
+.dn-acc-btn:hover { border-color: var(--cobalt, #111214); }
 .dn-acc-btn .dn-chevron {
   width: 8px;
   height: 8px;
@@ -479,7 +479,7 @@ html[data-theme="light"] {
   justify-content: center;
   margin-top: 8px;
   border: 0;
-  background: #0022cb;
+  background: #111214;
   color: #fff;
 }
 .dn-recruiter-cta:hover { background: #001a9e; }

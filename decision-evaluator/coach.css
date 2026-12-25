@@ -5,7 +5,7 @@
   position:fixed;
   box-sizing:border-box;
   border-radius:16px;
-  box-shadow:0 0 0 3px #ffe100, 0 0 0 10px #0022cb33;
+  box-shadow:0 0 0 3px #ffe100, 0 0 0 10px #11121433;
   pointer-events:none;
   z-index:71;
 }
@@ -16,14 +16,14 @@
   width:min(22.5rem, calc(100% - 24px));
   background:#fff;
   color:#0a1a33;
-  border:2px solid #0022cb;
+  border:2px solid #111214;
   border-radius:16px;
   padding:16px 16px 14px;
   box-shadow:6px 10px 0 #ffe100, 0 16px 32px #0a1a3320;
   font-family:var(--f-sans), Inter, system-ui, sans-serif;
 }
 .coach-tip:focus{outline:none}
-.coach-tip:focus-visible{outline:3px solid #0022cb;outline-offset:3px}
+.coach-tip:focus-visible{outline:3px solid #111214;outline-offset:3px}
 .coach-count{
   margin:0 0 6px;
   font-family:var(--f-wide), "Space Grotesk", system-ui, sans-serif;
@@ -31,7 +31,7 @@
   font-weight:700;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:#0022cb;
+  color:#111214;
 }
 .coach-title{
   margin:0 0 6px;
@@ -59,7 +59,7 @@
 .coach-skip{
   background:none;
   border:0;
-  color:#0022cb;
+  color:#111214;
   font-weight:650;
   text-decoration:underline;
   text-underline-offset:4px;
@@ -68,13 +68,13 @@
 .coach-skip:hover,.coach-skip:focus-visible{color:#0a1a33}
 .coach-next{
   margin-left:auto;
-  background:#0022cb;
-  border:1px solid #0022cb;
+  background:#111214;
+  border:1px solid #111214;
   color:#fff;
   font-weight:700;
 }
 .coach-next:hover,.coach-next:focus-visible{background:#0a1a33;border-color:#0a1a33}
-.coach-skip:focus-visible,.coach-next:focus-visible{outline:3px solid #0022cb;outline-offset:3px}
+.coach-skip:focus-visible,.coach-next:focus-visible{outline:3px solid #111214;outline-offset:3px}
 @media(max-width:640px){
   .coach-tip{width:calc(100% - 24px)}
   .coach-spot{border-radius:12px}

@@ -167,7 +167,7 @@ test('the home page includes the coach files and nothing else owns the storage k
   const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
   assert.match(html, /href="\/coach\.css"/);
   assert.match(html, /src="\/coach\.js"/);
-  assert.match(html, /src="\/direction-nav\.js\?v=audit-v8"/);
+  assert.match(html, /src="\/direction-nav\.js\?v=audit-v9"/);
   const nav = fs.readFileSync(__dirname + '/direction-nav.js', 'utf8');
   assert.match(nav, /setAttribute\('data-coach-anchor', 'menu'\)/);
   const css = fs.readFileSync(__dirname + '/coach.css', 'utf8');
