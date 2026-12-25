@@ -8,7 +8,7 @@ test('approved tool posters are wired on the hub and matching tool pages',()=>{
   assert.match(hub,/property="og:image" content="https:\/\/www\.raghvendrasingh\.com\/assets\/covers\/tools\/tools-hub\.png"/);
   assert.match(hub,/name="twitter:image" content="https:\/\/www\.raghvendrasingh\.com\/assets\/covers\/tools\/tools-hub\.png"/);
   assert.match(hub,/src="\/assets\/covers\/tools\/tools-hub\.png"/);
-  const posters=['portfolio-roast','jury-me','crit-card','design-entrance-simulator','ai-readiness-scorecard','decision-evaluator'];
+  const posters=['portfolio-roast','jury-me','crit-card','design-entrance-simulator','ai-readiness-scorecard','decision-evaluator','brief-me'];
   for(const slug of posters){
     assert.equal(fs.existsSync(__dirname+'/assets/covers/tools/'+slug+'.png'),true,slug);
     assert.match(hub,new RegExp('src="/assets/covers/tools/'+slug+'\\.png"[^>]*alt="[^"]+"'));
