@@ -5,7 +5,7 @@
   Pilot duration, GST note, payment terms, and the international-checkout note are listed once, with the price, before the buy button.
 -->
 <html lang="en" data-type="a">
-<head>
+<head><script>try{document.documentElement.dataset.theme=localStorage.getItem("rs_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>(function(){try{var k='et-type-preview',ok=/^(current|a|b|c)$/,q=new URLSearchParams(location.search).get('type'),s=null;try{s=localStorage.getItem(k)}catch(e){}var t=q&&ok.test(q)?q:(s&&ok.test(s)?s:'a');document.documentElement.setAttribute('data-type',t);if(q&&ok.test(q))try{localStorage.setItem(k,q)}catch(e){}}catch(e){document.documentElement.setAttribute('data-type','a')}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -89,7 +89,7 @@
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{--blue:#0022cb;--blue-2:#1636e0;--navy:#101633;--navy-2:#18214a;--sun:#eed200;--sun-soft:#fff3a6;--ink:#1d1d1f;--muted:#535c70;--border:#dfe3f1;--paper:#f5f7ff;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+:root{--blue:#111214;--blue-2:#1636e0;--navy:#101633;--navy-2:#18214a;--sun:#eed200;--sun-soft:#fff3a6;--ink:#1d1d1f;--muted:#535c70;--border:#dfe3f1;--paper:#f5f7ff;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
 *{box-sizing:border-box}body{margin:0}img{max-width:100%}
 a{color:var(--blue);text-underline-offset:4px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -105,7 +105,7 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
 .section-head.center{margin-inline:auto;text-align:center}
 .section-head.center .lede{margin-inline:auto}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font:inherit;font-weight:720;text-decoration:none;border:1px solid var(--border);color:var(--ink);background:#fff;cursor:pointer}
-.button:hover{box-shadow:0 0 0 3px #0022cb30}
+.button:hover{box-shadow:0 0 0 3px #11121430}
 .button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .button.sun{background:var(--sun);border-color:var(--sun);color:#151a2b}
 .button.ghost-dark{background:transparent;color:#fff;border-color:#8f9ac0}
@@ -237,7 +237,7 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
 .plans-bg{background:var(--paper);border-block:1px solid var(--border)}
 .plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:960px;margin-inline:auto}
 .plan-card{position:relative;background:#fff;border:1px solid var(--border);border-radius:20px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;min-width:0}
-.plan-card.team{border:2px solid var(--blue);box-shadow:0 18px 40px #0022cb1f}
+.plan-card.team{border:2px solid var(--blue);box-shadow:0 18px 40px #1112141f}
 .badge{position:absolute;top:-13px;left:24px;background:var(--sun);color:#151a2b;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:100px}
 .plan-for{color:var(--muted);margin-bottom:14px}
 .plan-price{font-size:2.3rem;font-weight:800;letter-spacing:-.04em;margin:0 0 4px;line-height:1.1}
@@ -315,7 +315,7 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
 .skip-link{min-height:44px;display:inline-flex;align-items:center}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
-<link rel="stylesheet" href="visual-language.css">
+<link rel="stylesheet" href="/tokens.css?v=audit-v10"><link rel="stylesheet" href="visual-language.css">
 <link rel="stylesheet" href="dock.css">
 <link rel="preload" href="fonts/space-grotesk-latin-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-normal-100900.woff2" as="font" type="font/woff2" crossorigin>
@@ -328,6 +328,7 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
 <script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script src="/tracking.js" defer></script>
+<link rel="stylesheet" href="/audit-v8.css?v=audit-v10">
 </head>
 <body data-dock-page="index" class="editorial">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -797,5 +798,6 @@ h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:6px}
   });
 })();
 </script>
+<script src="/audit-v8.js?v=audit-v10" defer></script>
 </body>
 </html>

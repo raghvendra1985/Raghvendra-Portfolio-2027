@@ -1,6 +1,6 @@
 /* Landing page editorial layer (Realevate-inspired top 10). Loaded after the inline base styles, visual-language.css and dock.css.
-   Palette: ink #101633 · paper #F6F4EE · blue #0022cb (pricing + next band) · muted #5A6080 · mist #DDE3FF · sun #eed200 (fills only). */
-.editorial{--ink:#101633;--navy:#101633;--muted:#5A6080;--paper:#F6F4EE;--border:#10163324;--blue:#0022cb}
+   Palette: ink #101633 · paper #F6F4EE · blue #111214 (pricing + next band) · muted #5A6080 · mist #DDE3FF · sun #eed200 (fills only). */
+.editorial{--ink:#101633;--navy:#101633;--muted:#5A6080;--paper:#F6F4EE;--border:#10163324;--blue:#111214}
 html:has(body.editorial){background:var(--c-paper)}
 body.editorial{font-family:var(--f-sans);font-size:var(--type-body,1.0625rem);line-height:var(--type-leading,1.6);color:var(--c-ink);background:var(--c-paper);-webkit-font-smoothing:antialiased}
 .editorial .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -204,7 +204,7 @@ body.editorial{font-family:var(--f-sans);font-size:var(--type-body,1.0625rem);li
 .quote-sticky{
   --call-ink:#0a1a33;
   --call-body:#1d1d1f;
-  --call-blue:#0022cb;
+  --call-blue:#111214;
   --call-yellow:#ffe100;
   position:relative;
   background:var(--call-yellow);
@@ -428,7 +428,7 @@ body.editorial{font-family:var(--f-sans);font-size:var(--type-body,1.0625rem);li
   scroll-margin-top:84px;
   --call-ink:#0a1a33;
   --call-body:#1d1d1f;
-  --call-blue:#0022cb;
+  --call-blue:#111214;
   --call-yellow:#ffe100;
   background:var(--c-paper,#F6F4EE);
   color:var(--call-ink);
@@ -493,7 +493,7 @@ body.editorial{font-family:var(--f-sans);font-size:var(--type-body,1.0625rem);li
   border-color:var(--call-blue);
   transform:rotate(1.4deg);
   margin-top:clamp(32px,8vw,96px);
-  box-shadow:8px 10px 0 #0022cb14;
+  box-shadow:8px 10px 0 #11121414;
 }
 .cast-sticker{
   display:inline-block;

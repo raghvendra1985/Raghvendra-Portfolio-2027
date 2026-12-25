@@ -26,7 +26,7 @@ test('navbar lockup keeps the official geometry and theme fills', () => {
   assert.match(css, /--logo-blue: #4B83FF/);
   assert.match(css, /--logo-thrive: #FFE100/);
   assert.match(css, /html\[data-theme="light"\]/);
-  assert.match(css, /--logo-blue: #0022CB/);
+  assert.match(css, /--logo-blue: #111214/);
   assert.match(css, /--logo-thrive: #9A6F00/);
   assert.match(css, /--logo-diamond: #D4A000/);
 });

@@ -148,7 +148,7 @@
     if (!actions.querySelector('.bs-status')) {
       var status = document.createElement('p');
       status.className = 'bs-status';
-      status.innerHTML = '<span class="bs-status-dot" aria-hidden="true"></span><span>Open to Roles</span>';
+      status.innerHTML = '<span>Open to roles</span>';
       actions.insertBefore(status, actions.firstChild);
     }
     if (!actions.querySelector('.bs-contact')) {
@@ -203,7 +203,8 @@
 
   function mountMode() {
     var dock = document.querySelector('.home-page .ed-paths');
-    if (dock && dock.parentElement !== document.body) document.body.appendChild(dock);
+    var hero = document.querySelector('.home-page .hx-hero');
+    if (dock && hero && dock.previousElementSibling !== hero) hero.insertAdjacentElement('afterend', dock);
     var track = document.querySelector('.preview-paths');
     if (!track) return;
     track.classList.add('bs-mode-track');

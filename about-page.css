@@ -1,5 +1,5 @@
 /* About page: quiet chapter/card system aligned with home + services. Page-scoped. */
-.about-page{--a-blue:#0022cb;--a-ink:#0b1430;--a-muted:#536173;--a-line:#dce3ef;--a-tint:#f4f6fc}
+.about-page{--a-blue:#111214;--a-ink:#0b1430;--a-muted:#536173;--a-line:#dce3ef;--a-tint:#f4f6fc}
 .about-page .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .about-page main .eyebrow{color:var(--a-blue);font-size:.78rem;letter-spacing:.12em;font-weight:700}
 .about-page main h2 span,.about-page main h1 span{color:var(--a-muted)}

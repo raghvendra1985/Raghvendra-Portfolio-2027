@@ -10,7 +10,7 @@
 .offer-card{border:1px solid #d6deec;border-radius:24px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:12px;min-width:0}
 .offer-card h3{font-size:26px}
 .offer-card p{margin:0;color:#536173;line-height:1.55}
-.offer-price{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0022cb}
+.offer-price{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#111214}
 .offer-card .text-link{margin-top:auto}
 @media(max-width:850px){.offer-grid{grid-template-columns:1fr}.role-strip .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.role-strip,.offer-card{transition:none}}
