@@ -40,6 +40,7 @@
     const empty = root.querySelector('[data-testimonial-empty]');
     const filters = root.querySelector('[data-testimonial-filters]');
     if (!grid) return;
+    root.hidden = true;
     let testimonials = [];
     try {
       const response = await fetch('/api/teaching-testimonials');
@@ -90,6 +91,7 @@
       }
     }
     render();
+    root.hidden = testimonials.length === 0;
   }
 
   document.querySelectorAll('[data-teaching-testimonials]').forEach(load);

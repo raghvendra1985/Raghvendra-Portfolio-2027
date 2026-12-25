@@ -435,6 +435,19 @@ html[data-theme="dark"] .wi-kicker {
   color: #E4E9FA;
 }
 
+html[data-theme="dark"] .wi-group-head h2 {
+  color: #F5F7FF;
+}
+
+html[data-theme="dark"] .wi-group-lede {
+  color: #C5CAD6;
+}
+
+html[data-theme="dark"] .role-strip-note,
+html[data-theme="dark"] .hx-drawer-avail-note {
+  color: #C5CAD6;
+}
+
 html[data-theme="dark"] :is(
   .resources-page .guide-action,
   .learning-page main .text-link,

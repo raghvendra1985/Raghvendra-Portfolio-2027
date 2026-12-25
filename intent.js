@@ -83,7 +83,7 @@
     const page = pageKey(path);
     if (!page || !isAudience(intent)) return null;
     if (intent === 'recruiter') {
-      return { label: 'Download CV', href: '/cv.pdf', hero: 'Open to remote Staff/Principal Product Designer roles.' };
+      return { label: 'Download CV', href: '/cv.pdf', hero: 'Based in India (IST / UTC+5:30). Open to global remote Lead, Staff & Principal Product Designer roles.' };
     }
     if (intent === 'client') {
       return {
