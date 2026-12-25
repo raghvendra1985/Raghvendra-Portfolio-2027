@@ -596,6 +596,13 @@
       sync();
     });
 
+    if (!doc.querySelector('script[src*="/basement-chrome.js"]')) {
+      var chrome = doc.createElement('script');
+      chrome.src = '/basement-chrome.js';
+      chrome.defer = true;
+      doc.head.appendChild(chrome);
+    }
+
     triggers.forEach(function (pair) {
       pair.trigger.addEventListener('click', function () {
         clearHover(pair);

@@ -98,6 +98,8 @@ document.addEventListener("DOMContentLoaded",function(){var dark=document.docume
 
 <link rel="stylesheet" href="/home-v8-review.css?v=path-selector-1"><script src="/home-v8-review.js?v=editorial-2" defer></script>
 <script src="/direction-nav.js" defer></script>
+<script src="/grid-pulse.js" defer></script>
+<script src="/basement-chrome.js" defer></script>
 <script src="/coach.js" defer></script>
 <script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
@@ -173,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       tools.dataset.rqLabeled = 'true';
     }
+    if (bar.classList.contains('bs-bar')) return;
     if (compact.matches) {
       if (nav.parentElement !== panel) panel.prepend(nav);
       if (tools && tools.parentElement !== panel) panel.append(tools);
@@ -481,6 +484,24 @@ document.addEventListener('DOMContentLoaded', () => {
         <figcaption><span>NYE Money · RapiPay</span><a href="/work/nye-team/">View case ↗</a></figcaption>
       </figure>
       </div>
+      <div class="ed-paths">
+      <p class="path-prompt" id="path-prompt">What brings you here?</p>
+      <div class="bs-mode">
+      <div class="preview-paths bs-mode-track" role="tablist" aria-labelledby="path-prompt">
+        <span class="bs-mode-thumb" aria-hidden="true"></span>
+        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="directory-index" aria-hidden="true">01</span><span class="path-title">Hiring</span><span class="path-description">Case studies, CV and recruiter briefing</span></button>
+        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">02</span><span class="path-title">Product Build</span><span class="path-description">Audits, prototypes and redesigns</span></button>
+        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">03</span><span class="path-title">Teaching</span><span class="path-description">Workshops and design modules</span></button>
+      </div>
+      <p class="bs-mode-sub" id="bs-mode-sub">Case studies, CV and recruiter briefing</p>
+      </div>
+      <nav class="ed-intent-nav" aria-label="Continue by intent">
+        <a href="/work/?for=recruiter">Hiring: selected work</a>
+        <a href="/services/?for=client">Client: services</a>
+        <a href="/?for=student#teaching">Student: teaching</a>
+        <a href="#work" data-intent="browsing">Keep browsing</a>
+      </nav>
+      </div>
       </div>
   </section>
 
@@ -496,21 +517,6 @@ document.addEventListener('DOMContentLoaded', () => {
       </ul>
     </div>
   </section>
-
-  <div class="ed-paths hx-wrap">
-      <p class="path-prompt" id="path-prompt">What brings you here?</p>
-      <div class="preview-paths" role="group" aria-labelledby="path-prompt">
-        <button type="button" data-preview-path="hiring" aria-pressed="true" class="btn-cobalt"><span class="directory-index" aria-hidden="true">01</span><span class="path-title">Hiring</span><span class="path-description">Case studies, CV and recruiter briefing</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-        <button type="button" data-preview-path="build" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">02</span><span class="path-title">Product Build</span><span class="path-description">Audits, prototypes and redesigns</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-        <button type="button" data-preview-path="teaching" aria-pressed="false" class="btn-outline"><span class="directory-index" aria-hidden="true">03</span><span class="path-title">Teaching</span><span class="path-description">Workshops and design modules</span><span class="path-icon"><svg class="path-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg><svg class="path-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></button>
-      </div>
-      <nav class="ed-intent-nav" aria-label="Continue by intent">
-        <a href="/work/?for=recruiter">Hiring: selected work</a>
-        <a href="/services/?for=client">Client: services</a>
-        <a href="/?for=student#teaching">Student: teaching</a>
-        <a href="#work" data-intent="browsing">Keep browsing</a>
-      </nav>
-  </div>
 
   <div class="ch" data-ch data-chapter="work" data-preview-for="hiring"><div class="ch-pin"><p class="ch-card">01 · The work</p></div></div>
   <section id="work" class="hx-work" aria-labelledby="work-title" data-preview-for="hiring">

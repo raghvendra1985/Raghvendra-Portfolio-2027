@@ -30,6 +30,10 @@ html[data-theme="light"] .home-page {
   color: var(--ed-ink);
 }
 
+.home-page .hx-hero {
+  background: transparent;
+}
+
 .home-page .hx-wrap {
   width: var(--ed-wrap);
   max-width: none;

@@ -6,7 +6,7 @@
  */
 (function() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function initGridPulse(container) {
     if (!container || container.__gridPulseInit) return;
@@ -16,7 +16,7 @@
     const wrap = document.createElement('div');
     wrap.className = 'grid-pulse-wrap';
     wrap.setAttribute('aria-hidden', 'true');
-    wrap.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;mask-image:linear-gradient(to bottom, #000 88%, transparent);-webkit-mask-image:linear-gradient(to bottom, #000 88%, transparent);';
+    wrap.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;mask-image:linear-gradient(to bottom, #000 70%, transparent 100%);-webkit-mask-image:linear-gradient(to bottom, #000 70%, transparent 100%);';
 
     const canvas = document.createElement('canvas');
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
@@ -48,9 +48,9 @@
     const reach = 2.6;
     const ambient = 2;
     const maxLit = 180;
-    const FAINT = 0.15;
+    const FAINT = 0.04;
     const FADE = 2.2;
-    const PAD = 6;
+    const PAD = 14;
     const FADE_IN = 160;
     const FADE_OUT = 750;
 
@@ -129,7 +129,8 @@
       ctx.clearRect(0, 0, width, height);
 
       // Draw subtle grid lines
-      ctx.strokeStyle = 'rgba(255, 225, 0, 0.07)';
+      const light = document.documentElement.dataset.theme === 'light';
+      ctx.strokeStyle = light ? 'rgba(122, 92, 0, 0.07)' : 'rgba(255, 225, 0, 0.06)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x <= width; x += cell) {
@@ -252,6 +253,11 @@
     }
 
     measure();
+    if (reduceMotion) {
+      cells.clear();
+      draw(performance.now());
+      return;
+    }
     if (document.fonts?.ready) {
       document.fonts.ready.then(measureText).catch(() => {});
     }
