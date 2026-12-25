@@ -1200,35 +1200,50 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] {
 }
 
 .tg-hero h2,
-.teaching-band h2 {
+.teaching-band h2,
+.pb-hero h2 {
   max-width: 14ch;
   font-size: clamp(2.1rem, 4.4vw, 3.6rem);
   line-height: 0.98;
   letter-spacing: -0.045em;
 }
 
-.tg-collage {
+.pb-hero h2 {
+  max-width: 18ch;
+}
+
+.pb-lead,
+.pb-close p {
+  max-width: 62ch;
+  color: var(--offer-copy, #D2D3D8);
+  line-height: 1.5;
+}
+
+.tg-collage,
+.pb-collage {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 10px;
   align-items: start;
 }
 .tg-collage figure,
+.pb-collage figure,
 .tg-photos figure,
+.pb-photos figure,
 .tg-page-visual,
 .pb-hero-visual {
   margin: 0;
   min-width: 0;
   background: transparent;
 }
-.tg-collage figure {
+.tg-collage figure,
+.pb-collage figure {
   position: relative;
   overflow: hidden;
 }
 .tg-collage img,
 .tg-photos img,
-.tg-page-visual img,
-.pb-hero-visual img {
+.tg-page-visual img {
   display: block;
   width: 100%;
   height: auto;
@@ -1236,8 +1251,24 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] {
   object-fit: cover;
   border: 1px solid var(--offer-edge, #2A2D34);
 }
+.pb-collage img,
+.pb-photos img,
+.pb-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--offer-edge, #2A2D34);
+}
+.pb-collage figure:last-child img {
+  object-position: 58% 42%;
+}
 .tg-collage figcaption,
+.pb-collage figcaption,
 .tg-photos figcaption,
+.pb-photos figcaption,
 .tg-page-visual figcaption,
 .pb-hero-visual figcaption {
   margin-top: 8px;
@@ -1281,11 +1312,21 @@ html[data-theme="light"] .home-page[data-preview-view="teaching"] {
 }
 
 .tg-courses h3,
-.pb-hero h2 {
+.pb-products h3,
+.pb-close h3 {
   margin: 6px 0 18px;
   color: var(--offer-ink, #F5F5F7);
   font-size: clamp(1.5rem, 2.6vw, 2.2rem);
   letter-spacing: -0.035em;
+}
+.pb-hero h2 {
+  margin: 6px 0 18px;
+  color: var(--offer-ink, #F5F5F7);
+}
+.home-page[data-preview-view="build"] #ai-work .pb-hero h2 .tone-line,
+.home-page[data-preview-view="teaching"] #teaching .tg-hero h2 .tone-line {
+  color: var(--offer-ink, #F5F5F7) !important;
+  -webkit-text-fill-color: currentColor;
 }
 .tg-course-grid {
   display: grid;
@@ -1322,6 +1363,12 @@ html[data-theme="light"] .tg-tag,
 html[data-theme="light"] .pb-tag {
   color: #665100;
 }
+html[data-theme="light"] .pb-lead,
+html[data-theme="light"] .pb-close p,
+html[data-theme="light"] .pb-collage figcaption,
+html[data-theme="light"] .pb-photos figcaption {
+  color: #3D4450;
+}
 .tg-course-grid h4,
 .tg-course-grid h3,
 .pb-card h3 {
@@ -1337,20 +1384,28 @@ html[data-theme="light"] .pb-tag {
   line-height: 1.45;
 }
 
-.tg-photos {
+.tg-photos,
+.pb-photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 28px 0;
 }
 .tg-photos figure,
+.pb-photos figure,
 .tg-page-visual,
 .pb-hero-visual {
   overflow: hidden;
 }
 .tg-photos img,
+.pb-photos img,
 .tg-page-visual img {
   border: 1px solid var(--offer-edge, #2A2D34);
+}
+.pb-close {
+  margin-top: 8px;
+  padding-top: 22px;
+  border-top: 1px solid var(--offer-edge, #2A2D34);
 }
 
 .teaching-kicker,
@@ -1440,11 +1495,18 @@ html[data-theme="light"] .teaching-page .tg-metrics {
   .tg-metrics,
   .pb-metrics,
   .tg-photos,
-  .tg-collage {
+  .pb-photos,
+  .tg-collage,
+  .pb-collage {
     grid-template-columns: minmax(0, 1fr);
   }
-  .tg-collage {
+  .tg-collage,
+  .pb-collage {
     order: -1;
+  }
+  .pb-hero h2,
+  .tg-hero h2 {
+    max-width: none;
   }
   .tg-metrics li,
   .pb-metrics li {
@@ -1455,4 +1517,22 @@ html[data-theme="light"] .teaching-page .tg-metrics {
   .pb-metrics li:last-child {
     border-bottom: 0;
   }
+}
+
+/* Light Mode: keep Product Build labels and links on ink, not Signal Yellow on white. */
+html[data-theme="light"] .home-page[data-preview-view="build"] [data-preview-for="build"] :is(.eyebrow, .hx-work-pretitle) {
+  color: #111214 !important;
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme="light"] .home-page[data-preview-view="build"] [data-preview-for="build"] a:not(.button):not(.btn-cobalt):not(.btn-outline) {
+  color: #111214 !important;
+}
+html[data-theme="light"] .home-page[data-preview-view="build"] #contact .email,
+html[data-theme="light"] .home-page[data-preview-view="build"] #offer .btn-outline {
+  color: #111214 !important;
+  border-color: #111214 !important;
+}
+html[data-theme="light"] .home-page[data-preview-view="build"] .hx-practice-grid li::before,
+html[data-theme="light"] .home-page[data-preview-view="build"] .hx-practice-grid li > span {
+  color: #111214;
 }
