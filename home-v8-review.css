@@ -49,7 +49,7 @@ body[data-preview-view="teaching"]{--route-accent:#c4b5fd;--route-hover:#ddd3ff}
 
 
 .hx-drawer-avail .preview-dubai{margin:.55em 0 0}.hx-hero .hx-hero-eyebrow .hx-location{max-width:100%;line-height:1.45}
-@media(max-width:760px){body.home-page[data-preview-view]{padding-top:0}.home-page .hn-inner .hn-logo{display:block;max-width:100%;height:24px;width:auto;object-fit:contain}.home-page .hn-inner .hn-identity{min-width:0}}
+@media(max-width:760px){body.home-page[data-preview-view]{padding-top:0}.home-page .hn-inner .hn-logo{display:block;max-width:100%;height:29px;width:auto;object-fit:contain}.home-page .hn-inner .hn-identity{min-width:0}}
 
 .home-page #work .hx-case-card .hx-case-meta{flex-wrap:wrap}
 .home-page .preview-case-facts,.home-page .preview-case-details{margin:13px 0 0}
@@ -248,7 +248,7 @@ body[data-preview-view="hiring"] #recommendations .hx-quote-card .preview-quote-
 }
 .home-page[data-preview-view] .hn-bar .hn-inner {padding-inline:clamp(12px,2.2vw,32px)}
 @media (min-width:768px) and (max-width:900px) {
- .home-page[data-preview-view] .hn-bar .hn-logo {height:30px;width:auto}
+ .home-page[data-preview-view] .hn-bar .hn-logo {height:36px;width:auto}
  .home-page[data-preview-view] .hn-nav a {padding-inline:8px;white-space:nowrap}
 }
 @media (min-width:1200px) {

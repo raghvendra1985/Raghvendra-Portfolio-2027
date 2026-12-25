@@ -14,8 +14,10 @@ test('homepage navbar uses the Elevate Thrive brand lockup', () => {
 test('navbar lockup assets keep the brand mark and drop the old subline', () => {
   const dark = fs.readFileSync(path.join(__dirname, 'assets/logo-elevate-thrive-nav-dark.svg'), 'utf8');
   const light = fs.readFileSync(path.join(__dirname, 'assets/logo-elevate-thrive-nav-light.svg'), 'utf8');
-  assert.match(dark, /fill="#0022cb"/);
+  assert.match(dark, /fill="#3B82F6"/);
   assert.match(dark, /fill="#ffe100"/);
+  assert.equal(dark.includes('#0022cb'), false);
+  assert.match(light, /fill="#0022cb"/);
   assert.equal(dark.includes('#A9AEB8'), false);
   assert.equal(light.includes('#536173'), false);
   assert.match(light, /fill="#7a6200"/);

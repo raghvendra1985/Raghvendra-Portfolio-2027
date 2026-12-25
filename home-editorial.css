@@ -846,7 +846,7 @@ html[data-theme="light"] .home-page .ed-row:focus-visible {
 .home-page .hn-inner .hn-logo,
 .home-page[data-preview-view] .hn-bar .hn-logo,
 .home-page .dn-mark .hn-logo {
-  height: 30px;
+  height: 36px;
   width: auto;
   max-width: 100%;
 }
@@ -985,7 +985,7 @@ html[data-theme="light"] .home-page .ed-hero-frame {
   .home-page .hn-inner .hn-logo,
   .home-page[data-preview-view] .hn-bar .hn-logo,
   .home-page .dn-mark .hn-logo {
-    height: 24px;
+    height: 29px;
     width: auto;
   }
 }

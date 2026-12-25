@@ -60,7 +60,7 @@
   line-height: 0;
 }
 .hn-logo {
-  height: 30px;
+  height: 36px;
   width: auto;
   display: block;
   flex-shrink: 0;
@@ -832,7 +832,7 @@ a.hn-cta { text-decoration: none; }
   .hn-inner { padding: 0 20px; }
 }
 @media (max-width: 600px) {
-  .hn-logo { height: 24px; }
+  .hn-logo { height: 29px; }
   /* 179px lockup plus the full Recruiter View pill needs a tighter inset at 390px. Bar stays 72px. */
   .hn-inner { padding: 0 12px; gap: 8px; }
 }
