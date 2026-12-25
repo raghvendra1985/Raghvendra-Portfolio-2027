@@ -35,6 +35,64 @@
   margin-inline: auto !important;
   max-width: 820px !important;
 }
+
+/* Compact editorial poster on tool pages: keep the interactive tool near the fold. */
+.inner-page .inner-hero.tool-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 220px);
+  gap: 20px 32px;
+  align-items: center;
+  text-align: left;
+  padding-bottom: 36px;
+}
+.inner-page .inner-hero.tool-hero .tool-hero-copy,
+.inner-page .inner-hero.tool-hero .eyebrow,
+.inner-page .inner-hero.tool-hero h1,
+.inner-page .inner-hero.tool-hero .inner-intro {
+  text-align: left;
+  margin-inline: 0;
+}
+.inner-page .inner-hero.tool-hero h1 {
+  font-size: clamp(36px, 5vw, 64px);
+}
+.inner-page .inner-hero.tool-hero .inner-intro {
+  margin: 20px 0 0;
+  max-width: none;
+}
+.tool-hero-visual {
+  margin: 0;
+  background: #111214;
+  border: 1px solid #2A2D34;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.tool-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  object-position: center;
+  background: #111214;
+}
+.scorecard-visual {
+  max-width: 220px;
+  margin: 24px auto 0;
+}
+@media (max-width: 800px) {
+  .inner-page .inner-hero.tool-hero {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    padding-bottom: 28px;
+  }
+  .tool-hero-visual {
+    width: min(100%, 220px);
+    justify-self: center;
+  }
+  .tool-hero-visual img {
+    max-height: 220px;
+  }
+}
 .inner-hero.wrap {
   margin-inline: auto !important;
   max-width: 1200px !important;
