@@ -21,7 +21,7 @@ test('shared chrome keeps the official lockup variables and hairline header', ()
   const nav = fs.readFileSync(path.join(__dirname, 'direction-nav.css'), 'utf8');
   const js = fs.readFileSync(path.join(__dirname, 'basement-chrome.js'), 'utf8');
   assert.match(nav, /--logo-name: #F5F5F7/);
-  assert.match(nav, /@import url\("\/basement-chrome.css\?v=audit-v5"\)/);
+  assert.match(nav, /@import url\("\/basement-chrome.css\?v=audit-v6"\)/);
   assert.match(css, /backdrop-filter: blur\(14px\)/);
   assert.match(css, /rgba\(17, 18, 20, 0.88\)/);
   assert.match(css, /#14161A/);

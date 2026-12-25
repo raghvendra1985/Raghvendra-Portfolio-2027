@@ -46,9 +46,9 @@
 
 /* All-Access Toolkit Bundle Spotlight */
 .all-access-bundle-banner {
-  background: linear-gradient(135deg, #0b1430 0%, #001a99 60%, #0022cb 100%);
-  color: #ffffff;
-  border-radius: 24px;
+  background: #111214;
+  color: #f5f5f7;
+  border-radius: 2px;
   padding: 36px 40px;
   margin: 28px 0 36px;
   display: grid;
@@ -57,7 +57,7 @@
   align-items: center;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 34, 203, 0.22);
+  box-shadow: none;
 }
 .all-access-bundle-banner::before {
   content: "";

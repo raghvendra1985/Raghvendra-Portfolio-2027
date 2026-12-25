@@ -9,9 +9,9 @@ test('one stable, static footer across portfolio shells', async () => {
   for (const file of ['index.html','work/obzrv/index.html','about/index.html','learning/index.html','404.html','resources/access/index.html','newsletter/index.html']) {
     const original = readFileSync(path.join(__dirname,file),'utf8');
     const output = renderPortfolioFooter(original);
-    assert.match(output, /href="\/portfolio-footer\.v1\.css\?v=audit-v5"/, file);
-    assert.match(output, /href="\/basement-chrome\.css\?v=audit-v5"/, file);
-    assert.match(output, /src="\/portfolio-footer\.v1\.js\?v=audit-v5"/, file);
+    assert.match(output, /href="\/portfolio-footer\.v1\.css\?v=audit-v6"/, file);
+    assert.match(output, /href="\/basement-chrome\.css\?v=audit-v6"/, file);
+    assert.match(output, /src="\/portfolio-footer\.v1\.js\?v=audit-v6"/, file);
     assert.match(output, /RAGHVENDRA\.27/, file);
     assert.equal(output.includes('RAGHVENDRA.26'), false, file);
     assert.match(output, /© Raghvendra Singh · Elevate Thrive 2027/, file);

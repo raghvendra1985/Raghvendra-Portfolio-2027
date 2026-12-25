@@ -178,18 +178,18 @@ if (typeof document.createElement === 'function' && document.head && !document.q
 if (typeof document.createElement === 'function' && document.head && !document.querySelector('link[href*="/tokens.css"]')) {
   const tokensCss = document.createElement('link');
   tokensCss.rel = 'stylesheet';
-  tokensCss.href = '/tokens.css?v=audit-v5';
+  tokensCss.href = '/tokens.css?v=audit-v6';
   document.head.insertBefore(tokensCss, document.head.firstChild);
 }
-if (typeof document.createElement === 'function' && document.head && !document.querySelector('link[href*="/audit-v5.css"]')) {
+if (typeof document.createElement === 'function' && document.head && !document.querySelector('link[href*="/audit-v6.css"]') && !document.querySelector('link[href*="/audit-v6.css"]')) {
   const auditCss = document.createElement('link');
   auditCss.rel = 'stylesheet';
-  auditCss.href = '/audit-v5.css?v=audit-v5';
+  auditCss.href = '/audit-v6.css?v=audit-v6';
   document.head.append(auditCss);
 }
-if (typeof document.createElement === 'function' && document.head && !document.querySelector('script[src*="/audit-v5.js"]')) {
+if (typeof document.createElement === 'function' && document.head && !document.querySelector('script[src*="/audit-v6.js"]') && !document.querySelector('script[src*="/audit-v6.js"]')) {
   const auditJs = document.createElement('script');
-  auditJs.src = '/audit-v5.js?v=audit-v5';
+  auditJs.src = '/audit-v6.js?v=audit-v6';
   auditJs.defer = true;
   document.head.append(auditJs);
 }
