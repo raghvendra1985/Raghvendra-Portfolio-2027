@@ -1,5 +1,5 @@
 /* Coach marks. Light canvas; charcoal tokens in the dark query. 160ms ease, no page overlay. */
-.rs-coach{position:fixed;z-index:210;width:min(320px,calc(100vw - 24px));margin:0;padding:14px 14px 12px;border:1px solid #d8dee8;border-radius:16px;background:#fff;color:#111214;box-shadow:0 12px 32px #11121429;font-family:var(--font-body),Inter,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity 160ms ease,transform 160ms ease}
+.rs-coach{position:fixed;z-index:210;width:min(320px,calc(100% - 24px));margin:0;padding:14px 14px 12px;border:1px solid #d8dee8;border-radius:16px;background:#fff;color:#111214;box-shadow:0 12px 32px #11121429;font-family:var(--font-body),Inter,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity 160ms ease,transform 160ms ease}
 .rs-coach.is-on{opacity:1;transform:none}
 .rs-coach.is-static,.rs-coach-ring.is-static{transform:none;transition:none}
 .rs-coach-count{margin:0 0 6px;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#3c4452}

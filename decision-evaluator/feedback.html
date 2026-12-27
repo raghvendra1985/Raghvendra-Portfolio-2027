@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en" data-type="a">
-<head>
+<head><script>try{document.documentElement.dataset.theme=localStorage.getItem("rs_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Share feedback · Decision Evaluator · Elevate Thrive</title>
 <meta name="description" content="Tell us how the Product Decision Evaluator or a team pilot helped: rate it, describe what changed after your test, and optionally share a quote we may publish with your consent.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>:root{--blue:#0022cb;--ink:#1d1d1f;--muted:#535c70;--border:#dfe3f1;font:16px/1.6 system-ui,sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0}a{color:var(--blue);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}header{border-bottom:1px solid var(--border)}nav{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:68px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:750}.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff}.nav-links{display:flex;gap:15px}main{padding:40px 0 56px}main .wrap{max-width:900px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.05em;margin:0 0 8px}h2{font-size:1.4rem;letter-spacing:-.03em;margin:28px 0 10px}p,li{max-width:72ch}.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:18px 0}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}th{background:#f5f7ff}tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font-size:.9rem}.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}.footer-links{display:flex;gap:16px;min-height:0}
+<style>:root{--blue:#111214;--ink:#1d1d1f;--muted:#535c70;--border:#dfe3f1;font:16px/1.6 system-ui,sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0}a{color:var(--blue);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}header{border-bottom:1px solid var(--border)}nav{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:68px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:750}.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff}.nav-links{display:flex;gap:15px}main{padding:40px 0 56px}main .wrap{max-width:900px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.05em;margin:0 0 8px}h2{font-size:1.4rem;letter-spacing:-.03em;margin:28px 0 10px}p,li{max-width:72ch}.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:18px 0}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}th{background:#f5f7ff}tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font-size:.9rem}.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}.footer-links{display:flex;gap:16px;min-height:0}
 .lede{color:var(--muted);font-size:1.1rem;max-width:62ch}
 .fb-form{border:1px solid var(--border);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:24px;background:#fff}
 fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
@@ -27,7 +27,7 @@ textarea{min-height:96px;resize:vertical}
 .consent{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:14px;border-radius:12px;background:#f5f7ff;border:1px solid var(--border);margin-bottom:18px}
 .consent input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:10px;font:inherit;font-weight:720;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;text-decoration:none}
-.button:hover{box-shadow:0 0 0 3px #0022cb30}
+.button:hover{box-shadow:0 0 0 3px #11121430}
 .errors{border:2px solid #b3261e;background:#fdecea;color:#7a1610;border-radius:12px;padding:12px 16px;margin-bottom:16px}
 .errors[hidden]{display:none}
 .errors ul{margin:6px 0 0;padding-left:20px}
@@ -46,7 +46,7 @@ input[type=file]{font:inherit;min-height:44px;padding:8px 0}
 .share-kit{white-space:pre-wrap;font:.92rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f5f7ff;border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto}
 .fb-thanks .button{margin:8px 0 12px}
 @media(max-width:640px){.row{grid-template-columns:1fr;gap:0}.wrap{width:calc(100% - 32px)}.recommend{grid-template-columns:repeat(6,minmax(0,1fr))}}</style>
-<link rel="stylesheet" href="visual-language.css">
+<link rel="stylesheet" href="/tokens.css?v=audit-v10"><link rel="stylesheet" href="visual-language.css">
 <link rel="stylesheet" href="dock.css">
 <link rel="stylesheet" href="type.css">
 <script>
@@ -55,6 +55,7 @@ input[type=file]{font:inherit;min-height:44px;padding:8px 0}
 <script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script src="/tracking.js" defer></script>
+<link rel="stylesheet" href="/audit-v8.css?v=audit-v10">
 </head>
 <body data-dock-default="feedback">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -240,5 +241,6 @@ function quoteBlocked(quote, quoteConsent){
   });
 })();
 </script>
+<script src="/audit-v8.js?v=audit-v10" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-type="a">
-<head>
+<head><script>try{document.documentElement.dataset.theme=localStorage.getItem("rs_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>(function(){try{var k='et-type-preview',ok=/^(current|a|b|c)$/,q=new URLSearchParams(location.search).get('type'),s=null;try{s=localStorage.getItem(k)}catch(e){}var t=q&&ok.test(q)?q:(s&&ok.test(s)?s:'a');document.documentElement.setAttribute('data-type',t);if(q&&ok.test(q))try{localStorage.setItem(k,q)}catch(e){}}catch(e){document.documentElement.setAttribute('data-type','a')}})();</script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
@@ -8,21 +8,21 @@
 <title>Product Decision Evaluator · Elevate Thrive</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{font-family:"Helvetica Neue",Arial,sans-serif;color:#1d1d1f;background:#f5f5f7;--blue:#0022cb;--line:#dfe3ef;--muted:#596270;--ink:#1d1d1f}
-*{box-sizing:border-box}body{margin:0}a{color:var(--blue);text-underline-offset:3px}button,input,textarea,select{font:inherit}button,select{cursor:pointer}button{min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-weight:650}button:hover{border-color:var(--blue)}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #0022cb;outline-offset:3px}
-header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,48px)}.bar{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:750}.mark{background:var(--blue);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:19px}.bar a{font-size:.9rem}main{padding-bottom:44px}.intro{padding:36px 0 28px;display:flex;align-items:end;justify-content:space-between;gap:20px}.eyebrow{font-size:.8rem;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);font-weight:750;margin:0 0 10px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.15rem,5vw,3.45rem);letter-spacing:-.065em;line-height:1;margin-bottom:12px}h2{letter-spacing:-.035em;margin-bottom:7px}h3{font-size:1.05rem;margin-bottom:5px}.muted,.hint{color:var(--muted);line-height:1.5}.intro p:last-child{margin-bottom:0}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,2.5vw,28px)}.field{display:block;font-weight:700;margin-bottom:7px}input,textarea,select{width:100%;background:#fbfcff;border:1px solid #bdc5da;border-radius:8px;padding:10px 11px;color:var(--ink);min-height:44px}textarea{resize:vertical}.criterion{padding:18px 0;border-top:1px solid var(--line)}.criterion:first-child{margin-top:18px}.hint{font-size:.9rem;margin-bottom:9px}.criterion select{margin-bottom:7px}.criterion .hint:last-child{margin-bottom:0}.result{background:#eef0ff;border-color:#dce1fa}.result-head{display:flex;justify-content:space-between;align-items:start;gap:10px}.badge{border:1px solid #c3cbf4;background:#fff;color:#0022cb;border-radius:999px;padding:6px 10px;font-weight:750;white-space:nowrap;font-size:.9rem}.result-card{padding:16px;background:white;border:1px solid #dce1fa;border-radius:11px;margin:14px 0}.result-card p:last-child{margin-bottom:0}.result-card p{line-height:1.45}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.micro{font-size:.875rem;line-height:1.5;color:var(--muted)}.status{min-height:1.5em;margin:7px 0 0}.follow{margin-top:18px;padding-top:15px;border-top:1px solid #cdd4ee}.follow p{margin-bottom:6px}.result ul{padding-left:20px;line-height:1.55}.result li{margin:4px 0}details summary{cursor:pointer;font-weight:650}details{margin-top:12px}.draft{padding-top:16px;border-top:1px solid var(--line)}.draft p{margin:6px 0 0}.example{flex:none}.changed{color:#0022cb;font-weight:650} [hidden]{display:none!important}
+:root{font-family:"Helvetica Neue",Arial,sans-serif;color:#1d1d1f;background:#f5f5f7;--blue:#111214;--line:#dfe3ef;--muted:#596270;--ink:#1d1d1f}
+*{box-sizing:border-box}body{margin:0}a{color:var(--blue);text-underline-offset:3px}button,input,textarea,select{font:inherit}button,select{cursor:pointer}button{min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-weight:650}button:hover{border-color:var(--blue)}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #111214;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,48px)}.bar{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:750}.mark{background:var(--blue);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:19px}.bar a{font-size:.9rem}main{padding-bottom:44px}.intro{padding:36px 0 28px;display:flex;align-items:end;justify-content:space-between;gap:20px}.eyebrow{font-size:.8rem;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);font-weight:750;margin:0 0 10px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.15rem,5vw,3.45rem);letter-spacing:-.065em;line-height:1;margin-bottom:12px}h2{letter-spacing:-.035em;margin-bottom:7px}h3{font-size:1.05rem;margin-bottom:5px}.muted,.hint{color:var(--muted);line-height:1.5}.intro p:last-child{margin-bottom:0}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,2.5vw,28px)}.field{display:block;font-weight:700;margin-bottom:7px}input,textarea,select{width:100%;background:#fbfcff;border:1px solid #bdc5da;border-radius:8px;padding:10px 11px;color:var(--ink);min-height:44px}textarea{resize:vertical}.criterion{padding:18px 0;border-top:1px solid var(--line)}.criterion:first-child{margin-top:18px}.hint{font-size:.9rem;margin-bottom:9px}.criterion select{margin-bottom:7px}.criterion .hint:last-child{margin-bottom:0}.result{background:#eef0ff;border-color:#dce1fa}.result-head{display:flex;justify-content:space-between;align-items:start;gap:10px}.badge{border:1px solid #c3cbf4;background:#fff;color:#111214;border-radius:999px;padding:6px 10px;font-weight:750;white-space:nowrap;font-size:.9rem}.result-card{padding:16px;background:white;border:1px solid #dce1fa;border-radius:11px;margin:14px 0}.result-card p:last-child{margin-bottom:0}.result-card p{line-height:1.45}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.micro{font-size:.875rem;line-height:1.5;color:var(--muted)}.status{min-height:1.5em;margin:7px 0 0}.follow{margin-top:18px;padding-top:15px;border-top:1px solid #cdd4ee}.follow p{margin-bottom:6px}.result ul{padding-left:20px;line-height:1.55}.result li{margin:4px 0}details summary{cursor:pointer;font-weight:650}details{margin-top:12px}.draft{padding-top:16px;border-top:1px solid var(--line)}.draft p{margin:6px 0 0}.example{flex:none}.changed{color:#111214;font-weight:650} [hidden]{display:none!important}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.intro{padding-top:28px}}@media(max-width:380px){.bar a{font-size:.78rem}.bar{gap:8px}.brand{font-size:.9rem}}
 .reference{margin-top:16px} .reference input{margin-bottom:8px} .reference img{display:block;max-width:100%;max-height:360px;margin-top:10px;border-radius:8px} .criterion textarea{margin-top:7px} .commitment{display:flex;align-items:center;gap:8px;margin:12px 0} .commitment input{width:19px;min-height:19px} #jump{display:none}@media(max-width:820px){#jump:not([hidden]){display:inline-block}}
 .workspace-side{min-width:0;display:grid;gap:20px}.gallery{display:grid;gap:10px}.gallery img{display:block;max-width:100%;max-height:440px;margin:auto;object-fit:contain}.gallery-stage{background:#f3f5fb;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.gallery-stage img{width:100%;height:auto}.thumbs{display:flex;gap:8px;overflow:auto;padding:4px 3px 8px}.thumbs button{flex:0 0 84px;padding:4px;min-height:61px}.thumbs button[aria-pressed=true]{border:2px solid var(--blue);background:#eef0ff}.thumbs img{width:72px;height:46px;object-fit:contain}.site-thumb{font-size:.8rem;overflow:hidden}.gallery iframe{display:block;width:100%;height:400px;border:0;background:white}.reference-name{overflow-wrap:anywhere;margin:0}.gallery-title{margin-bottom:8px}.gallery-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.gallery-link{display:inline-block;margin-top:8px}.source-card{scroll-margin-top:12px}.gallery-placeholder{padding:20px;margin:0}.reference-jump{display:inline-block;margin-top:12px}
 
-:root{background:#f5f5f7;--blue:#0022cb;--ink:#1d1d1f;--line:#e2e3e8}
+:root{background:#f5f5f7;--blue:#111214;--ink:#1d1d1f;--line:#e2e3e8}
 body{background:radial-gradient(ellipse at 95% 0,#eef1ff 0,transparent 47%),#f5f5f7}
 header{background:#ffffffd9}.bar{min-height:58px}.intro{padding-block:30px 26px}.intro h1{max-width:710px}.panel{border-radius:21px;box-shadow:0 6px 20px #1d1d1f08}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .workspace-side{gap:14px}.result{background:#eef1ff}.gallery-stage{background:#f5f5f7}.gallery-placeholder{padding:14px}.gallery-actions:empty{display:none}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
-.steps button{font-size:.85rem;padding:8px 4px;color:var(--muted)}.steps button[aria-current=step]{background:#eef1ff;border-color:#0022cb;color:#0022cb}.steps button[data-rated=true]::after{content:" ✓";color:#176443}
+.steps button{font-size:.85rem;padding:8px 4px;color:var(--muted)}.steps button[aria-current=step]{background:#eef1ff;border-color:#111214;color:#111214}.steps button[data-rated=true]::after{content:" ✓";color:#176443}
 .criterion:first-child,.criterion{margin:14px 0 0;border:0;padding:0 0 12px}.criterion>.field{font-size:1.23rem;letter-spacing:-.025em}
-.rating-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 7px}.rating-chips button{font-size:.9rem;padding:8px 4px}.rating-chips [aria-pressed=true]{border-color:var(--blue);background:#eef1ff;color:#0022cb}.exclude{min-height:44px;padding:6px 0;border:0;background:transparent;text-decoration:underline;color:var(--muted);font-size:.85rem}
+.rating-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 7px}.rating-chips button{font-size:.9rem;padding:8px 4px}.rating-chips [aria-pressed=true]{border-color:var(--blue);background:#eef1ff;color:#111214}.exclude{min-height:44px;padding:6px 0;border:0;background:transparent;text-decoration:underline;color:var(--muted);font-size:.85rem}
 .step-controls{display:flex;justify-content:space-between;gap:10px;margin:12px 0 16px}.step-controls button:last-child{margin-left:auto}.reference{margin-top:14px;padding:10px 12px;border-radius:10px;background:#f5f5f7}.reference summary,.draft summary{min-height:34px;align-content:center}.draft{padding-top:10px}.draft p{margin-bottom:4px}.criterion details{margin:5px 0 12px}.result-card{margin:9px 0 12px}.result-card p{margin-bottom:10px}.gallery .micro{margin-bottom:0}.follow{margin-top:12px}.result details{margin-bottom:12px}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.intro{padding-block:23px 19px}.workspace-side{gap:12px}.steps button{font-size:.8rem}}
 .example{background:#eed200;border-color:#eed200;color:#0a1a33}
@@ -33,7 +33,7 @@ header{background:#ffffffd9}.bar{min-height:58px}.intro{padding-block:30px 26px}
 .score-ring{width:84px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--blue) var(--score-fill,0%),#e5e9fa 0);font-variant-numeric:tabular-nums}.score-ring>span{display:grid;place-content:center;text-align:center;width:66px;aspect-ratio:1;border-radius:50%;background:white;font-weight:800;font-size:1.38rem;line-height:1.05}.score-ring small{font-size:.7rem;color:var(--muted);font-weight:600}
 .infographic-head p{margin:0}.infographic-head h3{margin:0 0 4px}
 .score-story ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.score-story li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:9px;border:1px solid var(--line);border-radius:9px;background:#f5f5f7}.score-story li[data-priority=true]{background:#fff9ce;border-color:#eed200}.score-story li[data-priority=true]>span{color:var(--ink)}.score-story li>span{overflow-wrap:anywhere}.segments{grid-column:1/-1;display:flex;gap:4px}.segments i{height:5px;background:#dfe4f4;flex:1;border-radius:3px}.segments i[data-filled=true]{background:var(--blue)}.score-story .micro{margin:0}.score-story #evidence-coverage{margin-top:10px}.score-story li[data-excluded=true]{background:white}.result-head>.badge{display:none}
-.industry-field{margin-top:12px}.industry-mark{display:inline-grid;place-items:center;min-width:26px;min-height:24px;border-radius:6px;background:var(--sector-bg,#eef1ff);color:var(--sector-ink,#0022cb);padding:2px 7px;font-weight:750}.industry-context{display:flex;align-items:center;gap:7px;margin-bottom:5px!important}[data-industry=fintech] .result{--sector-bg:#e1f4e8;--sector-ink:#155638}[data-industry=healthcare] .result{--sector-bg:#dff3f4;--sector-ink:#14525a}[data-industry=travel] .result{--sector-bg:#fff0d5;--sector-ink:#754510}
+.industry-field{margin-top:12px}.industry-mark{display:inline-grid;place-items:center;min-width:26px;min-height:24px;border-radius:6px;background:var(--sector-bg,#eef1ff);color:var(--sector-ink,#111214);padding:2px 7px;font-weight:750}.industry-context{display:flex;align-items:center;gap:7px;margin-bottom:5px!important}[data-industry=fintech] .result{--sector-bg:#e1f4e8;--sector-ink:#155638}[data-industry=healthcare] .result{--sector-bg:#dff3f4;--sector-ink:#14525a}[data-industry=travel] .result{--sector-bg:#fff0d5;--sector-ink:#754510}
 .sector-graphic{margin:0 0 12px;padding:10px 13px;border-radius:11px;background:var(--sector-bg);color:var(--sector-ink)}.sector-scene{display:flex;align-items:center;gap:8px;margin-bottom:7px}.sector-symbol{background:white;border:1px solid currentColor;border-radius:8px;min-width:46px;padding:5px 9px;text-align:center;font-weight:800}.sector-route{flex:1;border-top:2px dashed currentColor;opacity:.55}.sector-check{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:27px;height:27px;font-weight:750}.sector-graphic figcaption{font-size:.86rem;font-weight:650}
 .intro h1{font-size:clamp(2.25rem,5vw,4rem)}.intro .muted{max-width:35ch}.result-head .hint{margin-bottom:2px}.result-head #rubric-link{display:inline-block;margin-bottom:4px}.result .result-card p:last-child{margin:0}
 body[data-industry=fintech]{--blue:#18513f;--ink:#192f26;--muted:#47584c;--line:#d2d8c8;background:repeating-linear-gradient(0deg,transparent 0 31px,#18513f0a 31px 32px),#f3efe4;color:var(--ink)}
@@ -67,7 +67,7 @@ body.demo-team .intro:not(.has-cover){min-height:175px;padding:24px;margin:18px 
 .layout{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:18px}.workspace-side{gap:12px}.assessment-panel,.source-card,.result{border-radius:15px}.assessment-panel h2,.source-card h2,.result h2{margin-bottom:9px}.source-card .gallery{gap:7px}.reference-empty{background:#fff;border:1px dashed var(--line);min-height:114px}.reference-empty .ui-icon{display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 8%,white);border-radius:8px;width:34px;height:34px;font-size:1.4rem}.reference-empty button{border-color:transparent;color:var(--blue);min-height:40px;padding-block:5px}.result{background:color-mix(in srgb,var(--blue) 6%,white)}.score-story{box-shadow:0 5px 13px #172a6a0b}.infographic-head{margin-bottom:10px}.criterion-tile-name{display:flex;gap:5px;align-items:center}.criterion-glyph{flex:none;min-width:21px;text-align:center;border-radius:5px;background:#fff;color:var(--blue);font-size:1rem;line-height:21px;font-weight:750}.result #feedback:has(h3){border-left:3px solid var(--blue)}.result #feedback h3{font-size:1.17rem;line-height:1.2}.result .impact-grid i{border-radius:2px}.result .impact-banner{padding-top:5px}.workspace-nav a[aria-current=location]{color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,white)}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.workspace-nav{width:auto}}
 </style>
-<link rel="stylesheet" href="visual-language.css">
+<link rel="stylesheet" href="/tokens.css?v=audit-v10"><link rel="stylesheet" href="visual-language.css">
 <link rel="preload" href="fonts/space-grotesk-latin-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-normal-100900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="type.css">
@@ -87,7 +87,7 @@ header .brand{view-transition-name:brand}
 .review-feedback-cta{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .review-feedback-cta p{margin:0 0 12px}
 .review-feedback-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:9px;background:var(--blue);border:1px solid var(--blue);color:#fff;text-decoration:none;font-weight:720}
-.review-feedback-button:hover{box-shadow:0 0 0 3px #0022cb30}
+.review-feedback-button:hover{box-shadow:0 0 0 3px #11121430}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -95,6 +95,7 @@ header .brand{view-transition-name:brand}
 <script defer src="/_vercel/insights/script.js" data-analytics="vercel"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script src="/tracking.js" defer></script>
+<link rel="stylesheet" href="/audit-v8.css?v=audit-v10">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -103,7 +104,7 @@ header .brand{view-transition-name:brand}
 <div class="intro" id="brand-hero"><img id="brand-cover" alt="" hidden><div><p class="eyebrow">Tools · Design critique</p><h1>Product Decision Evaluator</h1><p class="muted">Find one fix worth testing.</p></div><div class="actions"><button id="fintech-example" type="button">Preview fintech review</button><button class="example" id="example" type="button">Try a worked example</button></div></div>
 <details class="brand-settings"><summary>Workspace theme</summary>
 <div class="theme-fields"><div><label class="field" for="workspace-theme">Appearance</label><select id="workspace-theme"><option value="auto">Match the flow</option><option value="elevate">Elevate Thrive</option><option value="beauty">Nykaa-inspired beauty</option><option value="fintech">Vintage fintech</option><option value="custom">Custom brand</option></select></div>
-<div id="theme-custom" hidden><label class="field" for="theme-color">Brand accent</label><input id="theme-color" type="color" value="#0022cb"></div></div><div class="theme-fields kit-fields">
+<div id="theme-custom" hidden><label class="field" for="theme-color">Brand accent</label><input id="theme-color" type="color" value="#111214"></div></div><div class="theme-fields kit-fields">
 <div><label class="field" for="kit-name">Workspace name</label><input id="kit-name" maxlength="60" placeholder="Your brand"></div>
 <div><label class="field" for="kit-icons">Icon style</label><select id="kit-icons"><option value="default">Default</option><option value="outline">Outline</option><option value="solid">Solid</option></select></div>
 <div><label class="field" for="kit-logo">Logo image</label><input type="file" id="kit-logo" accept="image/png,image/jpeg,image/webp"><button id="kit-remove-logo" hidden>Remove logo</button></div>
@@ -166,7 +167,7 @@ header .brand{view-transition-name:brand}
 </div>
 <div id="site-view" hidden>
 <p class="micro gallery-placeholder">Some sites block embedded previews. If the preview stays blank or asks you to sign in, open the link in a new tab.</p>
-<iframe id="site-frame" title="Website reference preview" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+<iframe id="site-frame" title="Website reference preview" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
 </div></div>
 <div class="gallery-actions">
 <button id="preview-site" hidden>Load site preview</button>
@@ -358,7 +359,7 @@ function applyKit() {
 function persistKit(message) {
   render();
   try {
-    localStorage.setItem(kitKey, JSON.stringify(kit));
+    try { localStorage.setItem(kitKey, JSON.stringify(kit)); } catch (e) {}
     element('theme-status').textContent = message;
   } catch {
     element('theme-status').textContent = 'Brand kit applied for this session. Export it to keep a copy.';
@@ -385,7 +386,7 @@ function updateTheme(sector) {
 function saveTheme() {
   updateTheme(industryFor(flow.value));
   try {
-    localStorage.setItem(themeKey, JSON.stringify({preset:theme.value, color:themeColor.value}));
+    try { localStorage.setItem(themeKey, JSON.stringify({preset:theme.value, color:themeColor.value})); } catch (e) {}
     element('theme-status').textContent = 'Theme saved on this device.';
   } catch {
     element('theme-status').textContent = 'Theme applied for this session.';
@@ -393,7 +394,7 @@ function saveTheme() {
 }
 
 try {
-  const preferences = JSON.parse(localStorage.getItem(themeKey));
+  const preferences = JSON.parse((() => { try { return localStorage.getItem(themeKey); } catch (e) { return null; } })());
   if (preferences && Array.from(theme.options).some(option => option.value === preferences.preset)) theme.value = preferences.preset;
   if (preferences && /^#[a-f0-9]{6}$/i.test(preferences.color)) themeColor.value = preferences.color;
 } catch {}
@@ -441,7 +442,7 @@ const businessLabels = {unmeasured:'Not measured', below:'Below target', near:'N
 const bookmarkKey = 'elevate-thrive.strengths.v1';
 let bookmarks = [];
 try {
-  const stored = JSON.parse(localStorage.getItem(bookmarkKey));
+  const stored = JSON.parse((() => { try { return localStorage.getItem(bookmarkKey); } catch (e) { return null; } })());
   if (Array.isArray(stored)) bookmarks = stored.filter(item => item && typeof item.flow === 'string' && Number.isInteger(item.index) && item.index >= 0 && item.index < criteria.length && typeof item.note === 'string');
 } catch {}
 
@@ -456,7 +457,7 @@ function businessStatus(business) {
 
 function updateBookmarks(message) {
   try {
-    localStorage.setItem(bookmarkKey, JSON.stringify(bookmarks));
+    try { localStorage.setItem(bookmarkKey, JSON.stringify(bookmarks)); } catch (e) {}
     element('bookmark-status').textContent = message;
   } catch {
     element('bookmark-status').textContent = 'Bookmark available for this session.';
@@ -865,7 +866,7 @@ function markdown() {
 
 function restore() {
   try {
-    const data = JSON.parse(localStorage.getItem(key));
+    const data = JSON.parse((() => { try { return localStorage.getItem(key); } catch (e) { return null; } })());
     if (!data || typeof data.flow !== 'string' || typeof data.notes !== 'string' || !Array.isArray(data.values) || data.values.length !== 4 || data.values.some(value => !['','0','1','2','na'].includes(value))) return;
     saved = {...data, score:calculate(data.values)?.score ?? null};
     apply(saved);
@@ -896,7 +897,7 @@ element('fintech-example').addEventListener('click', () => {
 element('save').addEventListener('click', () => {
   const next = {...readInputs(), score:result?.score ?? null};
   try {
-    localStorage.setItem(key, JSON.stringify(next));
+    try { localStorage.setItem(key, JSON.stringify(next)); } catch (e) {}
     baseline = saved?.flow === next.flow ? saved : null;
     saved = next;
     draftChanged = false;
@@ -908,7 +909,7 @@ element('save').addEventListener('click', () => {
 });
 element('delete').addEventListener('click', () => {
   try {
-    localStorage.removeItem(key);
+    try { localStorage.removeItem(key); } catch (e) {}
     saved = baseline = null;
     render();
     element('save').focus();
@@ -1247,5 +1248,6 @@ if (entry === 'team' || entry === 'review' || entry === 'blank' || entry === 're
 </script>
 <script src="evaluator-motion.js" defer></script>
 <script src="type-switcher.js" defer></script>
+<script src="/audit-v8.js?v=audit-v10" defer></script>
 </body>
 </html>

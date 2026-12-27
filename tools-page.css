@@ -1,5 +1,5 @@
 /* Studio tools index: quiet card/tint system aligned with other pages. Page-scoped. */
-.tools-page{--t-blue:#0022cb;--t-ink:#0b1430;--t-muted:#4f5b6e;--t-line:#dce3ef;--t-tint:#f4f6fc}
+.tools-page{--t-blue:#111214;--t-ink:#0b1430;--t-muted:#4f5b6e;--t-line:#dce3ef;--t-tint:#f4f6fc}
 .tools-page main .eyebrow{color:var(--t-blue);font-size:.78rem;letter-spacing:.12em;font-weight:700}
 .tools-page :is(a,button,input,select):focus-visible{outline:3px solid var(--t-blue);outline-offset:3px;border-radius:8px}
 .tools-page .tp-band{background:var(--t-tint);padding-block:8px 48px;margin-top:24px}

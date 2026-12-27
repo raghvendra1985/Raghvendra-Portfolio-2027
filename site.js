@@ -175,6 +175,24 @@ if (typeof document.createElement === 'function' && document.head && !document.q
   mascotJs.defer = true;
   document.head.append(mascotCss, delightCss, mascotJs);
 }
+if (typeof document.createElement === 'function' && document.head && !document.querySelector('link[href*="/tokens.css"]')) {
+  const tokensCss = document.createElement('link');
+  tokensCss.rel = 'stylesheet';
+  tokensCss.href = '/tokens.css?v=audit-v10';
+  document.head.insertBefore(tokensCss, document.head.firstChild);
+}
+if (typeof document.createElement === 'function' && document.head && !document.querySelector('link[href*="/audit-v8.css"]') && !document.querySelector('link[href*="/audit-v8.css"]')) {
+  const auditCss = document.createElement('link');
+  auditCss.rel = 'stylesheet';
+  auditCss.href = '/audit-v8.css?v=audit-v10';
+  document.head.append(auditCss);
+}
+if (typeof document.createElement === 'function' && document.head && !document.querySelector('script[src*="/audit-v8.js"]') && !document.querySelector('script[src*="/audit-v8.js"]')) {
+  const auditJs = document.createElement('script');
+  auditJs.src = '/audit-v8.js?v=audit-v10';
+  auditJs.defer = true;
+  document.head.append(auditJs);
+}
 if (typeof document.createElement === 'function' && document.head && !document.querySelector('script[src*="/theme.js"]')) {
   const themeCss = document.createElement('link');
   themeCss.rel = 'stylesheet';

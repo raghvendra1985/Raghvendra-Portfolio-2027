@@ -1,5 +1,5 @@
 /* Learning page: quiet card/tint system aligned with home/services/about/newsletter. Page-scoped. */
-.learning-page{--l-blue:#0022cb;--l-ink:#0b1430;--l-muted:#4f5b6e;--l-line:#dce3ef;--l-tint:#f4f6fc}
+.learning-page{--l-blue:#111214;--l-ink:#0b1430;--l-muted:#4f5b6e;--l-line:#dce3ef;--l-tint:#f4f6fc}
 .learning-page .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .learning-page main .eyebrow{color:var(--l-blue);font-size:.78rem;letter-spacing:.12em;font-weight:700}
 .learning-page :is(a,button,summary):focus-visible{outline:3px solid var(--l-blue);outline-offset:3px;border-radius:8px}

@@ -1,0 +1,301 @@
+/* About page: tight editorial Principal Product Designer layout. */
+.about-page {
+  background: var(--rs-canvas);
+  color: var(--rs-ink);
+}
+
+.about-page .wrap,
+.about-page .ab-hero,
+.about-page .ab-impact,
+.about-page .ab-career,
+.about-page .ab-teaching,
+.about-page .ab-lead,
+.about-page .ab-close {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.about-page .rise-in,
+html.staged-motion .about-page .rise-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.about-page .ab-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.72fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(36px, 6vw, 72px) 0 28px;
+}
+
+.about-page .ab-hero h1 {
+  margin: 0 0 16px;
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--rs-ink);
+}
+
+.about-page .ab-lede,
+.about-page .ab-copy {
+  max-width: 58ch;
+  color: var(--rs-copy);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.about-page .ab-portrait-frame {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--rs-line);
+  background: var(--rs-surface);
+}
+
+.about-page .about-portrait {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 0 !important;
+}
+
+.about-page .role-strip {
+  margin-top: 24px;
+  padding: 16px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rs-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.about-page .role-strip .eyebrow {
+  margin-bottom: 8px;
+}
+
+.about-page .ab-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rs-line);
+  border-bottom: 1px solid var(--rs-line);
+}
+
+.about-page .ab-metrics li {
+  padding: 22px 18px;
+  border-inline-start: 1px solid var(--rs-line);
+  border-top: 0 !important;
+  background: transparent !important;
+}
+
+.about-page .ab-metrics li:first-child {
+  border-inline-start: 0;
+  padding-left: 0;
+}
+
+.about-page .ab-metrics strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.04em;
+  color: var(--rs-ink);
+}
+
+.about-page .ab-metrics span {
+  display: block;
+  margin-top: 6px;
+  color: var(--rs-muted);
+  font-size: 0.92rem;
+}
+
+.about-page .ab-career,
+.about-page .ab-teaching,
+.about-page .ab-lead,
+.about-page .ab-close {
+  padding: clamp(36px, 6vw, 64px) 0;
+}
+
+.about-page .ab-career h2,
+.about-page .ab-teaching h2,
+.about-page .ab-lead h2,
+.about-page .ab-close h2 {
+  margin: 0 0 22px;
+  max-width: 16ch;
+  color: var(--rs-ink);
+}
+
+.about-page .ab-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rs-line);
+}
+
+.about-page .ab-timeline li {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 8px 28px;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rs-line);
+  border-top: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.about-page .ab-when {
+  margin: 0;
+  color: var(--rs-muted);
+  font-size: 0.92rem;
+}
+
+.about-page .ab-timeline h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  color: var(--rs-ink);
+}
+
+.about-page .ab-timeline p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--rs-copy);
+}
+
+.about-page .ab-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.about-page .ab-photos figure {
+  margin: 0;
+}
+
+.about-page .ab-photos img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--rs-line);
+}
+
+.about-page .ab-photos figcaption {
+  margin-top: 8px;
+  color: var(--rs-muted);
+  font-size: 0.9rem;
+}
+
+.about-page .ab-schools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-page .ab-schools li {
+  color: var(--rs-ink);
+  font-weight: 650;
+}
+
+.about-page .ab-lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.about-page .ab-principles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-page .ab-principles li {
+  padding: 14px 0;
+  border-top: 1px solid var(--rs-line);
+  color: var(--rs-copy);
+}
+
+.about-page .ab-principles strong {
+  color: var(--rs-ink);
+}
+
+.about-page .ab-quotes blockquote {
+  margin: 0 0 16px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--rs-line);
+}
+
+.about-page .ab-quotes p {
+  margin: 0 0 8px;
+  color: var(--rs-ink);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.about-page .ab-quotes footer {
+  color: var(--rs-muted);
+  font-size: 0.92rem;
+}
+
+.about-page .ab-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.about-page .ab-outline {
+  background: transparent !important;
+  color: var(--rs-ink) !important;
+  border: 1px solid var(--rs-ink) !important;
+}
+
+html[data-theme="light"] .about-page .button:not(.ab-outline) {
+  background: #111214 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .about-page .button:not(.ab-outline) {
+  background: #ffe100 !important;
+  color: #111214 !important;
+}
+
+html[data-theme="light"] .about-page .role-strip .button {
+  background: #111214 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 860px) {
+  .about-page .ab-hero,
+  .about-page .ab-lead-grid,
+  .about-page .ab-photos,
+  .about-page .ab-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-page .ab-metrics li,
+  .about-page .ab-metrics li:first-child {
+    border-inline-start: 0;
+    border-top: 1px solid var(--rs-line) !important;
+    padding-left: 0;
+  }
+
+  .about-page .ab-timeline li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-page .ab-portrait-frame {
+    max-width: 280px;
+  }
+}

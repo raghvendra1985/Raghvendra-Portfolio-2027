@@ -31,11 +31,11 @@ footer.portfolio-footer {
 }
 .portfolio-footer p { order: 0; margin: 0; color: #bbc0cb; font: inherit; }
 .portfolio-footer .pf-label, .portfolio-footer .pf-nav p {
-  color: #bbc0cb;
+  color: #c5cad3;
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
   margin-block-end: 4px;
 }
 .portfolio-footer .pf-nav { display: grid; align-content: start; justify-items: start; gap: 0; }
@@ -52,11 +52,22 @@ footer.portfolio-footer {
   overflow-wrap: anywhere;
 }
 .portfolio-footer button#motion-toggle {
-  color: #f2f3f5;
+  color: inherit;
   border: 0;
   padding: 0;
   background: none;
   cursor: pointer;
+}
+
+html[data-theme="light"] footer.portfolio-footer,
+html[data-theme="light"] footer.portfolio-footer a,
+html[data-theme="light"] footer.portfolio-footer button#motion-toggle {
+  color: #111214;
+}
+
+html[data-theme="light"] footer.portfolio-footer .pf-label,
+html[data-theme="light"] footer.portfolio-footer .pf-bottom small {
+  color: #3d4450;
 }
 .portfolio-footer button#motion-toggle:disabled { color: #bbc0cb; cursor: default; }
 .portfolio-footer a:hover, .portfolio-footer button:not(:disabled):hover { color: #ffe100; text-decoration: underline; }

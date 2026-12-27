@@ -1,5 +1,5 @@
 /* Elevate Thrive brand accents. Supplied logo artwork remains unchanged. */
-:root{--accent-1:#0022cb;--accent-2:#eed200;--blue:var(--accent-1);--color-primary:var(--accent-1);--color-secondary:var(--accent-2)}
+:root{--accent-1:#111214;--accent-2:#eed200;--blue:var(--accent-1);--color-primary:var(--accent-1);--color-secondary:var(--accent-2)}
 .panel-navigation .header .menu,.panel-close{background:var(--accent-2);color:#0a1a33}
 .panel-navigation .header .menu:hover,.panel-close:hover{background:#dac000;color:#0a1a33}
 .loader-track:after{background:var(--accent-2)}

@@ -1,7 +1,7 @@
 /* Direction nav: scroll-linked bar, section rail, grow menus, compact pills.
    Dark colours come from the charcoal tokens in dark-mode.css (--ink, --white,
    --border, --cobalt, --muted). This file only adds the menu motion tokens. */
-@import url("/basement-chrome.css?v=basement-v3");
+@import url("/basement-chrome.css?v=audit-v10");
 
 :root {
   --logo-name: #F5F5F7;
@@ -61,7 +61,7 @@ body.is-menu-open .hn-bar.dn-bar {
 .hn-nav .dn-drop-btn:hover,
 .hn-nav .dn-drop-btn[aria-expanded="true"],
 .hn-nav .dn-drop-btn.active {
-  color: var(--cobalt, #0022cb);
+  color: var(--cobalt, #111214);
   background: var(--cobalt-tint, #f4f6fc);
 }
 .hn-nav .dn-drop-btn[aria-expanded="true"] {
@@ -142,12 +142,12 @@ a.dn-30s { color: var(--dn-offwhite); text-decoration: none; }
   display: flex;
   align-items: center;
   height: 44px;
-  max-width: calc(100vw - 236px);
+  max-width: calc(100% - 236px);
   text-decoration: none;
 }
 html[data-theme="light"] {
   --logo-name: #111214;
-  --logo-blue: #0022CB;
+  --logo-blue: #111214;
   --logo-diamond: #D4A000;
   --logo-thrive: #9A6F00;
 }
@@ -233,7 +233,7 @@ html[data-theme="light"] {
   background: var(--white, #fff);
   color: var(--ink, #1d1d1f);
   box-shadow: 0 24px 60px rgba(10, 26, 51, .16);
-  max-width: min(420px, calc(100vw - 24px));
+  max-width: min(420px, calc(100% - 24px));
   max-height: min(70vh, 640px);
   overflow: auto;
   overscroll-behavior: contain;
@@ -275,8 +275,8 @@ html[data-theme="light"] {
 }
 .dn-grow-panel[data-kind="drop"] {
   position: fixed;
-  width: min(1080px, calc(100vw - 32px));
-  max-width: min(1080px, calc(100vw - 32px));
+  width: min(1080px, calc(100% - 32px));
+  max-width: min(1080px, calc(100% - 32px));
   max-height: min(82vh, 720px);
   padding: 0;
   overflow: hidden;
@@ -289,7 +289,7 @@ html[data-theme="light"] {
   z-index: 2;
 }
 .dn-grow-panel[data-kind="drop"] .dn-kicker { margin-right: 44px; }
-.dn-grow-panel[data-kind="rail"] { width: min(280px, calc(100vw - 24px)); }
+.dn-grow-panel[data-kind="rail"] { width: min(280px, calc(100% - 24px)); }
 
 /* Horizontal product chooser. Names wrap so the full list stays available.
    The thumbnail appears for hover and keyboard focus, not pointer only. */
@@ -372,8 +372,8 @@ html[data-theme="light"] {
 .dn-chooser a.dn-pick:hover,
 .dn-chooser a.dn-pick:focus-visible,
 .dn-chooser a.dn-pick.is-preview {
-  border-color: var(--cobalt, #0022cb);
-  background: color-mix(in srgb, var(--cobalt, #0022cb) 14%, transparent);
+  border-color: var(--cobalt, #111214);
+  background: color-mix(in srgb, var(--cobalt, #111214) 14%, transparent);
   box-shadow: inset 0 -3px #eed200;
 }
 @media (max-width: 520px) {
@@ -429,7 +429,7 @@ html[data-theme="light"] {
 }
 .dn-grow-list a:hover,
 .dn-acc-panel a:hover {
-  background: color-mix(in srgb, var(--cobalt, #0022cb) 14%, transparent);
+  background: color-mix(in srgb, var(--cobalt, #111214) 14%, transparent);
 }
 .dn-all {
   font-family: var(--font-display, "Space Grotesk", sans-serif) !important;
@@ -464,7 +464,7 @@ html[data-theme="light"] {
   cursor: pointer;
 }
 .dn-row:hover,
-.dn-acc-btn:hover { border-color: var(--cobalt, #0022cb); }
+.dn-acc-btn:hover { border-color: var(--cobalt, #111214); }
 .dn-acc-btn .dn-chevron {
   width: 8px;
   height: 8px;
@@ -479,7 +479,7 @@ html[data-theme="light"] {
   justify-content: center;
   margin-top: 8px;
   border: 0;
-  background: #0022cb;
+  background: #111214;
   color: #fff;
 }
 .dn-recruiter-cta:hover { background: #001a9e; }
@@ -583,7 +583,7 @@ html[data-theme="light"] {
   grid-template-columns: auto 14px;
   align-items: center;
   column-gap: 8px;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100% - 32px);
   height: 36px;
   padding: 0 12px 0 14px;
   border: 1px solid var(--border, #e3e9f0);
@@ -601,7 +601,7 @@ html[data-theme="light"] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: calc(100vw - 86px);
+  max-width: calc(100% - 86px);
 }
 .dn-rail-mobile[aria-expanded="true"] {
   background: var(--dn-yellow);

@@ -15,7 +15,7 @@
   --f-serif:"Instrument Serif","Iowan Old Style","Times New Roman",Georgia,serif;
   --f-sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-wide:"Syncopate","Arial Black",system-ui,sans-serif;
-  --c-ink:#101633;--c-paper:#F6F4EE;--c-blue:#0022cb;--c-muted:#5A6080;--c-mist:#DDE3FF;--c-sun:#eed200;
+  --c-ink:#101633;--c-paper:#F6F4EE;--c-blue:#111214;--c-muted:#5A6080;--c-mist:#DDE3FF;--c-sun:#eed200;
   --hair:#1016332b;--hair-dark:#dde3ff38;
   --ease-std:cubic-bezier(.7,.6,0,1);--ease-menu:cubic-bezier(.4,.3,0,.99);--ease-card:cubic-bezier(.18,.13,0,.99);
   --ease-out-4:cubic-bezier(.22,1,.36,1);--ease-out-2:cubic-bezier(.33,1,.68,1);
@@ -162,7 +162,7 @@ footer .footer-row{align-items:center}
   z-index:40;
   display:flex;flex-direction:column;gap:6px;
   padding:8px 8px 8px;
-  width:max-content;max-width:calc(100vw - 24px);
+  width:max-content;max-width:calc(100% - 24px);
   border-radius:14px;
   background:#fff;color:#101633;
   border:1px solid #10163324;
@@ -181,8 +181,8 @@ footer .footer-row{align-items:center}
   font:650 12px/1.2 "Inter",system-ui,sans-serif;cursor:pointer
 }
 .type-switcher button:hover{background:#fff}
-.type-switcher button[aria-pressed="true"]{background:#0022cb;border-color:#0022cb;color:#fff}
-.type-switcher button:focus-visible{outline:3px solid #0022cb;outline-offset:2px}
+.type-switcher button[aria-pressed="true"]{background:#111214;border-color:#111214;color:#fff}
+.type-switcher button:focus-visible{outline:3px solid #111214;outline-offset:2px}
 @media print{.type-switcher{display:none!important}}
 
 /* Line reveal: motion.js wraps words as .lw > .lwi and sets --l (line index). Text is plain HTML without JS. */

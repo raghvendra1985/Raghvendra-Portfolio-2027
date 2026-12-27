@@ -1,5 +1,5 @@
 /* Free worksheet detail pages: quiet card system shared with resources/learning. Scope: body.worksheet-page */
-.worksheet-page{--w-blue:#0022cb;--w-ink:#0b1430;--w-muted:#4f5b6e;--w-line:#dce3ef;--w-tint:#f4f6fc}
+.worksheet-page{--w-blue:#111214;--w-ink:#0b1430;--w-muted:#4f5b6e;--w-line:#dce3ef;--w-tint:#f4f6fc}
 .worksheet-page .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .worksheet-page :is(a,button,input,select):focus-visible{outline:3px solid var(--w-blue);outline-offset:3px;border-radius:8px}
 .worksheet-page main .eyebrow{color:var(--w-blue);font-size:.78rem;letter-spacing:.12em;font-weight:700;text-transform:uppercase}

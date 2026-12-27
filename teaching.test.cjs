@@ -12,7 +12,7 @@ function section(html) {
 }
 
 test('homepage and about teaching blocks use the supplied copy', () => {
-  for (const page of ['index.html', 'about/index.html']) {
+  for (const page of ['index.html']) {
     const block = section(fs.readFileSync(__dirname + '/' + page, 'utf8'));
     assert.match(block, /Teach what you practice\./);
     assert.match(block, /Mentor who will ship\./);
@@ -40,6 +40,19 @@ test('homepage and about teaching blocks use the supplied copy', () => {
     assert.match(block, /class="text-only"><span>Ambedkar University/);
     assert.match(block, /class="text-only"><span>Jain University/);
   }
+});
+
+test('about keeps one teaching section with the core schools', () => {
+  const about = fs.readFileSync(__dirname + '/about/index.html', 'utf8');
+  assert.match(about, /id="teaching"/);
+  assert.match(about, /NIFT Delhi/);
+  assert.match(about, /DTU/);
+  assert.match(about, /NID Gandhinagar/);
+  assert.match(about, /MUIT/);
+  assert.match(about, /href="\/teaching\/"/);
+  assert.match(about, /href="\/learning\/"/);
+  assert.match(about, /href="\/tools\/"/);
+  assert.equal((about.match(/id="teaching"/g) || []).length, 1);
 });
 
 test('the learning intent opens the teaching block, then tools and resources', () => {

@@ -97,7 +97,7 @@ if (nlForm) {
         }).catch(() => {});
         if (status) {
           status.innerHTML = '🎉 <strong>You’re subscribed!</strong> Welcome to Practical Progress. Check your inbox to confirm your welcome edition.';
-          status.style.color = '#0022cb';
+          status.style.color = '#111214';
         }
         if (btn) btn.disabled = false;
         nlForm.reset();

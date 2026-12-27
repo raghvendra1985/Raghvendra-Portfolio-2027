@@ -10,7 +10,7 @@
 
 /* ---- CSS tokens ------------------------------------------- */
 :root {
-  --cobalt: #0022cb;
+  --cobalt: #111214;
   --cobalt-hover: #001cb3;
   --cobalt-pale: #dce5ff;
   --cobalt-tint: #f4f6fc;
@@ -20,7 +20,7 @@
   --border: #e3e9f0;
   --border-pale: #dce5ff;
   --white: #ffffff;
-  --shadow-card: 0 12px 36px rgba(0, 34, 203, 0.05);
+  --shadow-card: 0 12px 36px rgba(17, 18, 20, 0.05);
   --shadow-drawer: 0 24px 70px rgba(10, 26, 51, 0.19);
   --r-pill: 99px;
   --r-card: 22px;
@@ -324,7 +324,7 @@ a.hn-cta { text-decoration: none; }
   padding: 28px;
   transition: border-color 0.2s;
 }
-.hx-persona-card:hover { border-color: rgba(0,34,203,0.35); }
+.hx-persona-card:hover { border-color: rgba(17,18,20,0.35); }
 .hx-persona-card-primary {
   background: #101633;
   border: 2px solid #ffe100;
@@ -591,7 +591,7 @@ a.hn-cta { text-decoration: none; }
   border: 1px solid var(--border);
   background: var(--white);
   padding: 32px 36px;
-  box-shadow: 0 12px 36px rgba(0,34,203,0.06);
+  box-shadow: 0 12px 36px rgba(17,18,20,0.06);
 }
 .hx-eval-top {
   display: flex;

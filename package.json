@@ -12,6 +12,7 @@
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs --dist",
-    "test": "node --test *.test.cjs verify.cjs"
+    "test": "node --test *.test.cjs verify.cjs",
+    "qa:site": "node scripts/qa-site.mjs"
   }
 }
