@@ -5,6 +5,7 @@
   "outputDirectory": "dist",
   "cleanUrls": false,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "raghvendrasingh.com" }], "destination": "https://www.raghvendrasingh.com/:path*", "permanent": true },
     { "source": "/downloads/ai-workflow-starter-kit.pdf", "destination": "/resources/ai-workflow-starter-kit/", "permanent": false },
     { "source": "/downloads/ai-workflow-starter-kit.html", "destination": "/resources/ai-workflow-starter-kit/", "permanent": false },
     { "source": "/downloads/design-process-workshop.pdf", "destination": "/resources/design-process-workshop/", "permanent": false },

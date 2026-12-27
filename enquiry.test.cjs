@@ -90,6 +90,12 @@ test('the services form has an optional phone, three unticked consents, and a pr
   assert.match(html, /not legal advice/);
 });
 
+test('teaching enquiry interests are accepted by the lead validator', () => {
+  for (const interest of ['Semester Course Module', 'Intensive Workshop', 'Guest Lecture / Critique / Jury']) {
+    assert.equal(validateLead(Object.assign({}, lead, { interest, source: '/teaching/', intent: 'student' })).ok, true, interest);
+  }
+});
+
 test('privacy, robots, sitemap, and llms.txt are public drafts without invented claims', () => {
   const privacy = fs.readFileSync(__dirname + '/privacy/index.html', 'utf8');
   assert.match(privacy, /not legal advice/i);

@@ -2787,3 +2787,13 @@ html[data-theme="dark"] .newsletter-page .choice-options label span,
 html[data-theme="dark"] .newsletter-page .nl-paths span {
   color: #111214 !important;
 }
+html[data-theme="dark"] .case-exec,
+html[data-theme="dark"] .case-exec-grid>div {
+  background: #161819;
+  border-color: #2A2D34;
+  color: #F5F5F7;
+}
+html[data-theme="dark"] .case-exec h2,
+html[data-theme="dark"] .case-exec-grid dd { color: #F5F5F7; }
+html[data-theme="dark"] .case-exec-grid dt { color: #D2D3D8; }
+html[data-theme="light"] .case-exec { background: #fff; }

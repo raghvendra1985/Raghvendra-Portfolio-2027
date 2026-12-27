@@ -175,7 +175,7 @@ test('tool and learning pages have unique titles, canonical, OG and valid JSON-L
   for (const slug of slugs) {
     const html = read(`tools/${slug}/index.html`);
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
-    assert.match(title, /— Elevate Thrive$/);
+    assert.match(title, /— Raghvendra Singh$/);
     assert.equal(titles.has(title), false, title);
     titles.add(title);
     const description = html.match(/<meta name="description" content="([^"]+)"/)[1];

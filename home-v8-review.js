@@ -43,7 +43,7 @@
 
 (function(){
 const copy={
-hiring:['Based in India (IST / UTC+5:30). Open to global remote Lead, Staff and Principal Product Designer roles.','Principal Product Designer and design leader','I design complex workflows for fintech, B2B SaaS, and AI products.','View case studies','#work','Download CV','/cv.pdf'],
+hiring:['Enterprise SaaS, Fintech & AI. Remote from India (IST) · Open to Dubai relocation from April 2027.','Principal Product Designer and design leader','I design complex workflows for fintech, B2B SaaS, and AI products.','Download CV','/cv.pdf','Book 20-min intro call','https://calendly.com/raghvendradesign2012/20-min-intro-call'],
 build:['Elevate Thrive, for founders and product teams','Design and prototype the workflows your product depends on.','I work with product teams on B2B onboarding, complex workflows and design systems. Start with one flow and use a prototype to decide what’s worth building.','Discuss your project','#contact','See product examples','#ai-work'],
 teaching:['Visiting design educator, DTU, NIFT and NID','Learn design by making, testing and defending decisions.','I teach UX, interaction design and applied AI through studio briefs, prototypes and critique, from university modules to workshops for product teams.','Explore workshops','/learning/','See teaching experience','#teaching']
 };
@@ -63,6 +63,8 @@ loc.textContent=label;
  }else{title.textContent=heading;}
  lede.textContent=detail;
 actions[0].textContent=first;actions[0].setAttribute('href',firstURL);actions[1].textContent=second;actions[1].setAttribute('href',secondURL);
+if(secondURL.startsWith('http')){actions[1].setAttribute('target','_blank');actions[1].setAttribute('rel','noopener noreferrer');}
+else{actions[1].removeAttribute('target');actions[1].removeAttribute('rel');}
 buttons.forEach(btn=>{const selected=btn.dataset.previewPath===path;btn.className=selected?'btn-cobalt':'btn-outline';btn.setAttribute('aria-pressed',String(selected));btn.setAttribute('aria-selected',String(selected));});
 const modeSub=document.getElementById('bs-mode-sub');
 const modeCopy={hiring:'Case studies, CV and recruiter briefing',build:'Audits, prototypes and redesigns',teaching:'Workshops and design modules'};
@@ -71,6 +73,14 @@ const track=document.querySelector('.bs-mode-track');
 if(track)track.style.setProperty('--bs-mode-index', path==='build'?'1':path==='teaching'?'2':'0');
 if(changed){const status=hero.querySelector('.path-announcement');const pathTitle=document.querySelector('[data-preview-path="'+path+'"] .path-title');if(status&&pathTitle)status.textContent=pathTitle.textContent+' selected. '+heading;}
 if(write&&location.hash!=='#portfolio-'+path)history.pushState(null,'','#portfolio-'+path);
+if(changed&&write&&window.matchMedia('(max-width: 860px)').matches){
+  const header=hero.querySelector('.taste-opening')||hero;
+  const top=header.getBoundingClientRect().top;
+  if(top<72||top>window.innerHeight*0.45){
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    header.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+}
 }
 function restore(){const path=routeKeys[location.hash.slice(1)];if(path){set(path,false);const id=location.hash.slice(1);if(id.startsWith('case-'))requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'}));}else if(!location.hash)set('hiring',false);}
 buttons.forEach((btn,i)=>{

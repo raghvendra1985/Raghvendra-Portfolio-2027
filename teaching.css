@@ -24,3 +24,24 @@
 @media(max-width:640px){.teaching-institutions{grid-template-columns:1fr 1fr}.teaching-institutions .has-pair{grid-column:1 / -1}}
 @media(max-width:900px){.teaching-groups{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.teaching-institutions li,.teaching-groups article{transition:none}}
+.tg-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tg-matrix article{padding:16px 18px;border:1px solid #2A2D34;background:#1B1D22}
+.tg-matrix h3{margin:0 0 6px;color:#F5F5F7;font-size:1.05rem}
+.tg-matrix p{margin:0;color:#D2D3D8}
+.tg-enquiry{margin-top:18px}
+html[data-theme="light"] .tg-matrix article{background:#fff;border-color:#d5d8de}
+html[data-theme="light"] .tg-matrix h3{color:#111214}
+html[data-theme="light"] .tg-matrix p{color:#2c3038}
+html[data-theme="dark"] .teaching-page #project-brief{background:#161819;border-color:#2A2D34;color:#F5F5F7;box-shadow:none}
+html[data-theme="dark"] .teaching-page #project-brief label,
+html[data-theme="dark"] .teaching-page #project-brief .consent-set legend{color:#D2D3D8}
+html[data-theme="dark"] .teaching-page #project-brief input:not([type=checkbox]):not([type=hidden]),
+html[data-theme="dark"] .teaching-page #project-brief select,
+html[data-theme="dark"] .teaching-page #project-brief textarea{background:#1B1D22;border-color:#2A2D34;color:#F5F5F7}
+html[data-theme="dark"] .teaching-page #project-brief .consent-set p,
+html[data-theme="dark"] .teaching-page #project-brief .form-note,
+html[data-theme="dark"] .teaching-page #project-brief .check{color:#D2D3D8}
+html[data-theme="dark"] .teaching-page #project-brief a,
+html[data-theme="dark"] .teaching-page .tf-copy a{color:#FFE100}
+html[data-theme="dark"] .teaching-page #project-brief .button{background:#ffe100;color:#111214}
+@media(max-width:760px){.tg-matrix{grid-template-columns:1fr}}

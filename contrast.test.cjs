@@ -25,6 +25,9 @@ test('dark palette text clears WCAG and the footer logo is not a white slab', ()
   assert.ok(contrast('#d2d3d8', '#111214') >= 4.5);
   assert.ok(contrast('#111214', '#f3f4f6') >= 4.5);
   assert.ok(contrast('#3d4450', '#f3f4f6') >= 4.5);
+  assert.ok(contrast('#3A4150', '#F7F7F8') >= 4.5);
+  const chrome = fs.readFileSync(path.join(__dirname, 'basement-chrome.css'), 'utf8');
+  assert.match(chrome, /html\[data-theme="light"\] \.home-page \.preview-paths\.bs-mode-track \.directory-index \{\n  color: #3A4150;/);
   assert.ok(contrast('#ffe100', '#1b1d22') >= 4.5);
   const tokens = fs.readFileSync(path.join(__dirname, 'tokens.css'), 'utf8');
   assert.match(tokens, /overflow-x:\s*clip/);

@@ -569,6 +569,10 @@ html[data-theme="light"] .home-page .preview-paths.bs-mode-track button[data-pre
   color: #3A4150 !important;
 }
 
+html[data-theme="light"] .home-page .preview-paths.bs-mode-track .directory-index {
+  color: #3A4150;
+}
+
 html[data-theme="light"] .home-page .preview-paths.bs-mode-track button[aria-pressed="true"] {
   color: #111214 !important;
 }
