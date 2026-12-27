@@ -87,6 +87,104 @@
     "bytes": 55482
   },
   {
+    "file": "nid-kurukshetra-open-elective-studio-sketching.webp",
+    "source": "Owner-supplied NID Haryana Open Elective studio photo",
+    "alt": "Students sketching and working at studio tables during the NID Haryana Open Elective",
+    "contentType": "image/webp",
+    "bytes": 74078
+  },
+  {
+    "file": "nid-kurukshetra-open-elective-moodboard-presentation.webp",
+    "source": "Owner-supplied NID Haryana Open Elective studio photo",
+    "alt": "Student presenting a Mood Board slide during studio critique at NID Haryana",
+    "contentType": "image/webp",
+    "bytes": 46232
+  },
+  {
+    "file": "nid-kurukshetra-open-elective-classroom-lecture.webp",
+    "source": "Owner-supplied NID Haryana Open Elective studio photo",
+    "alt": "Studio lecture session during the NID Haryana Open Elective",
+    "contentType": "image/webp",
+    "bytes": 64966
+  },
+  {
+    "file": "nid-kurukshetra-form-3-course-group.webp",
+    "source": "Owner-supplied NID Haryana Form 3 course photo",
+    "alt": "Class group photo with students from the NID Haryana Form 3 course",
+    "contentType": "image/webp",
+    "bytes": 177958
+  },
+  {
+    "file": "chitkara-university-ug-ux-ui-classroom-teaching.webp",
+    "source": "Owner-supplied Chitkara University UG UX/UI Design photo",
+    "alt": "Teaching UX/UI Design at the front of the computer lab at Chitkara University",
+    "contentType": "image/webp",
+    "bytes": 71780
+  },
+  {
+    "file": "chitkara-university-ug-ux-ui-wireframe-sketches.webp",
+    "source": "Owner-supplied Chitkara University UG UX/UI Design photo",
+    "alt": "Student working through hand-drawn wireframe sketches during Chitkara University UG UX/UI Design",
+    "contentType": "image/webp",
+    "bytes": 97240
+  },
+  {
+    "file": "chitkara-university-ug-ux-ui-group-on-steps.webp",
+    "source": "Owner-supplied Chitkara University UG UX/UI Design photo",
+    "alt": "Chitkara University UG UX/UI Design batch group photo on campus steps",
+    "contentType": "image/webp",
+    "bytes": 145712
+  },
+  {
+    "file": "wud-figma-course-lecture-hall-group.webp",
+    "source": "Owner-supplied World University of Design UG Figma course photo",
+    "alt": "Lecture hall group photo with UG Fashion Design and Communication Design students at World University of Design (WUD)",
+    "contentType": "image/webp",
+    "bytes": 59710
+  },
+  {
+    "file": "wud-figma-course-studio-group.webp",
+    "source": "Owner-supplied World University of Design UG Figma course photo",
+    "alt": "Studio group photo from the Figma course at World University of Design (WUD)",
+    "contentType": "image/webp",
+    "bytes": 157878
+  },
+  {
+    "file": "ambedkar-university-class-studio-session.webp",
+    "source": "Owner-supplied Ambedkar University Figma and Self-Awareness workshop photo",
+    "alt": "Students collaborating around studio tables during the Figma and Self-Awareness workshop at Ambedkar University",
+    "contentType": "image/webp",
+    "bytes": 72666
+  },
+  {
+    "file": "ambedkar-university-class-group.webp",
+    "source": "Owner-supplied Ambedkar University Figma and Self-Awareness workshop photo",
+    "alt": "Class group photo in front of the whiteboard at Ambedkar University",
+    "contentType": "image/webp",
+    "bytes": 139238
+  },
+  {
+    "file": "ux-workshop-team-working-session.webp",
+    "source": "Owner-supplied client Discovery and MVP workshop photo for a gaming app",
+    "alt": "Product team working session during a client Discovery and MVP workshop for a gaming app",
+    "contentType": "image/webp",
+    "bytes": 154976
+  },
+  {
+    "file": "ux-workshop-persona-review.webp",
+    "source": "Owner-supplied client Discovery and MVP workshop photo for a gaming app",
+    "alt": "Persona review session during a client Discovery and MVP workshop for a gaming app",
+    "contentType": "image/webp",
+    "bytes": 114230
+  },
+  {
+    "file": "ux-workshop-wireframe-critique.webp",
+    "source": "Owner-supplied client Discovery and MVP workshop photo for a gaming app",
+    "alt": "Hand-drawn wireframe critique during a client Discovery and MVP workshop for a gaming app",
+    "contentType": "image/webp",
+    "bytes": 117762
+  },
+  {
     "file": "../work/nye-team/multi-device-cover.png",
     "source": "User-supplied NYE multi-device Figma cover",
     "alt": "NYE Money shown on desktop, tablet and phone",
