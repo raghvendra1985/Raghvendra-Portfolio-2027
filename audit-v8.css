@@ -1410,6 +1410,108 @@ html[data-theme="light"] .pb-photos figcaption {
   line-height: 1.45;
 }
 
+.tg-more-studios,
+.tg-albums,
+.tg-client-workshop,
+.pb-client-workshop {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.tg-more-studios h3,
+.tg-albums h2,
+.tg-album h3,
+.tg-client-workshop h2,
+.pb-client-workshop h3 {
+  margin: 6px 0 12px;
+  color: var(--offer-ink, #F5F5F7);
+  letter-spacing: -0.03em;
+}
+.tg-more-studios p,
+.tg-albums .tf-copy,
+.tg-album p,
+.tg-client-workshop p,
+.pb-client-workshop p {
+  max-width: 68ch;
+}
+.tg-album {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--offer-edge, #2A2D34);
+}
+.tg-album-grid,
+.tg-more-grid,
+.tg-client-grid,
+.pb-client-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+.tg-album-grid.tg-album-grid-two,
+.tg-more-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tg-album-grid figure,
+.tg-more-grid figure,
+.tg-client-grid figure,
+.pb-client-grid figure {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.tg-album-grid img,
+.tg-more-grid img,
+.tg-client-grid img,
+.pb-client-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--offer-edge, #2A2D34);
+}
+.tg-album-grid figcaption,
+.tg-more-grid figcaption,
+.tg-client-grid figcaption,
+.pb-client-grid figcaption {
+  margin-top: 8px;
+  color: var(--offer-copy, #A9AEB8);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+html[data-theme="light"] .tg-more-studios h3,
+html[data-theme="light"] .tg-albums h2,
+html[data-theme="light"] .tg-album h3,
+html[data-theme="light"] .tg-client-workshop h2,
+html[data-theme="light"] .pb-client-workshop h3 {
+  color: #111214;
+}
+html[data-theme="light"] .tg-album-grid figcaption,
+html[data-theme="light"] .tg-more-grid figcaption,
+html[data-theme="light"] .tg-client-grid figcaption,
+html[data-theme="light"] .pb-client-grid figcaption,
+html[data-theme="light"] .tg-more-studios p,
+html[data-theme="light"] .pb-client-workshop p {
+  color: #3D4450;
+}
+html[data-theme="light"] .tg-album {
+  border-top-color: #D5D8DE;
+}
+.home-page[data-preview-view="teaching"] .tg-more-studios h3 {
+  color: var(--offer-ink);
+}
+.home-page[data-preview-view="teaching"] .tg-more-studios p,
+.home-page[data-preview-view="teaching"] .tg-more-grid figcaption {
+  color: var(--offer-copy);
+}
+.home-page[data-preview-view="build"] .pb-client-workshop h3 {
+  color: var(--offer-ink);
+}
+.home-page[data-preview-view="build"] .pb-client-workshop p,
+.home-page[data-preview-view="build"] .pb-client-grid figcaption {
+  color: var(--offer-copy);
+}
+
 .tg-photos,
 .pb-photos {
   display: grid;
@@ -1503,6 +1605,16 @@ html[data-theme="light"] .teaching-institutions span {
   border-radius: 2px !important;
 }
 
+.teaching-page {
+  --offer-edge: #2A2D34;
+  --offer-ink: #F5F5F7;
+  --offer-copy: #D2D3D8;
+}
+html[data-theme="light"] .teaching-page {
+  --offer-edge: #D5D8DE;
+  --offer-ink: #111214;
+  --offer-copy: #3D4450;
+}
 .teaching-page .tg-page-hero {
   padding-top: 48px;
 }
@@ -1513,8 +1625,15 @@ html[data-theme="light"] .teaching-institutions span {
   padding: 18px;
 }
 html[data-theme="light"] .teaching-page .tg-course-grid article {
-  background: #fff;
-  border-color: #D5D8DE;
+  background: #fff !important;
+  border-color: #D5D8DE !important;
+}
+html[data-theme="light"] .teaching-page .tg-course-grid h3,
+html[data-theme="light"] .teaching-page .tg-course-grid h4 {
+  color: #111214 !important;
+}
+html[data-theme="light"] .teaching-page .tg-course-grid p {
+  color: #3D4450 !important;
 }
 .teaching-page .tg-metrics {
   --offer-edge: #2A2D34;
@@ -1536,7 +1655,12 @@ html[data-theme="light"] .teaching-page .tg-metrics {
   .tg-metrics,
   .pb-metrics,
   .tg-photos,
-  .pb-photos {
+  .pb-photos,
+  .tg-album-grid,
+  .tg-album-grid.tg-album-grid-two,
+  .tg-more-grid,
+  .tg-client-grid,
+  .pb-client-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .tg-collage,
@@ -1730,7 +1854,7 @@ html[data-theme="light"] .inner-page :is(label, legend, .tool-label, .tool-back-
 }
 html[data-theme="light"] .teaching-page .tg-tag,
 html[data-theme="light"] .tg-tag {
-  color: #f5f5f7 !important;
+  color: #3d4450 !important;
 }
 html[data-theme="light"] .tg-collage figcaption,
 html[data-theme="light"] .tg-page-visual figcaption {

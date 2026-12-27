@@ -55,6 +55,56 @@ test('about keeps one teaching section with the core schools', () => {
   assert.equal((about.match(/id="teaching"/g) || []).length, 1);
 });
 
+test('teaching pages keep college albums and the client workshop labelled apart', () => {
+  const teaching = fs.readFileSync(__dirname + '/teaching/index.html', 'utf8');
+  const home = fs.readFileSync(__dirname + '/index.html', 'utf8');
+  const collegePhotos = [
+    'nid-kurukshetra-open-elective-studio-sketching.webp',
+    'nid-kurukshetra-open-elective-moodboard-presentation.webp',
+    'nid-kurukshetra-open-elective-classroom-lecture.webp',
+    'nid-kurukshetra-form-3-course-group.webp',
+    'chitkara-university-ug-ux-ui-classroom-teaching.webp',
+    'chitkara-university-ug-ux-ui-wireframe-sketches.webp',
+    'chitkara-university-ug-ux-ui-group-on-steps.webp',
+    'wud-figma-course-lecture-hall-group.webp',
+    'wud-figma-course-studio-group.webp',
+    'ambedkar-university-class-studio-session.webp',
+    'ambedkar-university-class-group.webp',
+  ];
+  const clientPhotos = [
+    'ux-workshop-team-working-session.webp',
+    'ux-workshop-persona-review.webp',
+    'ux-workshop-wireframe-critique.webp',
+  ];
+  const existing = [
+    'nid-pg-design-process-critique.webp',
+    'dtu-mdes-playtesting.webp',
+    'dtu-mdes-deep-space-critique.webp',
+    'nift-delhi-evening-ux-class.webp',
+    'nift-delhi-evening-ux-wireframes.webp',
+    'nift-fc-empathy-map.webp',
+    'nift-fc-interface-design.webp',
+  ];
+  for (const file of [...collegePhotos, ...clientPhotos, ...existing]) {
+    assert.match(teaching, new RegExp('/assets/evidence/' + file.replace('.', '\\.')));
+    assert.equal(fs.existsSync(__dirname + '/assets/evidence/' + file), true);
+  }
+  for (const file of existing) assert.match(home, new RegExp('/assets/evidence/' + file.replace('.', '\\.')));
+  assert.match(teaching, /World University of Design \(WUD\)/);
+  assert.match(teaching, /UG Fashion Design &amp; Communication Design/);
+  assert.match(teaching, /Figma &amp; Self-Awareness Workshop/);
+  assert.match(teaching, /Industry &amp; Client Workshops/);
+  assert.match(teaching, /Client Discovery &amp; MVP Workshop — Gaming App/);
+  const albums = teaching.slice(teaching.indexOf('tg-albums'), teaching.indexOf('tg-client-workshop'));
+  for (const file of clientPhotos) assert.equal(albums.includes(file), false);
+  const homeTeaching = home.slice(home.indexOf('id="teaching"'), home.indexOf('id="teaching-close-title"') > 0 ? home.indexOf('teaching-close') : home.indexOf('id="teaching"') + 20000);
+  for (const file of clientPhotos) assert.equal(homeTeaching.includes(file), false);
+  assert.match(home, /id="ai-work"[\s\S]*Client Discovery &amp; MVP Workshop — Gaming App/);
+  for (const file of clientPhotos) assert.match(home, new RegExp('/assets/evidence/' + file.replace('.', '\\.')));
+  assert.match(home, /nid-kurukshetra-open-elective-classroom-lecture\.webp/);
+  assert.match(home, /See the full college gallery/);
+});
+
 test('the learning intent opens the teaching block, then tools and resources', () => {
   const home = fs.readFileSync(__dirname + '/index.html', 'utf8');
   assert.match(home, /href="\/\?for=student#teaching"/);
