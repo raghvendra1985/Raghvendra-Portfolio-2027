@@ -1,6 +1,14 @@
 /* Editorial homepage: Buckley whitespace + Murray Rush case rows,
    on Raghvendra Singh's dark-first brand. Loaded last on the homepage. */
 
+.ed-recruiter-brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 10px;padding:0;list-style:none}
+.ed-recruiter-brief li{margin:0;padding:12px 14px;border:1px solid var(--ed-line,#2A2D34);background:var(--ed-surface,#161819);color:var(--ed-ink,#F5F5F7)}
+.ed-recruiter-brief strong{font-size:13px;line-height:1.35;font-weight:650}
+.ed-lead-teach{margin:0 0 14px;max-width:52ch;color:var(--ed-copy,#D2D3D8);font-size:15px;line-height:1.45}
+html[data-theme="light"] .ed-recruiter-brief li{background:#fff;border-color:#d5d8de;color:#111214}
+html[data-theme="light"] .ed-lead-teach{color:#2c3038}
+@media(max-width:760px){.ed-recruiter-brief{grid-template-columns:1fr}}
+
 .home-page {
   --ed-canvas: #111214;
   --ed-surface: #161819;

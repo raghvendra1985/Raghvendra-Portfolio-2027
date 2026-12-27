@@ -205,8 +205,8 @@ test('homepage Person JSON-LD description matches the visible hero', () => {
   assert.equal(data.name, 'Raghvendra Singh');
   const visible = html.replace(block[0], '');
   for (const part of [
-    'Principal Product Designer and design leader: 14+ years building design teams, design systems and AI-assisted products.',
-    'I help hiring managers judge a design leader, and I help product teams ship design systems and AI-assisted products.',
+    'Principal Product Designer and Design Educator. 14 years across Enterprise SaaS, AI and Fintech.',
+    'Open to global remote Lead, Staff and Principal Product Designer roles from India (IST).',
   ]) {
     assert.ok(data.description.includes(part), part);
     assert.ok(visible.includes(part), part);

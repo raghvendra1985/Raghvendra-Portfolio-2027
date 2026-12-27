@@ -6,6 +6,13 @@
 .case-layout .case-kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--case-blue);margin:0 0 8px}
 /* Hero */
 .case-layout .case-hero{padding-top:clamp(16px,3vw,40px)}
+.case-exec{margin:8px 0 28px;padding:22px 22px 8px;border:1px solid var(--case-line);border-radius:20px;background:#fff}
+.case-exec h2{margin:0 0 16px;font-size:clamp(1.2rem,2vw,1.5rem)}
+.case-exec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+.case-exec-grid>div{padding:14px 16px;border:1px solid var(--case-line);border-radius:14px;background:var(--case-tint)}
+.case-exec-grid dt{margin:0 0 6px}
+.case-exec-grid dd{margin:0;font-weight:500}
+@media(max-width:760px){.case-exec-grid{grid-template-columns:1fr}}
 .case-layout .case-back{display:inline-block;font-size:.95rem;text-decoration:none;margin-bottom:28px}
 .case-layout .case-eyebrow{display:inline-block;margin:0;padding:6px 14px;border-radius:999px;background:#eef1ff;color:var(--case-blue);font-size:.85rem;font-weight:600}
 .case-layout .case-client{margin:18px 0 0;color:var(--case-muted);font-weight:600;font-size:1.05rem}
